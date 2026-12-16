@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy Word Search Online Free — Large, Relaxing Letter Puzzle</title>
+<meta name="description" content="A relaxing free word search game with cozy nostalgic words: gardens, quilts, teapots and Sunday dinners. Large letters, three levels, daily puzzle, no download.">
+<meta property="og:title" content="Cozy Word Search Online Free — Large, Relaxing Letter Puzzle">
+<meta property="og:description" content="A relaxing free word search game with cozy nostalgic words: gardens, quilts, teapots and Sunday dinners. Large letters, three levels, daily puzzle, no download.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 85,55 65,55 90,90 10,90 35,55 15,55' fill='%2316652d'/%3E%3Crect x='45' y='90' width='10' height='10' fill='%237c4a21'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(180deg,#0b3d24,#14532d 40%,#f7f3e8 40.2%,#f7f3e8);color:#1f2937;min-height:100vh}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-10px;background:#fff;border-radius:50%;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) translateX(4vw)}}
+header,main,footer{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 14px}
+header{text-align:center;color:#fff;padding-top:26px}
+header .tree{width:54px;height:54px}
+h1{margin:6px 0 4px;font-size:clamp(28px,7vw,44px);letter-spacing:.5px}
+.sub{color:#d1fae5;font-style:italic;margin:0 0 18px}
+.card{background:#fffdf7;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:16px;margin-bottom:18px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.controls .group{display:flex;gap:4px;background:#eef2e6;border-radius:999px;padding:3px}
+button{font-family:inherit;font-size:15px;border:0;border-radius:999px;padding:8px 14px;background:transparent;color:#374151;cursor:pointer}
+button.on{background:#b91c1c;color:#fff;font-weight:bold}
+button.act{background:#16652d;color:#fff}
+button.act:active{transform:scale(.97)}
+.status{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin:4px 2px 10px;color:#4b5563}
+.status b{color:#14532d;font-size:19px}
+#grid{display:grid;gap:2px;touch-action:none;user-select:none;-webkit-user-select:none;margin:0 auto;width:100%;max-width:560px}
+.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#f3efe2;border-radius:6px;font-weight:bold;color:#374151;cursor:pointer}
+.cell.sel{background:#fbbf24;color:#78350f}
+.cell.found{background:#bbf7d0;color:#14532d}
+.cell.hint{background:#fca5a5;color:#7f1d1d;animation:pulse .5s 3}
+@keyframes pulse{50%{transform:scale(1.18)}}
+#words{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:14px;padding:0;list-style:none}
+#words li{font-size:16px;letter-spacing:1px;color:#374151}
+#words li.done{text-decoration:line-through;color:#9ca3af}
+#win{display:none;text-align:center;background:#fef3c7;border:2px dashed #b45309;border-radius:14px;padding:16px;margin-top:14px}
+#win h2{margin:0 0 6px;color:#92400e}
+.seo{color:#4b5563;line-height:1.65;font-size:16px}
+.seo h2{color:#14532d;font-size:21px}
+nav.themes{text-align:center;margin:6px 0 18px}
+nav.themes a{color:#16652d;margin:0 8px}
+footer{text-align:center;padding:8px 14px 34px;color:#6b7280;font-size:14px;line-height:1.6}
+footer a{color:#b91c1c;font-weight:bold;text-decoration:none}
+/* AD SLOT: insert AdSense unit here after approval (responsive display ad) */
+.ad-slot{min-height:0}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<canvas id="confetti"></canvas>
+<header>
+<svg class="tree" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 82,48 64,48 90,86 10,86 36,48 18,48" fill="#22c55e"/><circle cx="50" cy="8" r="6" fill="#fbbf24"/><circle cx="38" cy="58" r="4" fill="#ef4444"/><circle cx="62" cy="66" r="4" fill="#fbbf24"/><circle cx="50" cy="76" r="4" fill="#ef4444"/><rect x="44" y="86" width="12" height="12" fill="#7c4a21"/></svg>
+<h1>Cozy Word Search</h1>
+<p class="sub">Free online puzzle &middot; new daily game every day</p>
+</header>
+<main>
+<section class="card" aria-label="Word search game">
+<div class="controls">
+<div class="group" id="themes" role="group" aria-label="Theme">
+<button data-theme="christmas">Christmas</button><button data-theme="newyear">New Year</button><button data-theme="winter">Winter</button><button data-theme="nostalgic">Cozy</button>
+</div>
+<div class="group" id="levels" role="group" aria-label="Difficulty">
+<button data-level="easy">Easy</button><button data-level="medium">Medium</button><button data-level="hard">Hard</button>
+</div>
+</div>
+<div class="status"><span>Time <b id="timer">0:00</b></span><span id="progress"></span><span id="mode"></span></div>
+<div id="grid" aria-label="Letter grid"></div>
+<ul id="words"></ul>
+<div id="win"><h2 id="winTitle">You found them all!</h2><p id="winText"></p>
+<button class="act" id="againBtn">Play another</button></div>
+<div class="controls" style="margin-top:14px">
+<button class="act" id="newBtn">New puzzle</button>
+<button class="act" id="dailyBtn">Daily puzzle</button>
+<button class="act" id="hintBtn">Hint</button>
+</div>
+</section>
+<div class="ad-slot"><!-- AD SLOT placeholder --></div>
+<section class="card seo">
+<h2>How to play</h2>
+<p>Slow down with nostalgic words — porch swings, quilts, teapots and fireflies. Large, clear letters make this puzzle easy on the eyes.</p>
+<p>On <b>Easy</b> words run across, down and diagonally. <b>Medium</b> adds the other diagonal, and <b>Hard</b> hides words backwards and upwards too — a proper brain workout. Use the <b>Hint</b> button if you get stuck, and come back tomorrow for a brand-new <b>daily puzzle</b>: everyone in the world gets the same grid, so you can compare times with family.</p>
+<h2>More free word search puzzles</h2>
+<nav class="themes">
+<a href="christmas-word-search.html">Christmas</a>
+<a href="new-year-word-search.html">New Year</a>
+<a href="winter-word-search.html">Winter</a>
+<a href="cozy-word-search.html">Cozy Memories</a>
+</nav>
+</section>
+</main>
+<footer>
+<p>Enjoying the puzzle? For kids ages 4–8 we made a printable
+<a href="https://payhip.com/b/F6XL5" rel="noopener">Nuonuo &amp; Ali Christmas Activity Pack</a>
+— 54 pages of mazes, word searches and spot-the-difference, ready to print at home.</p>
+<p>Made with care &middot; Free to play, no sign-up</p>
+</footer>
+<script src="js/puzzle.js"></script>
+<script>
+(function(){
+'use strict';
+var PRESET_THEME = 'nostalgic';
+var theme = PRESET_THEME, level = 'easy', puzzle = null, found = {}, startTime = null, timerId = null, finished = false;
+var gridEl = document.getElementById('grid'), wordsEl = document.getElementById('words');
+var timerEl = document.getElementById('timer'), progressEl = document.getElementById('progress'), modeEl = document.getElementById('mode');
+var COLORS = ['#bbf7d0','#bfdbfe','#fbcfe8','#fde68a','#ddd6fe','#99f6e4','#fed7aa','#fecaca'];
+
+function snow(){ var s=document.getElementById('snow'); for(var i=0;i<40;i++){ var d=document.createElement('i'); var sz=3+Math.random()*5;
+ d.style.width=d.style.height=sz+'px'; d.style.left=Math.random()*100+'vw';
+ d.style.animationDuration=(7+Math.random()*8)+'s'; d.style.animationDelay=(-Math.random()*10)+'s'; s.appendChild(d); } }
+snow();
+
+function fmt(ms){ var s=Math.floor(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
+function startTimer(){ stopTimer(); startTime=Date.now(); timerEl.textContent='0:00';
+ timerId=setInterval(function(){ timerEl.textContent=fmt(Date.now()-startTime); },500); }
+function stopTimer(){ if(timerId) clearInterval(timerId); timerId=null; }
+
+function markOn(id, attr, val){ var bs=document.querySelectorAll('#'+id+' button');
+ bs.forEach(function(b){ b.classList.toggle('on', b.dataset[attr]===val); }); }
+
+function newGame(seed, label){
+ puzzle = WordSearch.generate(theme, level, seed);
+ found = {}; finished = false;
+ document.getElementById('win').style.display='none';
+ modeEl.textContent = label || '';
+ markOn('themes','theme',theme); markOn('levels','level',level);
+ render(); startTimer();
+}
+function render(){
+ var n = puzzle.size;
+ gridEl.style.gridTemplateColumns = 'repeat('+n+',1fr)';
+ gridEl.innerHTML='';
+ var fs = n<=10 ? 'clamp(15px,4.6vw,24px)' : n<=13 ? 'clamp(12px,3.8vw,20px)' : 'clamp(10px,3.1vw,17px)';
+ for(var r=0;r<n;r++) for(var c=0;c<n;c++){
+   var d=document.createElement('div'); d.className='cell'; d.textContent=puzzle.grid[r][c];
+   d.style.fontSize=fs; d.dataset.r=r; d.dataset.c=c; gridEl.appendChild(d);
+ }
+ wordsEl.innerHTML='';
+ puzzle.words.forEach(function(p){ var li=document.createElement('li'); li.textContent=p.word; li.id='w-'+p.word; wordsEl.appendChild(li); });
+ updateProgress();
+}
+function updateProgress(){ var done=Object.keys(found).length;
+ progressEl.textContent = done+' / '+puzzle.words.length+' found'; }
+function cellEl(r,c){ return gridEl.children[r*puzzle.size+c]; }
+
+/* selection: drag or tap-tap */
+var selStart=null, selCells=[], dragging=false;
+function lineCells(a,b){
+ var dr=b.r-a.r, dc=b.c-a.c;
+ if(dr!==0 && dc!==0 && Math.abs(dr)!==Math.abs(dc)) return null;
+ var steps=Math.max(Math.abs(dr),Math.abs(dc));
+ var sr=steps?dr/steps:0, sc=steps?dc/steps:0, out=[];
+ for(var i=0;i<=steps;i++) out.push({r:a.r+sr*i, c:a.c+sc*i});
+ return out;
+}
+function paintSel(){
+ gridEl.querySelectorAll('.sel').forEach(function(e){e.classList.remove('sel');});
+ selCells.forEach(function(p){ cellEl(p.r,p.c).classList.add('sel'); });
+}
+function trySubmit(){
+ if(selCells.length<3) return;
+ var str=selCells.map(function(p){return puzzle.grid[p.r][p.c];}).join('');
+ var rev=str.split('').reverse().join('');
+ for(var i=0;i<puzzle.words.length;i++){
+   var p=puzzle.words[i];
+   if(found[p.word]) continue;
+   if(p.word===str || p.word===rev){
+     found[p.word]=true;
+     var col=COLORS[(Object.keys(found).length-1)%COLORS.length];
+     p.cells.forEach(function(cell){ var e=cellEl(cell[0],cell[1]); e.classList.add('found'); e.style.background=col; });
+     document.getElementById('w-'+p.word).classList.add('done');
+     updateProgress();
+     if(Object.keys(found).length===puzzle.words.length) win();
+     return;
+   }
+ }
+}
+function win(){
+ finished=true; stopTimer();
+ var t=fmt(Date.now()-startTime);
+ document.getElementById('winText').textContent='Finished in '+t+' — share your time and challenge the family!';
+ document.getElementById('win').style.display='block';
+ confetti();
+}
+function posFromEvent(e){
+ var el=document.elementFromPoint(e.clientX,e.clientY);
+ if(el && el.classList && el.classList.contains('cell')) return {r:+el.dataset.r, c:+el.dataset.c};
+ return null;
+}
+gridEl.addEventListener('pointerdown',function(e){
+ if(finished) return;
+ var p=posFromEvent(e); if(!p) return;
+ e.preventDefault();
+ if(selStart && !dragging){ /* second tap */
+   var cells=lineCells(selStart,p);
+   if(cells){ selCells=cells; paintSel(); trySubmit(); }
+   selStart=null; selCells=[]; paintSel(); return;
+ }
+ selStart=p; selCells=[p]; dragging=true; paintSel();
+});
+gridEl.addEventListener('pointermove',function(e){
+ if(!dragging || !selStart) return;
+ var p=posFromEvent(e); if(!p) return;
+ var cells=lineCells(selStart,p);
+ if(cells){ selCells=cells; paintSel(); }
+});
+window.addEventListener('pointerup',function(){
+ if(!dragging) return;
+ dragging=false;
+ if(selCells.length>=3){ trySubmit(); selStart=null; selCells=[]; paintSel(); }
+ /* single tap keeps selStart for tap-tap */
+});
+
+function confetti(){
+ var cv=document.getElementById('confetti'), ctx=cv.getContext('2d');
+ cv.width=innerWidth; cv.height=innerHeight;
+ var parts=[], cols=['#b91c1c','#16652d','#f59e0b','#3b82f6','#ec4899'];
+ for(var i=0;i<140;i++) parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*0.4,
+   w:6+Math.random()*6,h:8+Math.random()*8,vy:2+Math.random()*3,vx:-1.5+Math.random()*3,
+   rot:Math.random()*Math.PI,vr:-0.1+Math.random()*0.2,col:cols[i%cols.length]});
+ var t0=Date.now();
+ (function frame(){
+   ctx.clearRect(0,0,cv.width,cv.height);
+   parts.forEach(function(p){ p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+     ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.col;
+     ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); });
+   if(Date.now()-t0<3200) requestAnimationFrame(frame); else ctx.clearRect(0,0,cv.width,cv.height);
+ })();
+}
+
+document.getElementById('themes').addEventListener('click',function(e){
+ if(e.target.dataset.theme){ theme=e.target.dataset.theme; newGame(theme+level+Date.now()); } });
+document.getElementById('levels').addEventListener('click',function(e){
+ if(e.target.dataset.level){ level=e.target.dataset.level; newGame(theme+level+Date.now()); } });
+document.getElementById('newBtn').addEventListener('click',function(){ newGame(theme+level+Date.now()+Math.random()); });
+document.getElementById('againBtn').addEventListener('click',function(){ newGame(theme+level+Date.now()+Math.random()); });
+document.getElementById('dailyBtn').addEventListener('click',function(){
+ var d=new Date(), key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+ newGame('daily-'+theme+'-'+level+'-'+key, 'Daily '+key);
+});
+document.getElementById('hintBtn').addEventListener('click',function(){
+ var rest=puzzle.words.filter(function(p){return !found[p.word];});
+ if(!rest.length) return;
+ var p=rest[Math.floor(Math.random()*rest.length)];
+ var e=cellEl(p.cells[0][0],p.cells[0][1]);
+ e.classList.add('hint'); setTimeout(function(){e.classList.remove('hint');},1600);
+});
+
+newGame('daily-'+theme+'-'+level+'-'+(function(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();})(), 'Daily puzzle');
+})();
+</script>
+</body>
+</html>
