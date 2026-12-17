@@ -61,18 +61,23 @@
   }
 
   function init() {
-    var h1 = document.querySelector('main h1');
-    if (h1 && !document.getElementById('lang-toggle')) {
-      var btn = document.createElement('button');
-      btn.className = 'btn ghost lang-toggle no-print';
-      btn.id = 'lang-toggle';
-      btn.type = 'button';
-      btn.style.cssFloat = 'right';
+    var btn = document.getElementById('lang-toggle');
+    if (!btn) {
+      var h1 = document.querySelector('main h1');
+      if (h1) {
+        btn = document.createElement('button');
+        btn.className = 'btn ghost lang-toggle no-print';
+        btn.id = 'lang-toggle';
+        btn.type = 'button';
+        h1.parentNode.insertBefore(btn, h1);
+      }
+    }
+    if (btn && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
       btn.addEventListener('click', function () {
         lang = lang === 'zh' ? 'en' : 'zh';
         apply();
       });
-      h1.parentNode.insertBefore(btn, h1);
     }
     apply();
   }
