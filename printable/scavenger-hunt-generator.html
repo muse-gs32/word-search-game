@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scavenger Hunt Generator — Free Printable Treasure Hunt Clues for Kids</title>
+<meta name="description" content="Make a free printable scavenger hunt in minutes: home, classroom, outdoor, Christmas or birthday clues, a start letter, cut-out clue cards, a parent hiding guide and a prize card. No sign-up.">
+<link rel="canonical" href="https://play.msntyz.com/printable/scavenger-hunt-generator.html">
+<meta property="og:title" content="Scavenger Hunt Generator — Free Printable Treasure Hunt Clues">
+<meta property="og:description" content="Free printable treasure hunt for kids: rhyming clues, start letter, parent hiding guide and prize card. Home, classroom, outdoor, Christmas and birthday themes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/scavenger-hunt-generator.html">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.lang-toggle{float:right}
+.spot-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 18px;margin:8px 0}
+.spot-list label{font-weight:normal;margin:2px 0}
+.letter-card{border:2px dashed var(--accent);border-radius:12px;padding:22px;margin:16px auto;max-width:640px;text-align:left;background:#fff}
+.letter-card h3{margin-top:0;text-align:center}
+.clue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.clue-card{border:2px dashed var(--accent2);border-radius:12px;padding:18px;text-align:left;background:#fff;page-break-inside:avoid}
+.clue-card .num{font-weight:bold;color:var(--accent)}
+.clue-card p{font-size:1.1rem;margin:.4em 0}
+.prize-card{border:3px double var(--accent);border-radius:12px;padding:26px;margin:16px auto;max-width:640px;background:#fff;page-break-inside:avoid}
+.guide{max-width:680px;margin:14px auto;text-align:left}
+.guide li{margin:8px 0}
+@media print{.page-break{page-break-before:always}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="word-scramble-generator.html">Word Scramble</a>
+    <a href="scavenger-hunt-generator.html">Treasure Hunt</a>
+    <a href="calendar/">Calendar</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button">中文</button>
+  <h1 data-i18n="h1">Scavenger Hunt Generator</h1>
+  <p class="lede" data-i18n="lede">Pick a scene, tick the hiding spots you have, and print a
+  ready-to-hide treasure hunt: a start letter, rhyming clue cards to cut out, a parent
+  hiding guide and a prize card for the finish. No sign-up, no watermark.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="scene" data-i18n="scene">Scene</label>
+        <select id="scene">
+          <option value="christmas" selected>Christmas at home</option>
+          <option value="home">Around the home</option>
+          <option value="classroom">Classroom</option>
+          <option value="outdoor">Garden / outdoors</option>
+          <option value="birthday">Birthday party</option>
+        </select>
+      </div>
+      <div>
+        <label for="count" data-i18n="count">Number of clues (4–10)</label>
+        <input type="text" id="count" value="8" inputmode="numeric">
+      </div>
+      <div>
+        <label for="kid" data-i18n="kid">Hunter's name (optional)</label>
+        <input type="text" id="kid" value="">
+      </div>
+      <div>
+        <label for="prize" data-i18n="prize">Prize at the end</label>
+        <input type="text" id="prize" value="">
+      </div>
+    </div>
+    <label data-i18n="spots">Hiding spots you have (untick any you don't)</label>
+    <div class="spot-list" id="spots"></div>
+    <div class="actions">
+      <button class="btn" id="generate" type="button" data-i18n="generate">Generate hunt</button>
+      <button class="btn ghost" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <h2 id="sheet-title">Christmas Treasure Hunt</h2>
+    <div class="letter-card">
+      <h3 data-i18n="start-h">✉️ Start letter — hand this to the hunter</h3>
+      <p id="start-letter"></p>
+      <p><strong data-i18n="first-clue">First clue:</strong> <span id="first-clue"></span></p>
+    </div>
+    <h2 class="page-break" data-i18n="cards-h">✂️ Clue cards — cut along the dashed lines</h2>
+    <p class="note" data-i18n="cards-note">Hide each card at the spot the previous clue leads to (see the parent guide).</p>
+    <div class="clue-grid" id="clue-cards"></div>
+    <div class="prize-card">
+      <h3 data-i18n="prize-h">🏆 You found the treasure!</h3>
+      <p id="prize-text"></p>
+    </div>
+    <h2 class="page-break" data-i18n="guide-h">🗺️ Parent hiding guide — keep this page</h2>
+    <ol class="guide" id="guide"></ol>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want a whole holiday activity book?</h2>
+    <p data-i18n="pack-p">The Nuonuo &amp; Ali Christmas Activity Pack includes 54 printable pages —
+    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p data-i18n="play-p">Prefer playing on screen? Try the free online word search game at play.msntyz.com.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a> ·
+  Open source (MIT) on <a href="https://github.com/muse-gs32/printable-puzzle-generator" rel="noopener">GitHub</a></p>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  // [spot EN, spot ZH, clue EN, clue ZH] — clue leads the hunter TO this spot.
+  var SCENES = {
+    christmas: [
+      ['Under the Christmas tree','圣诞树下','Where twinkling lights and branches spread, look down low where gifts are spread.','彩灯闪闪树枝下，低头看看礼物旁。'],
+      ['Inside a stocking','圣诞袜里','I hang by the fire, soft and red — peek inside me, enough said!','我挂在壁炉边，红红软软，往里瞧瞧看。'],
+      ['By the fireplace','壁炉旁','Where Santa lands with soot and cheer, your next little clue is waiting near.','圣诞老人落脚处，下一条线索在附近。'],
+      ['In the fridge','冰箱里','I hum all day and keep things cold — open my door, be brave and bold!','我整天嗡嗡响，里面凉冰冰，打开门来瞧一瞧。'],
+      ['Under a cushion','靠垫下面','I am soft to sit on, squishy and round — lift me up, see what is found!','我软软的能靠能坐，掀开我看看藏了啥。'],
+      ['In a shoe by the door','门口的鞋子里','We walk outside but rest by the door — check inside us, one clue more!','我们陪你出门走，回家歇在门口，往鞋里找找看。'],
+      ['On the bookshelf','书架上','Stories sleep here in a row — between the pages, off you go!','故事在这里排排睡，书页之间找一找。'],
+      ['Under the bed','床底下','Where dreams are made and socks hide away, crawl down low — do not delay!','做梦的地方袜子躲，趴下看看床底下。'],
+      ['In the cookie jar','饼干罐里','Sweet treats live here, crumbly and round — open the lid, what have you found?','甜甜饼干住这里，打开盖子看一看。'],
+      ['Behind a curtain','窗帘后面','I sway by the window, hiding the view — pull me aside, a clue waits for you!','我在窗边轻轻摇，拉开我，线索在等你。']
+    ],
+    home: [
+      ['In the fridge','冰箱里','I hum all day and keep things cold — open my door, be brave and bold!','我整天嗡嗡响，里面凉冰冰，打开门来瞧一瞧。'],
+      ['Under a cushion','靠垫下面','I am soft to sit on, squishy and round — lift me up, see what is found!','我软软的能靠能坐，掀开我看看藏了啥。'],
+      ['In a shoe by the door','门口的鞋子里','We walk outside but rest by the door — check inside us, one clue more!','我们陪你出门走，回家歇在门口，往鞋里找找看。'],
+      ['On the bookshelf','书架上','Stories sleep here in a row — between the pages, off you go!','故事在这里排排睡，书页之间找一找。'],
+      ['Under the bed','床底下','Where dreams are made and socks hide away, crawl down low — do not delay!','做梦的地方袜子躲，趴下看看床底下。'],
+      ['In the washing machine','洗衣机里','I spin and splash and make clothes clean — open my round door, see what is seen!','我转圈圈洗衣服，打开圆门看一看。'],
+      ['Behind a curtain','窗帘后面','I sway by the window, hiding the view — pull me aside, a clue waits for you!','我在窗边轻轻摇，拉开我，线索在等你。'],
+      ['In a kitchen drawer','厨房抽屉里','Spoons and forks all sleep in me — slide me open, one, two, three!','勺子叉子睡这里，拉开抽屉数一数。'],
+      ['Under the rug','地毯下面','I lie flat where feet go pat — lift my corner, just like that!','我平平躺在脚底下，掀起一角看一看。'],
+      ['In the bathtub','浴缸里','Splash, splash, bubbles and foam — check where you wash when you are home!','哗啦哗啦泡泡多，去你洗澡的地方找。']
+    ],
+    classroom: [
+      ['Under the teacher\'s desk','讲台下面','Where the teacher sits and plans the day — peek underneath, hip hip hooray!','老师坐在这里备课，往讲台下面瞧一瞧。'],
+      ['On the bookshelf','图书角书架上','Stories sleep here in a row — between the pages, off you go!','故事在这里排排睡，书页之间找一找。'],
+      ['In the pencil pot','笔筒里','Pencils stand tall in a bunch — wiggle them gently, follow your hunch!','铅笔排排站得高，轻轻拨开找一找。'],
+      ['Behind the whiteboard','白板后面','I show the lesson, big and bright — look behind me, left or right!','我把课程放大看，绕到我身后找一找。'],
+      ['In a coat pocket','外套口袋里','Coats hang waiting for home time — check a pocket, follow the rhyme!','外套挂着等放学，摸摸口袋找一找。'],
+      ['Under a chair','椅子下面','Four legs, one seat, I hold you up — look underneath, good luck, pup!','四条腿一张座，往椅子下面看一看。'],
+      ['By the classroom plant','教室绿植旁','I drink water and grow toward the sun — check my leaves, the hunt goes on!','我喝水向阳慢慢长，翻翻叶子找一找。'],
+      ['In the reading corner','阅读角里','Cushions and books, a cozy nook — curl up and look, look, look!','靠垫图书真舒服，窝进去仔细找。'],
+      ['On the windowsill','窗台上','Sunlight lands here warm and bright — check the sill, you are doing all right!','阳光洒在窗台上，仔细看看别错过。'],
+      ['In the art supply box','美术用品盒里','Crayons and glue and paper too — open the box, a clue for you!','蜡笔胶水和彩纸，打开盒子找线索。']
+    ],
+    outdoor: [
+      ['Under a big tree','大树下','I give you shade on sunny days — look at my roots, through the haze!','大太阳下我遮阴，看看我的树根旁。'],
+      ['Behind a bush','灌木丛后面','Leaves all around, a secret green wall — peek behind me, careful not to fall!','绿叶围成秘密墙，绕到后面看一看。'],
+      ['In a flower pot','花盆里','Flowers grow here, red and pink — check the soil, what do you think?','红花粉花开这里，看看泥土找一找。'],
+      ['Under a bench','长椅下面','Tired legs rest here a while — look underneath, then smile!','走累了坐这里歇，往长椅下面瞧。'],
+      ['By the garden gate','花园门边','I swing open, I swing shut — check beside me, tut tut tut!','我开开关关守花园，门边仔细找一找。'],
+      ['Under a flat stone','扁石头下面','I am heavy, flat and gray — lift me gently, what do you say?','我又重又扁灰灰的，轻轻掀开看一看。'],
+      ['In the watering can','浇水壶里','I help the flowers drink each day — peek inside me, hooray hooray!','我天天给花浇水，往壶里瞧一瞧。'],
+      ['Behind the shed','小棚子后面','Tools sleep here behind my wall — walk around me, one and all!','工具睡在我墙后，绕一圈找一找。'],
+      ['On a tree stump','树桩上','I was a tree, now I am a seat — check my top, what a treat!','我曾是大树今是凳，看看我的头顶上。'],
+      ['In a pile of leaves','落叶堆里','Crunchy, rustly, brown and gold — dig in gently, be bold, be bold!','沙沙落叶金黄黄，轻轻扒开找一找。']
+    ],
+    birthday: [
+      ['Under the party table','派对桌子下面','Cake and cups sit on top of me — crawl underneath, one, two, three!','蛋糕杯子在我上，钻到桌下看一看。'],
+      ['Inside a balloon bunch','气球束里','We bob and float in colors bright — check between us, hold on tight!','我们彩色飘呀飘，气球之间找一找。'],
+      ['Behind the sofa','沙发后面','Guests sit here and laugh all day — peek behind, hip hip hooray!','客人坐这里说笑，绕到沙发后面瞧。'],
+      ['In the fridge','冰箱里','I hum all day and keep things cold — open my door, be brave and bold!','我整天嗡嗡响，里面凉冰冰，打开门来瞧一瞧。'],
+      ['Under a party hat','派对帽下面','Pointy and sparkly, worn with pride — lift me up, see what is inside!','尖尖闪闪戴头上，掀开帽子看一看。'],
+      ['In a shoe by the door','门口的鞋子里','We walk outside but rest by the door — check inside us, one clue more!','我们陪你出门走，回家歇在门口，往鞋里找找看。'],
+      ['On the bookshelf','书架上','Stories sleep here in a row — between the pages, off you go!','故事在这里排排睡，书页之间找一找。'],
+      ['Behind a curtain','窗帘后面','I sway by the window, hiding the view — pull me aside, a clue waits for you!','我在窗边轻轻摇，拉开我，线索在等你。'],
+      ['In the present pile','礼物堆里','Ribbons and boxes, wrapped with care — dig in gently, a clue is there!','丝带盒子包得好，轻轻翻翻找线索。'],
+      ['Under a cushion','靠垫下面','I am soft to sit on, squishy and round — lift me up, see what is found!','我软软的能靠能坐，掀开我看看藏了啥。']
+    ]
+  };
+
+  var I18N = {
+    en: { h1:'Scavenger Hunt Generator',
+      lede:'Pick a scene, tick the hiding spots you have, and print a ready-to-hide treasure hunt: a start letter, rhyming clue cards to cut out, a parent hiding guide and a prize card for the finish. No sign-up, no watermark.',
+      scene:'Scene', count:'Number of clues (4–10)', kid:"Hunter's name (optional)",
+      prize:'Prize at the end', spots:"Hiding spots you have (untick any you don't)",
+      generate:'Generate hunt', print:'Print / Save as PDF',
+      'start-h':'✉️ Start letter — hand this to the hunter', 'first-clue':'First clue:',
+      'cards-h':'✂️ Clue cards — cut along the dashed lines',
+      'cards-note':'Hide each card at the spot the previous clue leads to (see the parent guide).',
+      'prize-h':'🏆 You found the treasure!',
+      'guide-h':'🗺️ Parent hiding guide — keep this page',
+      'pack-h':'Want a whole holiday activity book?',
+      'pack-p':'The Nuonuo & Ali Christmas Activity Pack includes 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.',
+      'pack-btn':'Get the 54-page pack — $7.99',
+      'play-p':'Prefer playing on screen? Try the free online word search game at play.msntyz.com.',
+      scenes:{christmas:'Christmas at home',home:'Around the home',classroom:'Classroom',outdoor:'Garden / outdoors',birthday:'Birthday party'},
+      titles:{christmas:'Christmas Treasure Hunt',home:'Home Treasure Hunt',classroom:'Classroom Treasure Hunt',outdoor:'Garden Treasure Hunt',birthday:'Birthday Treasure Hunt'},
+      defaultPrize:'a small surprise treat',
+      letter:function(name,n){return 'Dear '+(name||'brave hunter')+', a treasure is hidden somewhere near! Follow '+n+' clues, one by one. Each clue leads to the next hiding spot. Read carefully, look everywhere, and good luck!';},
+      clueNum:function(i,n){return 'Clue '+i+' of '+n;},
+      prizeText:function(name,prize){return 'Well done'+(name?', '+name:'')+'! You followed every clue. Your treasure is: '+prize+'.';},
+      guideStart:function(spot){return 'Hand the hunter the start letter. Its first clue leads to: <strong>'+spot+'</strong> — hide clue card 2 there.';},
+      guideMid:function(i,spot){return 'Clue card '+i+' leads to: <strong>'+spot+'</strong> — hide clue card '+(i+1)+' there.';},
+      guideLast:function(i,spot,prize){return 'Clue card '+i+' leads to the final spot: <strong>'+spot+'</strong> — hide the prize card and the prize ('+prize+') there.';},
+      status:function(n){return n+' clues generated. Print, cut out the cards, and hide them using the parent guide on the last page.';},
+      need:function(have){return 'Tick at least 4 hiding spots — you have '+have+' ticked.';}
+    },
+    zh: { h1:'家庭寻宝线索卡生成器',
+      lede:'选场景，勾选你有的藏匿点，打印一套能直接藏的寻宝游戏：起始信、押韵线索卡（剪下来）、家长藏卡说明、终点奖品卡。免注册、无水印。',
+      scene:'场景', count:'线索数量（4–10）', kid:'寻宝者名字（可选）',
+      prize:'终点奖品', spots:'你有的藏匿点（没有的取消勾选）',
+      generate:'生成寻宝', print:'打印 / 存为 PDF',
+      'start-h':'✉️ 起始信 — 交给寻宝者', 'first-clue':'第一条线索：',
+      'cards-h':'✂️ 线索卡 — 沿虚线剪下',
+      'cards-note':'每张卡藏在上一条线索指向的地方（看家长说明）。',
+      'prize-h':'🏆 你找到宝藏啦！',
+      'guide-h':'🗺️ 家长藏卡说明 — 这一页自己留着',
+      'pack-h':'想要整本节日活动册？',
+      'pack-p':'《糯糯和阿栗圣诞亲子活动包》54 页可打印：迷宫、找词、找不同、涂色，适合 4–8 岁孩子。',
+      'pack-btn':'活动包 $7.99',
+      'play-p':'想在线玩？试试 play.msntyz.com 的免费找词游戏。',
+      scenes:{christmas:'圣诞在家',home:'家里各处',classroom:'教室',outdoor:'花园/户外',birthday:'生日派对'},
+      titles:{christmas:'圣诞寻宝大冒险',home:'家庭寻宝大冒险',classroom:'教室寻宝大冒险',outdoor:'花园寻宝大冒险',birthday:'生日寻宝大冒险'},
+      defaultPrize:'一份小惊喜',
+      letter:function(name,n){return '亲爱的'+(name||'小小寻宝家')+'，附近藏着一份宝藏！一共 '+n+' 条线索，一条接一条，每条都指向下一个藏匿点。仔细读、到处找，祝你好运！';},
+      clueNum:function(i,n){return '第 '+i+' 条 / 共 '+n+' 条';},
+      prizeText:function(name,prize){return '太棒了'+(name?'，'+name:'')+'！你把每条线索都找到了。你的宝藏是：'+prize+'。';},
+      guideStart:function(spot){return '把起始信交给寻宝者。第一条线索指向：<strong>'+spot+'</strong> —— 把第 2 张线索卡藏在那里。';},
+      guideMid:function(i,spot){return '第 '+i+' 张线索卡指向：<strong>'+spot+'</strong> —— 把第 '+(i+1)+' 张线索卡藏在那里。';},
+      guideLast:function(i,spot,prize){return '第 '+i+' 张线索卡指向终点：<strong>'+spot+'</strong> —— 把奖品卡和奖品（'+prize+'）藏在那里。';},
+      status:function(n){return '已生成 '+n+' 条线索。打印后剪下线索卡，照最后一页家长说明藏好。';},
+      need:function(have){return '至少勾选 4 个藏匿点，你现在勾了 '+have+' 个。';}
+    }
+  };
+
+  var lang = 'en';
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function renderSpots() {
+    var scene = $('scene').value;
+    $('spots').innerHTML = SCENES[scene].map(function (s, i) {
+      return '<label><input type="checkbox" class="spot" value="' + i + '" checked> ' +
+        esc(lang === 'zh' ? s[1] : s[0]) + '</label>';
+    }).join('');
+  }
+
+  function generate() {
+    var t = I18N[lang];
+    var scene = $('scene').value;
+    var ticked = [];
+    document.querySelectorAll('.spot').forEach(function (cb) {
+      if (cb.checked) ticked.push(SCENES[scene][parseInt(cb.value, 10)]);
+    });
+    if (ticked.length < 4) { $('status').textContent = t.need(ticked.length); return; }
+    var count = parseInt($('count').value, 10);
+    if (isNaN(count)) count = 8;
+    count = Math.max(4, Math.min(10, count, ticked.length));
+    var route = shuffle(ticked).slice(0, count);
+    var kid = $('kid').value.trim();
+    var prize = $('prize').value.trim() || t.defaultPrize;
+    var spotName = function (s) { return lang === 'zh' ? s[1] : s[0]; };
+    var clueText = function (s) { return lang === 'zh' ? s[3] : s[2]; };
+
+    $('sheet-title').textContent = t.titles[scene];
+    $('start-letter').textContent = t.letter(kid, count);
+    $('first-clue').textContent = clueText(route[0]);
+    // Cards 2..count: card i is hidden at route[i-2], its clue leads to route[i-1].
+    $('clue-cards').innerHTML = route.slice(1).map(function (s, idx) {
+      var i = idx + 2;
+      return '<div class="clue-card"><span class="num">' + esc(t.clueNum(i, count)) +
+        '</span><p>' + esc(clueText(s)) + '</p></div>';
+    }).join('');
+    $('prize-text').textContent = t.prizeText(kid, prize);
+    var guide = [t.guideStart(esc(spotName(route[0])))];
+    for (var i = 2; i < count; i++) guide.push(t.guideMid(i, esc(spotName(route[i - 1]))));
+    guide.push(t.guideLast(count, esc(spotName(route[count - 1])), esc(prize)));
+    $('guide').innerHTML = guide.map(function (g) { return '<li>' + g + '</li>'; }).join('');
+    $('status').textContent = t.status(count);
+  }
+
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    var sel = $('scene');
+    for (var i = 0; i < sel.options.length; i++) {
+      sel.options[i].textContent = t.scenes[sel.options[i].value];
+    }
+    renderSpots();
+    generate();
+  }
+
+  $('scene').addEventListener('change', function () { renderSpots(); generate(); });
+  $('generate').addEventListener('click', generate);
+  $('print').addEventListener('click', function () { window.print(); });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyLang();
+  });
+
+  renderSpots();
+  generate();
+})();
+</script>
+</body>
+</html>
