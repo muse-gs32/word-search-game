@@ -201,7 +201,7 @@
   var btnEn = document.createElement('button');
   btnZh.textContent = '中文'; btnEn.textContent = 'EN';
   [btnZh, btnEn].forEach(function (b) {
-    b.style.cssText = 'font-size:14px;padding:5px 12px;border-radius:999px;border:0;cursor:pointer;background:transparent;color:#374151';
+    b.style.cssText = 'font-size:14px;padding:5px 12px;min-height:44px;min-width:44px;border-radius:999px;border:0;cursor:pointer;background:transparent;color:#374151';
   });
   bar.appendChild(btnZh); bar.appendChild(btnEn);
   document.body.appendChild(bar);
