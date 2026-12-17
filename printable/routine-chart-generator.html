@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning &amp; Bedtime Routine Chart Generator — Free Printable for Kids</title>
+<meta name="description" content="Make a free printable morning routine chart or bedtime routine chart for kids: pick the steps, reorder them, add your own, then print big picture cards to tick off, or a weekly check-off grid. No sign-up, no watermark.">
+<link rel="canonical" href="https://play.msntyz.com/printable/routine-chart-generator.html">
+<meta property="og:title" content="Morning &amp; Bedtime Routine Chart Generator — Free Printable">
+<meta property="og:description" content="Printable routine chart for kids with picture steps: morning or bedtime, tick-off cards or a weekly grid. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/routine-chart-generator.html">
+<link rel="stylesheet" href="css/style.css?v=20261217e">
+<style>
+.steps-editor{max-width:680px;margin:14px auto 4px;text-align:left}
+.step-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3d5bd;border-radius:10px;padding:7px 12px;margin:7px 0}
+.step-row.off{opacity:.45}
+.step-row input[type=checkbox]{width:28px;height:28px;flex:none}
+.step-row .ricon{font-size:1.5rem;flex:none}
+.step-row .rname{flex:1;font-size:1.05rem;font-weight:700}
+.step-row .rname small{display:block;font-weight:400;color:#8a7a5c;font-size:.85rem}
+.step-row button{flex:none;width:44px;height:44px;border:1.5px solid #c9b896;background:#fffdf7;border-radius:9px;font-size:1.05rem;cursor:pointer}
+.step-row button:disabled{opacity:.3;cursor:default}
+.custom-add{display:flex;flex-wrap:wrap;gap:8px;align-items:end;max-width:680px;margin:12px auto 0;text-align:left}
+.custom-add .grow{flex:1;min-width:180px}
+.flow{max-width:680px;margin:14px auto}
+.step-card{display:flex;align-items:center;gap:16px;border:2.5px solid;border-radius:16px;padding:14px 18px;margin:12px 0;text-align:left;break-inside:avoid}
+.step-card .num{flex:none;width:42px;height:42px;border-radius:50%;color:#fff;font-weight:700;font-size:1.3rem;display:flex;align-items:center;justify-content:center}
+.step-card .icon{flex:none;font-size:3rem;line-height:1}
+.step-card .sname{flex:1;font-size:1.7rem;font-weight:700;line-height:1.25}
+.step-card .sname small{display:block;font-size:1rem;font-weight:400;color:#6b5d45}
+.step-card .tick{flex:none;width:52px;height:52px;border:3.5px solid #555;border-radius:10px;background:#fff}
+.flow.bw .step-card{background:#fff!important;border-color:#999!important}
+.flow.bw .num{background:#777!important}
+.flow.bw .icon{filter:grayscale(1)}
+.week-wrap{overflow-x:auto}
+table.week{border-collapse:collapse;margin:16px auto;width:100%;max-width:820px;background:#fff}
+table.week th,table.week td{border:1.5px solid #c9b896;text-align:center;padding:8px 4px}
+table.week th{background:#f3e3c3;font-size:1.05rem}
+table.week th small{display:block;font-weight:400;color:#8a7a5c}
+table.week td.step-cell{text-align:left;font-weight:700;font-size:1.1rem;padding-left:12px;white-space:nowrap}
+table.week td.step-cell small{display:block;font-weight:400;color:#8a7a5c;font-size:.85rem}
+table.week .wicon{font-size:1.6rem;margin-right:8px;vertical-align:middle}
+table.week td .box{display:inline-block;width:34px;height:34px;border:3px solid #555;border-radius:8px;background:#fff}
+table.week.bw th{background:#eee}
+table.week.bw .wicon{filter:grayscale(1)}
+.empty-note{font-size:1.15rem;color:#b3402a;font-weight:700;margin:22px auto}
+@media (max-width:640px){.step-card .icon{font-size:2.3rem}.step-card .sname{font-size:1.35rem}.step-card .tick{width:42px;height:42px}table.week td.step-cell{white-space:normal;font-size:.95rem;padding-left:6px}table.week td .box{width:26px;height:26px;border-width:2.5px}table.week th{font-size:.9rem}}
+@media print{.empty-note{display:none}.step-card{padding:9px 14px;margin:9px 0}.step-card .icon{font-size:2.3rem}.step-card .sname{font-size:1.4rem}table.week td{padding:6px 3px}}
+h1,h2{font-family:Georgia,'Times New Roman',serif}
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}</style><nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="../games/">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="../about.html">About</a></nav>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="word-scramble-generator.html">Word Scramble</a>
+    <a href="scavenger-hunt-generator.html">Treasure Hunt</a>
+    <a href="party-invitation-generator.html">Invitations</a>
+    <a href="color-by-number-generator.html">Color by Number</a>
+    <a href="photo-coloring-generator.html">Photo Coloring</a>
+    <a href="lunchbox-notes-generator.html">Lunchbox Notes</a>
+    <a href="spot-difference-generator.html">Spot the Difference</a>
+    <a href="math-worksheet-generator.html">Math Worksheets</a>
+    <a href="multiplication-chart-generator.html">Times Table</a>
+    <a href="clock-worksheet-generator.html">Telling Time</a>
+    <a href="pinyin-practice-generator.html">Pinyin Practice</a>
+    <a href="scissor-skills-generator.html">Scissor Skills</a>
+    <a href="routine-chart-generator.html">Routine Chart</a>
+    <a href="calendar/">Calendar</a>
+    <a href="../games/">🎮 Games</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
+  <h1 data-i18n="h1">Morning &amp; Bedtime Routine Chart Generator</h1>
+  <p class="lede" data-i18n="lede">Pick the steps your child does each morning or at bedtime,
+  put them in your order, add your own steps, then print one page of big picture cards to
+  tick off — or a weekly grid with a box for every day. No sign-up, no watermark.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="routine" data-i18n="routine">Routine</label>
+        <select id="routine">
+          <option value="morning" selected>Morning routine</option>
+          <option value="bedtime">Bedtime routine</option>
+        </select>
+      </div>
+      <div>
+        <label for="layout" data-i18n="layout">Layout</label>
+        <select id="layout">
+          <option value="flow" selected>Big step cards (one page)</option>
+          <option value="week">Weekly check-off grid</option>
+        </select>
+      </div>
+      <div>
+        <label for="theme" data-i18n="theme">Colors</label>
+        <select id="theme">
+          <option value="color" selected>Color</option>
+          <option value="bw">Black &amp; white (ink saver)</option>
+        </select>
+      </div>
+      <div>
+        <label for="child-name" data-i18n="childName">Child's name (optional)</label>
+        <input type="text" id="child-name" value="" maxlength="20">
+      </div>
+    </div>
+    <p class="note" data-i18n="editorHint">Tick the steps to include, use ↑ ↓ to reorder.
+    Custom steps can be deleted with ✕.</p>
+    <div class="steps-editor" id="steps-editor"></div>
+    <div class="custom-add">
+      <div class="grow">
+        <label for="custom-text" data-i18n="customLabel">Add your own step</label>
+        <input type="text" id="custom-text" value="" maxlength="24">
+      </div>
+      <div>
+        <label for="custom-icon" data-i18n="iconLabel">Picture</label>
+        <select id="custom-icon">
+          <option value="⭐" selected>⭐</option>
+          <option value="🐱">🐱</option>
+          <option value="🎨">🎨</option>
+          <option value="🎵">🎵</option>
+          <option value="📚">📚</option>
+          <option value="🧦">🧦</option>
+          <option value="🍎">🍎</option>
+          <option value="🥛">🥛</option>
+          <option value="✋">✋</option>
+          <option value="💦">💦</option>
+          <option value="🧴">🧴</option>
+          <option value="🛏️">🛏️</option>
+        </select>
+      </div>
+      <button class="btn secondary" id="add-custom" type="button" data-i18n="add">Add step</button>
+    </div>
+    <div class="actions">
+      <button class="btn" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+      <button class="btn secondary" id="reset" type="button" data-i18n="reset">Reset steps</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <h2 id="sheet-title">Morning Routine</h2>
+    <p class="note" id="instruction"></p>
+    <div id="sheet"></div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <h2 data-i18n="how-h">How to use it</h2>
+  <p data-i18n="how-p">Choose morning or bedtime, tick the steps that fit your family,
+  reorder them with the arrows, and add anything that's missing — feeding the cat, putting
+  on socks. Print the big step cards and put the page where your child can see it, then tick
+  each box as the step is done. The weekly grid gives one row per step and a box for each
+  day from Monday to Sunday, handy on the fridge door.</p>
+
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want ready-made Christmas activities too?</h2>
+    <p data-i18n="pack-p">The Nuonuo and Ali Christmas Family Activity Pack has 54 bilingual
+    pages of parent-child activities to print at home.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the Christmas activity pack — $7.99</a>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a></p>
+</footer>
+<script src="js/routine-chart.js?v=20261218b"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var RC = window.RoutineChart;
+  var I18N = {
+    en: { h1:'Morning & Bedtime Routine Chart Generator',
+      lede:'Pick the steps your child does each morning or at bedtime, put them in your order, add your own steps, then print one page of big picture cards to tick off — or a weekly grid with a box for every day. No sign-up, no watermark.',
+      routine:'Routine', layout:'Layout', theme:'Colors',
+      childName:"Child's name (optional)",
+      editorHint:'Tick the steps to include, use ↑ ↓ to reorder. Custom steps can be deleted with ✕.',
+      customLabel:'Add your own step', iconLabel:'Picture', add:'Add step',
+      print:'Print / Save as PDF', reset:'Reset steps',
+      customPh:'e.g. Feed the cat',
+      up:'Move up', down:'Move down', del:'Delete step',
+      'how-h':'How to use it',
+      'how-p':'Choose morning or bedtime, tick the steps that fit your family, reorder them with the arrows, and add anything that\'s missing — feeding the cat, putting on socks. Print the big step cards and put the page where your child can see it, then tick each box as the step is done. The weekly grid gives one row per step and a box for each day from Monday to Sunday, handy on the fridge door.',
+      'pack-h':'Want ready-made Christmas activities too?',
+      'pack-p':'The Nuonuo and Ali Christmas Family Activity Pack has 54 bilingual pages of parent-child activities to print at home.',
+      'pack-btn':'Get the Christmas activity pack — $7.99',
+      routines:{morning:'Morning routine',bedtime:'Bedtime routine'},
+      layouts:{flow:'Big step cards (one page)',week:'Weekly check-off grid'},
+      themes:{color:'Color',bw:'Black & white (ink saver)'},
+      title:function(routine,layout,name){
+        var base = routine==='morning' ? 'Morning Routine' : 'Bedtime Routine';
+        var t = name ? name+'’s '+base : base;
+        return layout==='week' ? t+' — Weekly Check-off' : t;},
+      instruction:'Put it where your child can see it, and tick each step as it\'s done.',
+      empty:'No steps ticked yet — tick at least one step above.',
+      status:function(n){ return n+' step'+(n===1?'':'s')+' on the chart. To save a PDF, choose “Save as PDF” in the print dialog.';},
+      needText:'Type the step first, then press “Add step”.',
+      tooMany:'That\'s the most steps that fit on one page ('+RC.MAX_STEPS+').'
+    },
+    zh: { h1:'晨间 / 睡前流程图生成器',
+      lede:'选好孩子早上或睡前要做的事，按你家的顺序排好，还能自己加步骤，打印一页大图卡片贴墙上，做完一步勾一步；也能打印一周打卡表，每天一格。免注册、无水印。',
+      routine:'流程', layout:'版式', theme:'颜色',
+      childName:'孩子名字（可选）',
+      editorHint:'勾选要用的步骤，用 ↑ ↓ 调整顺序；自己加的步骤点 ✕ 删除。',
+      customLabel:'加一个自己的步骤', iconLabel:'图标', add:'添加步骤',
+      print:'打印 / 存为 PDF', reset:'恢复默认步骤',
+      customPh:'比如：喂小猫',
+      up:'上移', down:'下移', del:'删除这一步',
+      'how-h':'怎么用',
+      'how-p':'先选晨间还是睡前，勾上适合你家的步骤，用箭头排好顺序，缺的自己加——喂小猫、穿袜子都行。打印大图卡片，贴在孩子看得见的地方，做完一步勾一步。一周打卡版每行一个步骤、周一到周日每天一格，贴冰箱门上正好。',
+      'pack-h':'还想要现成的圣诞亲子活动？',
+      'pack-p':'《糯糯和阿栗圣诞亲子活动包》54 页中英双语亲子活动，在家打印就能玩。',
+      'pack-btn':'圣诞亲子活动包 $7.99',
+      routines:{morning:'晨间流程',bedtime:'睡前流程'},
+      layouts:{flow:'大卡片流程图（一页贴墙）',week:'一周打卡表'},
+      themes:{color:'彩色',bw:'黑白（省墨）'},
+      title:function(routine,layout,name){
+        var base = routine==='morning' ? '晨间流程' : '睡前流程';
+        var t = name ? name+'的'+base : base;
+        return layout==='week' ? t+' · 一周打卡' : t;},
+      instruction:'贴在孩子看得见的地方，做完一步勾一步。',
+      empty:'还没勾选步骤——在上面至少勾一步。',
+      status:function(n){ return '图上共 '+n+' 步；存 PDF 在打印窗口选“另存为 PDF”。';},
+      needText:'先输入步骤文字，再点“添加步骤”。',
+      tooMany:'一页最多放 '+RC.MAX_STEPS+' 步，已经满了。'
+    }
+  };
+  var lang = 'en';
+  var PALETTE = [
+    ['#fff3e0','#e08a3c'],['#e8f5e9','#5da564'],['#e3f2fd','#5b8fd6'],
+    ['#fce4ec','#d66a92'],['#fff8e1','#d9a92b'],['#f3e5f5','#9a6fc0'],
+    ['#e0f2f1','#4fa8a0'],['#fbe9e7','#d4704f']
+  ];
+  function freshSteps(key) {
+    return RC.PRESETS[key].map(function (s) {
+      return { id:s.id, icon:s.icon, zh:s.zh, en:s.en, enabled:true };
+    });
+  }
+  var state = { morning:freshSteps('morning'), bedtime:freshSteps('bedtime') };
+  var customSeq = 0;
+
+  function current() { return state[$('routine').value]; }
+  function printSteps() {
+    var list = current();
+    var ids = list.filter(function (s) { return s.enabled; })
+                  .map(function (s) { return s.id; });
+    var custom = list.filter(function (s) { return s.custom; });
+    return RC.buildChart($('routine').value, ids, custom);
+  }
+  function primary(s) { return lang === 'zh' ? s.zh : s.en; }
+  function secondary(s) {
+    var other = lang === 'zh' ? s.en : s.zh;
+    return other === primary(s) ? '' : other;
+  }
+
+  function renderEditor() {
+    var t = I18N[lang], list = current();
+    $('steps-editor').innerHTML = list.map(function (s, i) {
+      var sub = secondary(s);
+      return '<div class="step-row' + (s.enabled ? '' : ' off') + '">' +
+        '<input type="checkbox" data-act="toggle" data-i="' + i + '"' +
+          (s.enabled ? ' checked' : '') + ' aria-label="' + RC.escapeHtml(primary(s)) + '">' +
+        '<span class="ricon">' + RC.escapeHtml(s.icon) + '</span>' +
+        '<span class="rname">' + RC.escapeHtml(primary(s)) +
+          (sub ? '<small>' + RC.escapeHtml(sub) + '</small>' : '') + '</span>' +
+        '<button type="button" data-act="up" data-i="' + i + '"' +
+          (i === 0 ? ' disabled' : '') + ' aria-label="' + t.up + '">↑</button>' +
+        '<button type="button" data-act="down" data-i="' + i + '"' +
+          (i === list.length - 1 ? ' disabled' : '') + ' aria-label="' + t.down + '">↓</button>' +
+        (s.custom ? '<button type="button" data-act="del" data-i="' + i +
+          '" aria-label="' + t.del + '">✕</button>' : '') +
+        '</div>';
+    }).join('');
+  }
+
+  function renderSheet() {
+    var t = I18N[lang], steps = printSteps();
+    var bw = $('theme').value === 'bw';
+    var name = RC.cleanText($('child-name').value, 20);
+    $('sheet-title').textContent =
+      t.title($('routine').value, $('layout').value, name);
+    $('instruction').textContent = t.instruction;
+    if (!steps.length) {
+      $('sheet').innerHTML = '<p class="empty-note">' + t.empty + '</p>';
+    } else if ($('layout').value === 'week') {
+      var head = '<tr><th></th>' + RC.DAYS.map(function (d) {
+        var p = lang === 'zh' ? d.zh : d.en, s = lang === 'zh' ? d.en : d.zh;
+        return '<th>' + p + '<small>' + s + '</small></th>';
+      }).join('') + '</tr>';
+      var body = RC.weekGrid(steps).map(function (row) {
+        var s = row.step, sub = secondary(s);
+        return '<tr><td class="step-cell"><span class="wicon">' +
+          RC.escapeHtml(s.icon) + '</span>' + RC.escapeHtml(primary(s)) +
+          (sub ? '<small>' + RC.escapeHtml(sub) + '</small>' : '') + '</td>' +
+          row.cells.map(function () { return '<td><span class="box"></span></td>'; }).join('') +
+          '</tr>';
+      }).join('');
+      $('sheet').innerHTML = '<div class="week-wrap"><table class="week' +
+        (bw ? ' bw' : '') + '">' + head + body + '</table></div>';
+    } else {
+      $('sheet').innerHTML = '<div class="flow' + (bw ? ' bw' : '') + '">' +
+        steps.map(function (s, i) {
+          var c = PALETTE[i % PALETTE.length], sub = secondary(s);
+          return '<div class="step-card" style="background:' + c[0] +
+            ';border-color:' + c[1] + '">' +
+            '<span class="num" style="background:' + c[1] + '">' + (i + 1) + '</span>' +
+            '<span class="icon">' + RC.escapeHtml(s.icon) + '</span>' +
+            '<span class="sname">' + RC.escapeHtml(primary(s)) +
+              (sub ? '<small>' + RC.escapeHtml(sub) + '</small>' : '') + '</span>' +
+            '<span class="tick" aria-hidden="true"></span></div>';
+        }).join('') + '</div>';
+    }
+    $('status').textContent = t.status(steps.length);
+  }
+  function renderAll() { renderEditor(); renderSheet(); }
+
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    [['routine', t.routines], ['layout', t.layouts],
+     ['theme', t.themes]].forEach(function (pair) {
+      var sel = $(pair[0]);
+      for (var i = 0; i < sel.options.length; i++) {
+        if (pair[1][sel.options[i].value]) sel.options[i].textContent = pair[1][sel.options[i].value];
+      }
+    });
+    $('custom-text').placeholder = t.customPh;
+    renderAll();
+    document.dispatchEvent(new Event('langchange'));
+  }
+
+  $('steps-editor').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn || btn.disabled) return;
+    var i = parseInt(btn.getAttribute('data-i'), 10), act = btn.getAttribute('data-act');
+    var key = $('routine').value;
+    if (act === 'up') state[key] = RC.moveStep(state[key], i, -1);
+    else if (act === 'down') state[key] = RC.moveStep(state[key], i, 1);
+    else if (act === 'del') state[key].splice(i, 1);
+    else return;
+    renderAll();
+  });
+  $('steps-editor').addEventListener('change', function (e) {
+    var box = e.target.closest('input[data-act="toggle"]');
+    if (!box) return;
+    var i = parseInt(box.getAttribute('data-i'), 10);
+    current()[i].enabled = box.checked;
+    box.closest('.step-row').classList.toggle('off', !box.checked);
+    renderSheet();
+  });
+  function addCustom() {
+    var t = I18N[lang], list = current();
+    if (list.length >= RC.MAX_STEPS) { $('status').textContent = t.tooMany; return; }
+    var step = RC.makeCustomStep($('custom-text').value, $('custom-icon').value,
+      'c-' + $('routine').value + '-' + (++customSeq));
+    if (!step) { $('status').textContent = t.needText; return; }
+    step.enabled = true;
+    list.push(step);
+    $('custom-text').value = '';
+    renderAll();
+  }
+  $('add-custom').addEventListener('click', addCustom);
+  $('custom-text').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); addCustom(); }
+  });
+  $('routine').addEventListener('change', renderAll);
+  $('layout').addEventListener('change', renderSheet);
+  $('theme').addEventListener('change', renderSheet);
+  $('child-name').addEventListener('input', renderSheet);
+  $('reset').addEventListener('click', function () {
+    state[$('routine').value] = freshSteps($('routine').value);
+    renderAll();
+  });
+  $('print').addEventListener('click', function () { window.print(); });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyLang();
+  });
+
+  applyLang();
+})();
+</script>
+<script src="js/print-texture.js?v=20261217d"></script>
+<script src="js/nav-i18n.js?v=20261218a"></script>
+<script src="js/convert.js?v=20261217e"></script>
+</body>
+</html>
