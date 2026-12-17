@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer Toolbox — JSON Formatter, Base64, URL Encode, Timestamp, UUID &amp; SHA Hash</title>
+<meta name="description" content="Free online developer tools that run entirely in your browser: JSON formatter and validator, Base64 encode/decode, URL encode/decode, Unix timestamp converter, UUID generator, SHA-1/256/384/512 hash and JWT decoder. No sign-up, nothing is uploaded.">
+<link rel="canonical" href="https://play.msntyz.com/tools/">
+<meta property="og:title" content="Developer Toolbox — JSON, Base64, URL, Timestamp, UUID, SHA">
+<meta property="og:description" content="Free developer tools running 100% locally in your browser. JSON formatter, Base64, URL encoding, timestamp converter, UUID generator, SHA hash, JWT decoder.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/tools/">
+<meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Developer Toolbox","url":"https://play.msntyz.com/tools/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"JSON formatter, Base64 and URL encode/decode, Unix timestamp converter, UUID generator, SHA hash and JWT decoder. Runs entirely in the browser."}
+</script>
+<style>
+:root{--ink:#2b2118;--muted:#6f6154;--paper:#fffdf7;--bg:#f6efe3;--accent:#b3402a;--accent2:#2e6b4f;--line:#e3d5bd;--card:#fff;--code:#1f2937}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--accent)}
+.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}
+.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.topnav a:hover{background:rgba(255,255,255,.14)}
+main{max-width:960px;margin:0 auto;padding:26px 16px 10px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:.1em 0 .3em;color:#14532d}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:1.45rem;margin:0 0 .25em;color:#14532d}
+.lede{font-size:1.08rem;color:var(--muted);max-width:46em;margin:0 0 8px}
+.privacy{display:inline-block;background:#dcfce7;color:#14532d;border:1px solid #86efac;border-radius:999px;padding:5px 14px;font-size:.92rem;font-weight:700;margin:6px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.chips a{background:var(--paper);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;border-radius:999px;padding:9px 16px;font-weight:700;font-size:.95rem;min-height:44px;display:inline-flex;align-items:center}
+.chips a:hover{border-color:var(--accent2);color:var(--accent2)}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 4px 16px rgba(60,40,10,.06);scroll-margin-top:16px}
+.tool p.desc{color:var(--muted);margin:.1em 0 12px}
+label.f{display:block;font-weight:700;margin:12px 0 4px;font-size:.95rem}
+textarea,input[type=text],input[type=number],input[type=datetime-local],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;font-size:.95rem;background:var(--paper);color:var(--ink)}
+textarea{min-height:110px;resize:vertical;word-break:break-all}
+textarea.out{background:#f3f4f6}
+textarea:focus,input:focus,select:focus{outline:3px solid #f59e0b;outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.row .grow{flex:1 1 200px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-size:1rem;font-family:inherit;font-weight:700;cursor:pointer;min-height:44px;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:var(--accent2)}
+.btn.ghost{background:transparent;color:var(--accent2);border:1.5px solid var(--accent2)}
+.btn.small{padding:8px 14px;font-size:.92rem}
+.btn:active{transform:scale(.98)}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:.95rem;cursor:pointer;min-height:44px}
+.chk input{width:18px;height:18px;accent-color:var(--accent2)}
+.msg{margin-top:10px;font-size:.95rem;min-height:1.4em}
+.msg.ok{color:#166534;font-weight:700}
+.msg.err{color:#b91c1c;font-weight:700;word-break:break-word}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.kv .cell{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv .k{font-size:.82rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.kv .v{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.02rem;word-break:break-all;margin-top:2px}
+.kv button{margin-top:6px}
+.nowbig{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(26px,6vw,38px);font-weight:700;color:#14532d;word-break:break-all}
+.hashrow{margin-top:12px}
+.hashrow .k{font-weight:700;font-size:.9rem;color:var(--muted)}
+.hashrow .v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:#f3f4f6;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:3px;font-size:.92rem}
+.seo{color:#4b5563;line-height:1.65}
+.seo h2{margin-top:1.2em}
+footer{text-align:center;padding:16px 14px 36px;color:#6b7280;font-size:14px;line-height:1.7}
+footer a{color:#b91c1c;font-weight:700;text-decoration:none}
+#lang-toggle{position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);font-family:inherit;font-size:15px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:#14532d;color:#fff;padding:11px 22px;border-radius:999px;font-weight:700;z-index:1000;transition:transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.ad-slot{min-height:0}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="../games/">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="./">🧰 Tools</a><a href="../about.html">About</a></nav>
+<button id="lang-toggle" type="button" aria-label="Switch language / 切换语言">中文</button>
+<main>
+<h1 data-i18n="h1">Developer Toolbox</h1>
+<p class="lede" data-i18n="lede">Everyday developer tools in one page: format JSON, encode and decode Base64 and URLs, convert Unix timestamps, generate UUIDs, hash text with SHA, and peek inside a JWT.</p>
+<span class="privacy" data-i18n="privacy">🔒 100% local — everything runs in your browser, nothing is uploaded or stored.</span>
+
+<nav class="chips" aria-label="Tools">
+<a href="#json">JSON</a><a href="#base64">Base64</a><a href="#url" data-i18n="chipUrl">URL Encode</a><a href="#timestamp" data-i18n="chipTs">Timestamp</a><a href="#uuid">UUID</a><a href="#hash" data-i18n="chipHash">SHA Hash</a><a href="#jwt">JWT</a>
+</nav>
+
+<!-- JSON -->
+<section class="tool" id="json">
+<h2 data-i18n="jsonH">JSON Formatter &amp; Validator</h2>
+<p class="desc" data-i18n="jsonD">Paste JSON to pretty-print it, minify it, or check whether it is valid. Errors point at the problem so you can fix them fast.</p>
+<label class="f" for="json-in" data-i18n="input">Input</label>
+<textarea id="json-in" spellcheck="false" placeholder='{"name":"Nuonuo","tags":["panda","hedgehog"],"cute":true}'></textarea>
+<div class="row">
+<button class="btn" id="json-format" type="button" data-i18n="format">Format</button>
+<button class="btn secondary" id="json-minify" type="button" data-i18n="minify">Minify</button>
+<button class="btn ghost" id="json-validate" type="button" data-i18n="validate">Validate</button>
+<label class="chk"><span data-i18n="indent">Indent</span>
+<select id="json-indent" style="width:auto"><option value="2">2</option><option value="4">4</option><option value="tab">Tab</option></select></label>
+<button class="btn ghost small" id="json-sample" type="button" data-i18n="sample">Sample</button>
+<button class="btn ghost small" data-clear="json-in,json-out" data-msg="json-msg" type="button" data-i18n="clear">Clear</button>
+</div>
+<label class="f" for="json-out" data-i18n="output">Output</label>
+<textarea id="json-out" class="out" readonly spellcheck="false"></textarea>
+<div class="row"><button class="btn secondary small" data-copy="json-out" type="button" data-i18n="copy">Copy output</button></div>
+<p class="msg" id="json-msg" aria-live="polite"></p>
+</section>
+
+<!-- Base64 -->
+<section class="tool" id="base64">
+<h2 data-i18n="b64H">Base64 Encode / Decode</h2>
+<p class="desc" data-i18n="b64D">UTF-8 safe, so Chinese, emoji and accents survive the round trip. Decoding also accepts URL-safe Base64 (- and _) and missing padding.</p>
+<label class="f" for="b64-in" data-i18n="input">Input</label>
+<textarea id="b64-in" spellcheck="false" data-i18n-ph="b64Ph" placeholder="Type text to encode, or paste Base64 to decode"></textarea>
+<div class="row">
+<button class="btn" id="b64-enc" type="button" data-i18n="encode">Encode</button>
+<button class="btn secondary" id="b64-dec" type="button" data-i18n="decode">Decode</button>
+<label class="chk"><input type="checkbox" id="b64-urlsafe"><span data-i18n="urlsafe">URL-safe output</span></label>
+<button class="btn ghost small" data-swap="b64-in,b64-out" type="button" data-i18n="swap">⇅ Swap</button>
+<button class="btn ghost small" data-clear="b64-in,b64-out" data-msg="b64-msg" type="button" data-i18n="clear">Clear</button>
+</div>
+<label class="f" for="b64-out" data-i18n="output">Output</label>
+<textarea id="b64-out" class="out" readonly spellcheck="false"></textarea>
+<div class="row"><button class="btn secondary small" data-copy="b64-out" type="button" data-i18n="copy">Copy output</button></div>
+<p class="msg" id="b64-msg" aria-live="polite"></p>
+</section>
+
+<!-- URL -->
+<section class="tool" id="url">
+<h2 data-i18n="urlH">URL Encode / Decode</h2>
+<p class="desc" data-i18n="urlD">Percent-encode a query value or a whole URL, and decode percent-encoded text back to readable characters.</p>
+<label class="f" for="url-in" data-i18n="input">Input</label>
+<textarea id="url-in" spellcheck="false" data-i18n-ph="urlPh" placeholder="e.g. https://example.com/search?q=hello world&amp;lang=中文"></textarea>
+<div class="row">
+<button class="btn" id="url-enc" type="button" data-i18n="encode">Encode</button>
+<button class="btn secondary" id="url-dec" type="button" data-i18n="decode">Decode</button>
+<label class="chk"><input type="checkbox" id="url-full"><span data-i18n="fullUrl">Whole URL (keep : / ? &amp; =)</span></label>
+<button class="btn ghost small" data-swap="url-in,url-out" type="button" data-i18n="swap">⇅ Swap</button>
+<button class="btn ghost small" data-clear="url-in,url-out" data-msg="url-msg" type="button" data-i18n="clear">Clear</button>
+</div>
+<label class="f" for="url-out" data-i18n="output">Output</label>
+<textarea id="url-out" class="out" readonly spellcheck="false"></textarea>
+<div class="row"><button class="btn secondary small" data-copy="url-out" type="button" data-i18n="copy">Copy output</button></div>
+<p class="msg" id="url-msg" aria-live="polite"></p>
+</section>
+
+<!-- Timestamp -->
+<section class="tool" id="timestamp">
+<h2 data-i18n="tsH">Unix Timestamp Converter</h2>
+<p class="desc" data-i18n="tsD">Convert between Unix timestamps (seconds or milliseconds, auto-detected) and human dates in your local time zone and UTC.</p>
+<label class="f" data-i18n="tsNow">Current Unix time</label>
+<div class="nowbig" id="ts-now-sec">—</div>
+<div class="kv">
+<div class="cell"><div class="k" data-i18n="tsNowMs">Milliseconds</div><div class="v" id="ts-now-ms">—</div></div>
+<div class="cell"><div class="k" data-i18n="tsNowLocal">Local time</div><div class="v" id="ts-now-local">—</div></div>
+<div class="cell"><div class="k">UTC / ISO 8601</div><div class="v" id="ts-now-iso">—</div></div>
+</div>
+<div class="row"><button class="btn secondary small" id="ts-copy-now" type="button" data-i18n="copyNow">Copy current seconds</button></div>
+
+<label class="f" for="ts-in" data-i18n="tsToDate">Timestamp → date</label>
+<div class="row" style="margin-top:0">
+<div class="grow"><input type="text" id="ts-in" inputmode="numeric" spellcheck="false" placeholder="1735689600"></div>
+<button class="btn" id="ts-convert" type="button" data-i18n="convert">Convert</button>
+</div>
+<div class="kv" id="ts-result" hidden>
+<div class="cell"><div class="k" data-i18n="local">Local</div><div class="v" id="ts-r-local"></div></div>
+<div class="cell"><div class="k">UTC</div><div class="v" id="ts-r-utc"></div></div>
+<div class="cell"><div class="k">ISO 8601</div><div class="v" id="ts-r-iso"></div></div>
+<div class="cell"><div class="k" data-i18n="detected">Detected unit</div><div class="v" id="ts-r-unit"></div></div>
+</div>
+<p class="msg" id="ts-msg" aria-live="polite"></p>
+
+<label class="f" for="ts-date" data-i18n="dateToTs">Date → timestamp</label>
+<div class="row" style="margin-top:0">
+<div class="grow"><input type="datetime-local" id="ts-date" step="1"></div>
+<button class="btn" id="ts-date-convert" type="button" data-i18n="convert">Convert</button>
+<button class="btn ghost small" id="ts-date-now" type="button" data-i18n="useNow">Use now</button>
+</div>
+<div class="kv" id="ts-date-result" hidden>
+<div class="cell"><div class="k" data-i18n="seconds">Seconds</div><div class="v" id="ts-d-sec"></div></div>
+<div class="cell"><div class="k" data-i18n="millis">Milliseconds</div><div class="v" id="ts-d-ms"></div></div>
+</div>
+<p class="msg" id="ts-date-msg" aria-live="polite"></p>
+</section>
+
+<!-- UUID -->
+<section class="tool" id="uuid">
+<h2 data-i18n="uuidH">UUID Generator (v4)</h2>
+<p class="desc" data-i18n="uuidD">Random version-4 UUIDs from your browser's cryptographic random source. Generate up to 100 at once.</p>
+<div class="row" style="margin-top:0">
+<label class="chk"><span data-i18n="count">Count</span>
+<input type="number" id="uuid-count" value="5" min="1" max="100" style="width:90px"></label>
+<label class="chk"><input type="checkbox" id="uuid-upper"><span data-i18n="uppercase">Uppercase</span></label>
+<label class="chk"><input type="checkbox" id="uuid-nohyphen"><span data-i18n="noHyphens">No hyphens</span></label>
+<button class="btn" id="uuid-gen" type="button" data-i18n="generate">Generate</button>
+</div>
+<label class="f" for="uuid-out" data-i18n="output">Output</label>
+<textarea id="uuid-out" class="out" readonly spellcheck="false"></textarea>
+<div class="row"><button class="btn secondary small" data-copy="uuid-out" type="button" data-i18n="copyAll">Copy all</button></div>
+<p class="msg" id="uuid-msg" aria-live="polite"></p>
+</section>
+
+<!-- Hash -->
+<section class="tool" id="hash">
+<h2 data-i18n="hashH">SHA Hash Generator</h2>
+<p class="desc" data-i18n="hashD">SHA-1, SHA-256, SHA-384 and SHA-512 digests of your text (UTF-8), computed with the Web Crypto API. Note: a hash is one-way — it cannot be decrypted back.</p>
+<label class="f" for="hash-in" data-i18n="input">Input</label>
+<textarea id="hash-in" spellcheck="false" data-i18n-ph="hashPh" placeholder="Type or paste text to hash"></textarea>
+<div class="row">
+<button class="btn" id="hash-go" type="button" data-i18n="hashBtn">Compute hashes</button>
+<button class="btn ghost small" data-clear="hash-in" data-msg="hash-msg" type="button" data-i18n="clear">Clear</button>
+</div>
+<div id="hash-results"></div>
+<p class="msg" id="hash-msg" aria-live="polite"></p>
+</section>
+
+<!-- JWT -->
+<section class="tool" id="jwt">
+<h2 data-i18n="jwtH">JWT Decoder</h2>
+<p class="desc" data-i18n="jwtD">Decode a JSON Web Token's header and payload locally. This only reads the token — it does not verify the signature, so never trust an unverified token.</p>
+<label class="f" for="jwt-in">JWT</label>
+<textarea id="jwt-in" spellcheck="false" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signature"></textarea>
+<div class="row">
+<button class="btn" id="jwt-go" type="button" data-i18n="decode">Decode</button>
+<button class="btn ghost small" data-clear="jwt-in,jwt-header,jwt-payload" data-msg="jwt-msg" type="button" data-i18n="clear">Clear</button>
+</div>
+<label class="f" for="jwt-header" data-i18n="jwtHeader">Header</label>
+<textarea id="jwt-header" class="out" readonly spellcheck="false"></textarea>
+<label class="f" for="jwt-payload" data-i18n="jwtPayload">Payload</label>
+<textarea id="jwt-payload" class="out" readonly spellcheck="false"></textarea>
+<p class="msg" id="jwt-msg" aria-live="polite"></p>
+</section>
+
+<div class="ad-slot"><!-- AD SLOT placeholder --></div>
+
+<section class="seo">
+<h2 data-i18n="seoH">Why use a local developer toolbox?</h2>
+<p data-i18n="seoP1">Developers paste sensitive things into online tools all day: API responses, tokens, encoded payloads, timestamps from logs. If a tool sends that text to a server, you have no idea where it ends up. Every tool on this page runs entirely in your browser with built-in JavaScript and the Web Crypto API — open your network tab and you will see zero requests when you click a button. That makes it safe for work data, and fast enough to keep pinned in a tab.</p>
+<p data-i18n="seoP2">A few honest notes: Base64 and URL encoding are encodings, not encryption — anyone can decode them. SHA hashes are one-way fingerprints, good for checksums and integrity, not for storing passwords on their own. And the JWT decoder reads a token without verifying its signature; always verify tokens on your server before trusting them.</p>
+<h2 data-i18n="faqH">Common questions</h2>
+<p><b data-i18n="faq1q">Is my data uploaded anywhere?</b><br><span data-i18n="faq1a">No. All conversion, generation and hashing happens locally in this tab. Nothing is sent, logged or stored, and the page works offline once loaded.</span></p>
+<p><b data-i18n="faq2q">Seconds or milliseconds — which timestamp do I have?</b><br><span data-i18n="faq2a">A current Unix time in seconds has 10 digits; in milliseconds it has 13. The converter detects the unit automatically (it also handles microseconds) and tells you which one it found.</span></p>
+<p><b data-i18n="faq3q">Why does my Base64 contain - and _ instead of + and /?</b><br><span data-i18n="faq3a">That is URL-safe Base64, used in JWTs and URLs where + and / would break things. The decoder here accepts both alphabets, with or without = padding.</span></p>
+</section>
+</main>
+<footer>
+<span data-i18n="foot1">Free tools &amp; games, no sign-up.</span><br>
+<a href="../" data-i18n="footWord">Word Search</a> · <a href="../games/" data-i18n="footGames">Games</a> · <a href="../printable/" data-i18n="footPrint">Printables</a> · <a href="../about.html" data-i18n="footAbout">About</a>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var I18N={
+en:{h1:'Developer Toolbox',lede:'Everyday developer tools in one page: format JSON, encode and decode Base64 and URLs, convert Unix timestamps, generate UUIDs, hash text with SHA, and peek inside a JWT.',privacy:'🔒 100% local — everything runs in your browser, nothing is uploaded or stored.',chipUrl:'URL Encode',chipTs:'Timestamp',chipHash:'SHA Hash',input:'Input',output:'Output',clear:'Clear',copy:'Copy output',copyAll:'Copy all',encode:'Encode',decode:'Decode',swap:'⇅ Swap',convert:'Convert',copied:'Copied ✓',copyFail:'Copy failed — select and copy manually',empty:'Please enter something first.',jsonH:'JSON Formatter & Validator',jsonD:'Paste JSON to pretty-print it, minify it, or check whether it is valid. Errors point at the problem so you can fix them fast.',format:'Format',minify:'Minify',validate:'Validate',indent:'Indent',sample:'Sample',jsonValid:'✓ Valid JSON',jsonInvalid:'✗ Invalid JSON: ',jsonType:'top-level type',jsonKeys:'keys/items',b64H:'Base64 Encode / Decode',b64D:'UTF-8 safe, so Chinese, emoji and accents survive the round trip. Decoding also accepts URL-safe Base64 (- and _) and missing padding.',b64Ph:'Type text to encode, or paste Base64 to decode',urlsafe:'URL-safe output',b64Bad:'✗ That does not look like valid Base64 (or the decoded bytes are not UTF-8 text).',urlH:'URL Encode / Decode',urlD:'Percent-encode a query value or a whole URL, and decode percent-encoded text back to readable characters.',urlPh:'e.g. https://example.com/search?q=hello world&lang=中文',fullUrl:'Whole URL (keep : / ? & =)',urlBad:'✗ Invalid percent-encoding — check for stray % signs.',tsH:'Unix Timestamp Converter',tsD:'Convert between Unix timestamps (seconds or milliseconds, auto-detected) and human dates in your local time zone and UTC.',tsNow:'Current Unix time',tsNowMs:'Milliseconds',tsNowLocal:'Local time',copyNow:'Copy current seconds',tsToDate:'Timestamp → date',dateToTs:'Date → timestamp',local:'Local',detected:'Detected unit',seconds:'Seconds',millis:'Milliseconds',useNow:'Use now',unitSec:'seconds',unitMs:'milliseconds',unitUs:'microseconds',tsBad:'✗ Enter a number, e.g. 1735689600 (seconds) or 1735689600000 (milliseconds).',tsPickDate:'✗ Pick a date and time first.',uuidH:'UUID Generator (v4)',uuidD:"Random version-4 UUIDs from your browser's cryptographic random source. Generate up to 100 at once.",count:'Count',uppercase:'Uppercase',noHyphens:'No hyphens',generate:'Generate',uuidDone:' generated ✓',hashH:'SHA Hash Generator',hashD:'SHA-1, SHA-256, SHA-384 and SHA-512 digests of your text (UTF-8), computed with the Web Crypto API. Note: a hash is one-way — it cannot be decrypted back.',hashPh:'Type or paste text to hash',hashBtn:'Compute hashes',hashNoCrypto:'✗ Web Crypto is unavailable here (it needs a secure context: HTTPS or localhost).',jwtH:'JWT Decoder',jwtD:"Decode a JSON Web Token's header and payload locally. This only reads the token — it does not verify the signature, so never trust an unverified token.",jwtHeader:'Header',jwtPayload:'Payload',jwtBad:'✗ Not a JWT: expected three dot-separated parts with JSON header and payload.',jwtExp:'exp (expiry)',jwtIat:'iat (issued at)',jwtExpired:'expired',jwtValid:'not expired yet',seoH:'Why use a local developer toolbox?',seoP1:'Developers paste sensitive things into online tools all day: API responses, tokens, encoded payloads, timestamps from logs. If a tool sends that text to a server, you have no idea where it ends up. Every tool on this page runs entirely in your browser with built-in JavaScript and the Web Crypto API — open your network tab and you will see zero requests when you click a button. That makes it safe for work data, and fast enough to keep pinned in a tab.',seoP2:'A few honest notes: Base64 and URL encoding are encodings, not encryption — anyone can decode them. SHA hashes are one-way fingerprints, good for checksums and integrity, not for storing passwords on their own. And the JWT decoder reads a token without verifying its signature; always verify tokens on your server before trusting them.',faqH:'Common questions',faq1q:'Is my data uploaded anywhere?',faq1a:'No. All conversion, generation and hashing happens locally in this tab. Nothing is sent, logged or stored, and the page works offline once loaded.',faq2q:'Seconds or milliseconds — which timestamp do I have?',faq2a:'A current Unix time in seconds has 10 digits; in milliseconds it has 13. The converter detects the unit automatically (it also handles microseconds) and tells you which one it found.',faq3q:'Why does my Base64 contain - and _ instead of + and /?',faq3a:'That is URL-safe Base64, used in JWTs and URLs where + and / would break things. The decoder here accepts both alphabets, with or without = padding.',foot1:'Free tools & games, no sign-up.',footWord:'Word Search',footGames:'Games',footPrint:'Printables',footAbout:'About'},
+zh:{h1:'开发者工具箱',lede:'一页搞定日常开发小工具：JSON 格式化、Base64 与 URL 编解码、Unix 时间戳转换、UUID 生成、SHA 哈希，还能看一眼 JWT 里装了什么。',privacy:'🔒 100% 本地运行 — 全部在你的浏览器里算，不上传、不保存任何数据。',chipUrl:'URL 编码',chipTs:'时间戳',chipHash:'SHA 哈希',input:'输入',output:'输出',clear:'清空',copy:'复制输出',copyAll:'复制全部',encode:'编码',decode:'解码',swap:'⇅ 交换',convert:'转换',copied:'已复制 ✓',copyFail:'复制失败 — 请手动选中复制',empty:'请先输入内容。',jsonH:'JSON 格式化与校验',jsonD:'粘贴 JSON，美化排版、压缩成一行，或校验是否合法。出错时会指出问题所在，方便快速修复。',format:'格式化',minify:'压缩',validate:'校验',indent:'缩进',sample:'示例',jsonValid:'✓ JSON 合法',jsonInvalid:'✗ JSON 不合法：',jsonType:'顶层类型',jsonKeys:'键/元素数',b64H:'Base64 编码 / 解码',b64D:'支持 UTF-8，中文、emoji、带音标字母来回转换都不丢。解码同时接受 URL 安全版 Base64（- 和 _）和缺失的填充符。',b64Ph:'输入要编码的文本，或粘贴要解码的 Base64',urlsafe:'URL 安全版输出',b64Bad:'✗ 这不像是合法的 Base64（或解码后的字节不是 UTF-8 文本）。',urlH:'URL 编码 / 解码',urlD:'把查询参数或整条 URL 做百分号编码，或把编码后的文本还原成可读字符。',urlPh:'例如 https://example.com/search?q=hello world&lang=中文',fullUrl:'整条 URL（保留 : / ? & =）',urlBad:'✗ 百分号编码不合法 — 检查是否有孤立的 % 号。',tsH:'Unix 时间戳转换',tsD:'Unix 时间戳（秒或毫秒，自动识别）与人类日期互转，同时给出本地时区和 UTC 时间。',tsNow:'当前 Unix 时间',tsNowMs:'毫秒',tsNowLocal:'本地时间',copyNow:'复制当前秒数',tsToDate:'时间戳 → 日期',dateToTs:'日期 → 时间戳',local:'本地',detected:'识别单位',seconds:'秒',millis:'毫秒',useNow:'用当前时间',unitSec:'秒',unitMs:'毫秒',unitUs:'微秒',tsBad:'✗ 请输入数字，例如 1735689600（秒）或 1735689600000（毫秒）。',tsPickDate:'✗ 请先选日期和时间。',uuidH:'UUID 生成器（v4）',uuidD:'用浏览器加密级随机源生成随机 v4 UUID，一次最多 100 个。',count:'数量',uppercase:'大写',noHyphens:'去连字符',generate:'生成',uuidDone:' 个已生成 ✓',hashH:'SHA 哈希生成器',hashD:'用 Web Crypto API 计算文本（UTF-8）的 SHA-1、SHA-256、SHA-384、SHA-512 摘要。注意：哈希是单向的，无法反向解密。',hashPh:'输入或粘贴要计算哈希的文本',hashBtn:'计算哈希',hashNoCrypto:'✗ 当前环境没有 Web Crypto（需要安全上下文：HTTPS 或 localhost）。',jwtH:'JWT 解码器',jwtD:'在本地解码 JWT 的头部和载荷。这只是读取内容，不验证签名 — 未验证的令牌不要信任。',jwtHeader:'头部 Header',jwtPayload:'载荷 Payload',jwtBad:'✗ 不是 JWT：应为三段点分结构，头部和载荷为 JSON。',jwtExp:'exp（过期时间）',jwtIat:'iat（签发时间）',jwtExpired:'已过期',jwtValid:'尚未过期',seoH:'为什么用本地运行的开发者工具箱？',seoP1:'开发者整天往在线工具里粘贴敏感内容：接口返回、令牌、编码载荷、日志里的时间戳。如果工具把文本发到服务器，你根本不知道它最终落到哪里。本页每个工具都只用浏览器内置 JavaScript 和 Web Crypto API 在本地运行 — 打开网络面板点任意按钮，你会看到零请求。所以它适合处理工作数据，也快到值得常驻一个标签页。',seoP2:'几个实在话：Base64 和 URL 编码只是编码，不是加密，任何人都能解开。SHA 哈希是单向指纹，适合校验和完整性验证，不能单独拿来存密码。JWT 解码器只读不验签，信任令牌前务必在服务器端验证。',faqH:'常见问题',faq1q:'我的数据会被上传吗？',faq1a:'不会。所有转换、生成和哈希都在当前标签页本地完成，不发送、不记录、不保存，页面加载后断网也能用。',faq2q:'我手里的时间戳是秒还是毫秒？',faq2a:'当前时间的秒级时间戳是 10 位，毫秒级是 13 位。本页转换器会自动识别单位（也支持微秒），并告诉你识别结果。',faq3q:'为什么我的 Base64 里是 - 和 _ 而不是 + 和 /？',faq3a:'那是 URL 安全版 Base64，用在 JWT 和 URL 里，避免 + 和 / 破坏结构。本页解码器两种字母表都接受，有没有 = 填充都能解。',foot1:'免费工具与小游戏，无需注册。',footWord:'找词游戏',footGames:'小游戏',footPrint:'打印素材',footAbout:'关于'}
+};
+var lang='en';
+try{if((localStorage.getItem('play-lang')||localStorage.getItem('printable-lang'))==='zh')lang='zh';}catch(e){}
+function t(k){return (I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;}
+function $(id){return document.getElementById(id);}
+function applyLang(){
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  document.title=lang==='zh'?'开发者工具箱 — JSON格式化、Base64、URL编码、时间戳、UUID、SHA哈希':'Developer Toolbox — JSON Formatter, Base64, URL Encode, Timestamp, UUID & SHA Hash';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'));});
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.placeholder=t(el.getAttribute('data-i18n-ph'));});
+  $('lang-toggle').textContent=lang==='zh'?'EN':'中文';
+  try{localStorage.setItem('play-lang',lang);}catch(e){}
+  tickNow();
+}
+$('lang-toggle').addEventListener('click',function(){lang=lang==='zh'?'en':'zh';applyLang();});
+
+/* toast + copy */
+var toastTimer=null;
+function toast(text){var el=$('toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},1800);}
+function copyText(text){
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);toast(ok?t('copied'):t('copyFail'));
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast(t('copied'));},fallback);
+  }else fallback();
+}
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var v=$(btn.getAttribute('data-copy')).value;
+    if(!v){toast(t('empty'));return;}
+    copyText(v);
+  });
+});
+document.querySelectorAll('[data-clear]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    btn.getAttribute('data-clear').split(',').forEach(function(id){$(id).value='';});
+    var m=btn.getAttribute('data-msg');if(m)setMsg(m,'','');
+    if(btn.closest('#hash'))$('hash-results').innerHTML='';
+  });
+});
+document.querySelectorAll('[data-swap]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var ids=btn.getAttribute('data-swap').split(',');
+    var tmp=$(ids[0]).value;$(ids[0]).value=$(ids[1]).value;$(ids[1]).value=tmp;
+  });
+});
+function setMsg(id,text,cls){var el=$(id);el.textContent=text;el.className='msg'+(cls?' '+cls:'');}
+
+/* JSON */
+function jsonParse(){
+  var raw=$('json-in').value.trim();
+  if(!raw){setMsg('json-msg',t('empty'),'err');return null;}
+  try{return JSON.parse(raw);}
+  catch(e){setMsg('json-msg',t('jsonInvalid')+e.message,'err');return undefined;}
+}
+function jsonInfo(v){
+  var type=Array.isArray(v)?'array':(v===null?'null':typeof v);
+  var n=(v&&typeof v==='object')?Object.keys(v).length:null;
+  return t('jsonValid')+' · '+t('jsonType')+': '+type+(n!==null?' · '+t('jsonKeys')+': '+n:'');
+}
+$('json-format').addEventListener('click',function(){
+  var v=jsonParse();if(v===null||v===undefined)return;
+  var ind=$('json-indent').value;
+  $('json-out').value=JSON.stringify(v,null,ind==='tab'?'\t':Number(ind));
+  setMsg('json-msg',jsonInfo(v),'ok');
+});
+$('json-minify').addEventListener('click',function(){
+  var v=jsonParse();if(v===null||v===undefined)return;
+  $('json-out').value=JSON.stringify(v);
+  setMsg('json-msg',jsonInfo(v),'ok');
+});
+$('json-validate').addEventListener('click',function(){
+  var v=jsonParse();if(v===null||v===undefined)return;
+  setMsg('json-msg',jsonInfo(v),'ok');
+});
+$('json-sample').addEventListener('click',function(){
+  $('json-in').value='{"name":"Nuonuo","friend":"Ali","tags":["red panda","hedgehog"],"cute":true,"episodes":2}';
+  $('json-format').click();
+});
+
+/* Base64 (UTF-8 safe) */
+function b64Encode(str,urlsafe){
+  var bytes=new TextEncoder().encode(str),bin='';
+  for(var i=0;i<bytes.length;i+=0x8000){
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+  }
+  var out=btoa(bin);
+  if(urlsafe)out=out.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return out;
+}
+function b64Decode(str){
+  var s=str.replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/');
+  while(s.length%4)s+='=';
+  var bin=atob(s),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+}
+$('b64-enc').addEventListener('click',function(){
+  var v=$('b64-in').value;
+  if(!v){setMsg('b64-msg',t('empty'),'err');return;}
+  $('b64-out').value=b64Encode(v,$('b64-urlsafe').checked);
+  setMsg('b64-msg','','');
+});
+$('b64-dec').addEventListener('click',function(){
+  var v=$('b64-in').value.trim();
+  if(!v){setMsg('b64-msg',t('empty'),'err');return;}
+  try{$('b64-out').value=b64Decode(v);setMsg('b64-msg','','');}
+  catch(e){$('b64-out').value='';setMsg('b64-msg',t('b64Bad'),'err');}
+});
+
+/* URL */
+$('url-enc').addEventListener('click',function(){
+  var v=$('url-in').value;
+  if(!v){setMsg('url-msg',t('empty'),'err');return;}
+  $('url-out').value=$('url-full').checked?encodeURI(v):encodeURIComponent(v);
+  setMsg('url-msg','','');
+});
+$('url-dec').addEventListener('click',function(){
+  var v=$('url-in').value.trim();
+  if(!v){setMsg('url-msg',t('empty'),'err');return;}
+  try{$('url-out').value=decodeURIComponent(v.replace(/\+/g,'%20'));setMsg('url-msg','','');}
+  catch(e){$('url-out').value='';setMsg('url-msg',t('urlBad'),'err');}
+});
+
+/* Timestamp */
+function pad(n){return (n<10?'0':'')+n;}
+function fmtLocal(d){
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+
+    pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+}
+function tickNow(){
+  var now=new Date(),ms=now.getTime();
+  $('ts-now-sec').textContent=Math.floor(ms/1000);
+  $('ts-now-ms').textContent=ms;
+  $('ts-now-local').textContent=fmtLocal(now);
+  $('ts-now-iso').textContent=now.toISOString();
+}
+setInterval(tickNow,1000);
+$('ts-copy-now').addEventListener('click',function(){copyText(String(Math.floor(Date.now()/1000)));});
+$('ts-convert').addEventListener('click',function(){
+  var raw=$('ts-in').value.trim();
+  if(!/^-?\d+(\.\d+)?$/.test(raw)){$('ts-result').hidden=true;setMsg('ts-msg',t('tsBad'),'err');return;}
+  var n=Number(raw),abs=Math.abs(n),ms,unit;
+  if(abs>=1e15){ms=n/1000;unit=t('unitUs');}
+  else if(abs>=1e12){ms=n;unit=t('unitMs');}
+  else{ms=n*1000;unit=t('unitSec');}
+  var d=new Date(ms);
+  if(isNaN(d.getTime())){$('ts-result').hidden=true;setMsg('ts-msg',t('tsBad'),'err');return;}
+  $('ts-r-local').textContent=fmtLocal(d);
+  $('ts-r-utc').textContent=d.toUTCString();
+  $('ts-r-iso').textContent=d.toISOString();
+  $('ts-r-unit').textContent=unit;
+  $('ts-result').hidden=false;
+  setMsg('ts-msg','','');
+});
+$('ts-in').addEventListener('keydown',function(e){if(e.key==='Enter')$('ts-convert').click();});
+function fillDateNow(){
+  var d=new Date();
+  $('ts-date').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+
+    pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+}
+$('ts-date-now').addEventListener('click',function(){fillDateNow();$('ts-date-convert').click();});
+$('ts-date-convert').addEventListener('click',function(){
+  var v=$('ts-date').value;
+  if(!v){$('ts-date-result').hidden=true;setMsg('ts-date-msg',t('tsPickDate'),'err');return;}
+  var ms=new Date(v).getTime();
+  if(isNaN(ms)){$('ts-date-result').hidden=true;setMsg('ts-date-msg',t('tsPickDate'),'err');return;}
+  $('ts-d-sec').textContent=Math.floor(ms/1000);
+  $('ts-d-ms').textContent=ms;
+  $('ts-date-result').hidden=false;
+  setMsg('ts-date-msg','','');
+});
+
+/* UUID v4 */
+function uuid4(){
+  if(crypto.randomUUID)return crypto.randomUUID();
+  var b=new Uint8Array(16);crypto.getRandomValues(b);
+  b[6]=(b[6]&0x0f)|0x40;b[8]=(b[8]&0x3f)|0x80;
+  var h=Array.prototype.map.call(b,function(x){return (x<16?'0':'')+x.toString(16);}).join('');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+}
+$('uuid-gen').addEventListener('click',function(){
+  var n=Math.max(1,Math.min(100,parseInt($('uuid-count').value,10)||1));
+  $('uuid-count').value=n;
+  var list=[];
+  for(var i=0;i<n;i++){
+    var u=uuid4();
+    if($('uuid-nohyphen').checked)u=u.replace(/-/g,'');
+    if($('uuid-upper').checked)u=u.toUpperCase();
+    list.push(u);
+  }
+  $('uuid-out').value=list.join('\n');
+  setMsg('uuid-msg',n+t('uuidDone'),'ok');
+});
+
+/* SHA hash */
+$('hash-go').addEventListener('click',function(){
+  var v=$('hash-in').value;
+  if(!v){setMsg('hash-msg',t('empty'),'err');return;}
+  if(!(crypto&&crypto.subtle&&crypto.subtle.digest)){setMsg('hash-msg',t('hashNoCrypto'),'err');return;}
+  var data=new TextEncoder().encode(v);
+  var algos=['SHA-1','SHA-256','SHA-384','SHA-512'];
+  setMsg('hash-msg','','');
+  Promise.all(algos.map(function(a){return crypto.subtle.digest(a,data);})).then(function(bufs){
+    var box=$('hash-results');box.innerHTML='';
+    bufs.forEach(function(buf,i){
+      var hex=Array.prototype.map.call(new Uint8Array(buf),function(x){
+        return (x<16?'0':'')+x.toString(16);
+      }).join('');
+      var row=document.createElement('div');row.className='hashrow';
+      var k=document.createElement('div');k.className='k';k.textContent=algos[i];
+      var val=document.createElement('div');val.className='v';val.textContent=hex;
+      var btn=document.createElement('button');btn.type='button';btn.className='btn ghost small';
+      btn.textContent=t('copy');btn.style.marginTop='6px';
+      btn.addEventListener('click',function(){copyText(hex);});
+      row.appendChild(k);row.appendChild(val);row.appendChild(btn);
+      box.appendChild(row);
+    });
+  }).catch(function(e){setMsg('hash-msg','✗ '+e.message,'err');});
+});
+
+/* JWT */
+$('jwt-go').addEventListener('click',function(){
+  var v=$('jwt-in').value.trim();
+  if(!v){setMsg('jwt-msg',t('empty'),'err');return;}
+  var parts=v.split('.');
+  try{
+    if(parts.length!==3)throw new Error('parts');
+    var header=JSON.parse(b64Decode(parts[0]));
+    var payload=JSON.parse(b64Decode(parts[1]));
+    $('jwt-header').value=JSON.stringify(header,null,2);
+    $('jwt-payload').value=JSON.stringify(payload,null,2);
+    var notes=[];
+    if(typeof payload.iat==='number')notes.push(t('jwtIat')+': '+fmtLocal(new Date(payload.iat*1000)));
+    if(typeof payload.exp==='number'){
+      notes.push(t('jwtExp')+': '+fmtLocal(new Date(payload.exp*1000))+
+        ' ('+(payload.exp*1000<Date.now()?t('jwtExpired'):t('jwtValid'))+')');
+    }
+    setMsg('jwt-msg',notes.join(' · '),notes.length?'ok':'');
+  }catch(e){
+    $('jwt-header').value='';$('jwt-payload').value='';
+    setMsg('jwt-msg',t('jwtBad'),'err');
+  }
+});
+
+/* init */
+applyLang();
+fillDateNow();
+$('uuid-gen').click();
+})();
+</script>
+</body>
+</html>

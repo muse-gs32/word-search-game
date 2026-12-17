@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo to Coloring Page Generator — Free Printable Line Art from Your Photo</title>
+<meta name="description" content="Turn any photo into a printable coloring page for free. Edge detection runs 100% in your browser — your photo is never uploaded. Adjust detail and line thickness, then print or save as PNG. No sign-up.">
+<link rel="canonical" href="https://play.msntyz.com/printable/photo-coloring-generator.html">
+<meta property="og:title" content="Photo to Coloring Page Generator — Free Printable">
+<meta property="og:description" content="Upload a photo, get a black-and-white coloring page. Processed locally in your browser, never uploaded. Print or download PNG.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/photo-coloring-generator.html">
+<link rel="stylesheet" href="css/style.css?v=20261217e">
+<style>
+.lang-toggle{float:right}
+.drop-zone{border:2px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;
+  background:var(--paper);cursor:pointer;color:var(--muted)}
+.drop-zone:hover,.drop-zone.drag{border-color:var(--accent);color:var(--accent)}
+.drop-zone strong{display:block;font-size:1.1rem;color:var(--ink);margin-bottom:4px}
+.drop-zone input[type=file]{display:none}
+.privacy{display:flex;gap:8px;align-items:flex-start;background:#eaf4ec;border:1px solid var(--accent2);
+  border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.95rem}
+.slider-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.slider-row input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
+.slider-val{font-weight:normal;color:var(--muted);font-size:.9rem}
+.preview-row{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start}
+.preview-row figure{margin:0}
+.preview-row figcaption{color:var(--muted);font-size:.9rem;margin-top:6px}
+#orig-img{max-width:220px;max-height:220px;border:1px solid var(--line);border-radius:8px;background:#fff}
+#result-canvas{max-width:100%;height:auto}
+.sheet-title{font-family:Georgia,'Times New Roman',serif;margin:0 0 8px}
+h1,h2{font-family:Georgia,'Times New Roman',serif}
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}</style><nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="../games/">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="../about.html">About</a></nav>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="word-scramble-generator.html">Word Scramble</a>
+    <a href="scavenger-hunt-generator.html">Treasure Hunt</a>
+    <a href="party-invitation-generator.html">Invitations</a>
+    <a href="color-by-number-generator.html">Color by Number</a>
+    <a href="photo-coloring-generator.html">Photo Coloring</a>
+    <a href="lunchbox-notes-generator.html">Lunchbox Notes</a>
+    <a href="spot-difference-generator.html">Spot the Difference</a>
+    <a href="math-worksheet-generator.html">Math Worksheets</a>
+    <a href="calendar/">Calendar</a>
+    <a href="../games/">🎮 Games</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
+  <h1 data-i18n="h1">Photo to Coloring Page Generator</h1>
+  <p class="lede" data-i18n="lede">Turn a family photo, a pet, or a favorite toy into a
+  black-and-white coloring page. Pick a photo, adjust the detail and line thickness,
+  then print it or save it as a PNG for the kids to color. No sign-up.</p>
+
+  <div class="controls no-print">
+    <label class="drop-zone" id="drop-zone" for="photo-input">
+      <strong data-i18n="drop-h">📷 Choose a photo — or drop it here</strong>
+      <span data-i18n="drop-p">JPG, PNG or WebP. Clear subjects with strong outlines work best.</span>
+      <input type="file" id="photo-input" accept="image/*">
+    </label>
+    <div class="privacy">
+      <span aria-hidden="true">🔒</span>
+      <span data-i18n="privacy">Your photo never leaves this device. The line art is drawn
+      locally in your browser with Canvas edge detection — nothing is uploaded or stored.</span>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="style" data-i18n="style">Style</label>
+        <select id="style">
+          <option value="kids" selected>Bold &amp; simple — for young kids</option>
+          <option value="classic">Classic coloring page</option>
+          <option value="detailed">Detailed — lots of lines</option>
+          <option value="sketch">Soft pencil sketch</option>
+        </select>
+      </div>
+      <div>
+        <label for="title-input" data-i18n="title-label">Title on the page (optional)</label>
+        <input type="text" id="title-input" maxlength="60" placeholder="My Coloring Page">
+      </div>
+    </div>
+
+    <div class="slider-row">
+      <div>
+        <label for="detail"><span data-i18n="detail">Detail</span>
+          <span class="slider-val" id="detail-val"></span></label>
+        <input type="range" id="detail" min="0" max="100" value="28">
+      </div>
+      <div>
+        <label for="thickness"><span data-i18n="thickness">Line thickness</span>
+          <span class="slider-val" id="thickness-val"></span></label>
+        <input type="range" id="thickness" min="0" max="3" step="1" value="2">
+      </div>
+      <div>
+        <label for="smooth"><span data-i18n="smooth">Smoothness</span>
+          <span class="slider-val" id="smooth-val"></span></label>
+        <input type="range" id="smooth" min="0" max="4" step="1" value="2">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="sample" type="button" data-i18n="sample">Try a sample picture</button>
+      <button class="btn secondary" id="download" type="button" data-i18n="download">Download PNG</button>
+      <button class="btn ghost" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <h2 class="sheet-title" id="sheet-title"></h2>
+    <div class="preview-row">
+      <figure class="no-print" id="orig-figure" hidden>
+        <img id="orig-img" alt="">
+        <figcaption data-i18n="orig-cap">Your photo (preview only, not printed)</figcaption>
+      </figure>
+      <figure>
+        <canvas id="result-canvas" width="640" height="480"></canvas>
+        <figcaption class="no-print" data-i18n="result-cap">Coloring page — print me!</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want more coloring pages?</h2>
+    <p data-i18n="pack-p">The Nuonuo &amp; Ali Christmas Activity Pack includes 54 printable pages —
+    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p data-i18n="play-p">Prefer playing on screen? Try the free online word search game at play.msntyz.com.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a></p>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Pure image pipeline (also exercised by node self-check) ---------- */
+
+  // Box blur, separable, radius r. gray: Float32Array w*h, values 0..255.
+  function boxBlur(gray, w, h, r) {
+    if (r <= 0) return gray;
+    var tmp = new Float32Array(w * h), out = new Float32Array(w * h);
+    var x, y, i, sum, count, x0, x1, y0, y1;
+    for (y = 0; y < h; y++) {
+      for (x = 0; x < w; x++) {
+        sum = 0; count = 0;
+        x0 = Math.max(0, x - r); x1 = Math.min(w - 1, x + r);
+        for (i = x0; i <= x1; i++) { sum += gray[y * w + i]; count++; }
+        tmp[y * w + x] = sum / count;
+      }
+    }
+    for (y = 0; y < h; y++) {
+      y0 = Math.max(0, y - r); y1 = Math.min(h - 1, y + r);
+      for (x = 0; x < w; x++) {
+        sum = 0; count = 0;
+        for (i = y0; i <= y1; i++) { sum += tmp[i * w + x]; count++; }
+        out[y * w + x] = sum / count;
+      }
+    }
+    return out;
+  }
+
+  // Sobel gradient magnitude, normalized to roughly 0..255.
+  function sobel(gray, w, h) {
+    var mag = new Float32Array(w * h);
+    for (var y = 1; y < h - 1; y++) {
+      for (var x = 1; x < w - 1; x++) {
+        var i = y * w + x;
+        var gx = -gray[i - w - 1] - 2 * gray[i - 1] - gray[i + w - 1]
+                 + gray[i - w + 1] + 2 * gray[i + 1] + gray[i + w + 1];
+        var gy = -gray[i - w - 1] - 2 * gray[i - w] - gray[i - w + 1]
+                 + gray[i + w - 1] + 2 * gray[i + w] + gray[i + w + 1];
+        mag[i] = Math.sqrt(gx * gx + gy * gy) / 4;
+      }
+    }
+    return mag;
+  }
+
+  // Dilate alpha by radius r (max filter, separable) to thicken lines.
+  function dilate(alpha, w, h, r) {
+    if (r <= 0) return alpha;
+    var tmp = new Uint8ClampedArray(w * h), out = new Uint8ClampedArray(w * h);
+    var x, y, i, m;
+    for (y = 0; y < h; y++) {
+      for (x = 0; x < w; x++) {
+        m = 0;
+        for (i = Math.max(0, x - r); i <= Math.min(w - 1, x + r); i++) {
+          if (alpha[y * w + i] > m) m = alpha[y * w + i];
+        }
+        tmp[y * w + x] = m;
+      }
+    }
+    for (y = 0; y < h; y++) {
+      for (x = 0; x < w; x++) {
+        m = 0;
+        for (i = Math.max(0, y - r); i <= Math.min(h - 1, y + r); i++) {
+          if (tmp[i * w + x] > m) m = tmp[i * w + x];
+        }
+        out[y * w + x] = m;
+      }
+    }
+    return out;
+  }
+
+  // gray -> line alpha (0 = paper, 255 = solid black line).
+  // detail 0..100 (higher keeps weaker edges), smooth = blur radius,
+  // thickness = dilation radius, sketch = soft gray lines, no hard cutoff.
+  function toLineAlpha(gray, w, h, opts) {
+    var blurred = boxBlur(gray, w, h, opts.smooth);
+    var mag = sobel(blurred, w, h);
+    // Blur spreads a step edge over more pixels and shrinks its gradient;
+    // scale magnitude back up so detail thresholds mean the same thing
+    // at every smoothness setting.
+    var gain = 1 + opts.smooth * 0.45;
+    for (var j = 0; j < mag.length; j++) mag[j] *= gain;
+    var alpha = new Uint8ClampedArray(w * h);
+    var i, v;
+    if (opts.sketch) {
+      for (i = 0; i < mag.length; i++) {
+        v = mag[i] * (0.6 + opts.detail / 100 * 1.6);
+        alpha[i] = v > 235 ? 235 : v;
+      }
+    } else {
+      // detail 0 -> threshold 55 (only strongest outlines),
+      // detail 100 -> threshold 8 (fine texture too). Calibrated so a
+      // mid-contrast photo edge (gray step ~80-120) still draws a line
+      // at the classic preset after blur spreads the gradient.
+      var threshold = 55 - opts.detail * 0.47;
+      var soft = 26; // anti-alias band above the threshold
+      for (i = 0; i < mag.length; i++) {
+        v = (mag[i] - threshold) / soft;
+        alpha[i] = v <= 0 ? 0 : (v >= 1 ? 255 : v * 255);
+      }
+    }
+    return dilate(alpha, w, h, opts.thickness);
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { boxBlur: boxBlur, sobel: sobel, dilate: dilate, toLineAlpha: toLineAlpha };
+  }
+  if (typeof document === 'undefined') return;
+
+  /* ---------- Page wiring ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var MAX_DIM = 1100; // enough for a full A4/Letter print, fast enough to re-render live
+
+  var PRESETS = {
+    kids:     { detail: 28, thickness: 2, smooth: 2, sketch: false },
+    classic:  { detail: 45, thickness: 1, smooth: 2, sketch: false },
+    detailed: { detail: 75, thickness: 0, smooth: 1, sketch: false },
+    sketch:   { detail: 55, thickness: 0, smooth: 1, sketch: true }
+  };
+
+  var I18N = {
+    en: { h1: 'Photo to Coloring Page Generator',
+      lede: 'Turn a family photo, a pet, or a favorite toy into a black-and-white coloring page. Pick a photo, adjust the detail and line thickness, then print it or save it as a PNG for the kids to color. No sign-up.',
+      'drop-h': '📷 Choose a photo — or drop it here',
+      'drop-p': 'JPG, PNG or WebP. Clear subjects with strong outlines work best.',
+      privacy: 'Your photo never leaves this device. The line art is drawn locally in your browser with Canvas edge detection — nothing is uploaded or stored.',
+      style: 'Style', 'title-label': 'Title on the page (optional)',
+      detail: 'Detail', thickness: 'Line thickness', smooth: 'Smoothness',
+      sample: 'Try a sample picture', download: 'Download PNG', print: 'Print / Save as PDF',
+      'orig-cap': 'Your photo (preview only, not printed)',
+      'result-cap': 'Coloring page — print me!',
+      'pack-h': 'Want more coloring pages?',
+      'pack-p': 'The Nuonuo & Ali Christmas Activity Pack includes 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.',
+      'pack-btn': 'Get the 54-page pack — $7.99',
+      'play-p': 'Prefer playing on screen? Try the free online word search game at play.msntyz.com.',
+      styles: { kids: 'Bold & simple — for young kids', classic: 'Classic coloring page',
+        detailed: 'Detailed — lots of lines', sketch: 'Soft pencil sketch' },
+      titlePlaceholder: 'My Coloring Page',
+      ready: 'Ready — tweak the sliders, then print or download.',
+      sampleReady: 'Sample loaded — now try your own photo!',
+      noPhoto: 'Pick a photo first, or tap “Try a sample picture”.',
+      badFile: 'That file is not an image we can open. Try a JPG or PNG.',
+      downloaded: 'PNG saved — check your downloads.'
+    },
+    zh: { h1: '照片转涂色页生成器',
+      lede: '把全家福、宠物或孩子喜欢的玩具变成黑白涂色页。选一张照片，调好细节和线条粗细，打印或存成 PNG 让孩子涂色。免注册。',
+      'drop-h': '📷 选择照片 — 或把照片拖到这里',
+      'drop-p': '支持 JPG、PNG、WebP。主体清晰、轮廓分明的照片效果最好。',
+      privacy: '照片不会离开这台设备。线稿由浏览器本地 Canvas 边缘检测生成，不上传、不保存。',
+      style: '风格', 'title-label': '页面标题（可选）',
+      detail: '细节', thickness: '线条粗细', smooth: '平滑度',
+      sample: '试一张示例图', download: '下载 PNG', print: '打印 / 存为 PDF',
+      'orig-cap': '原照片（仅预览，不打印）',
+      'result-cap': '涂色页 — 打印我！',
+      'pack-h': '想要更多涂色页？',
+      'pack-p': '《糯糯和阿栗圣诞亲子活动包》54 页可打印：迷宫、找词、找不同、涂色，适合 4–8 岁孩子。',
+      'pack-btn': '活动包 $7.99',
+      'play-p': '想在线玩？试试 play.msntyz.com 的免费找词游戏。',
+      styles: { kids: '粗线简洁 — 适合小小孩', classic: '经典涂色页',
+        detailed: '细节丰富 — 线条多', sketch: '柔和铅笔素描' },
+      titlePlaceholder: '我的涂色页',
+      ready: '好了 — 调一调滑杆，然后打印或下载。',
+      sampleReady: '示例图已生成 — 再试试你自己的照片！',
+      noPhoto: '先选一张照片，或点「试一张示例图」。',
+      badFile: '这个文件打不开，请换 JPG 或 PNG 图片。',
+      downloaded: 'PNG 已保存 — 去下载文件夹看看。'
+    }
+  };
+
+  var lang = 'en';
+  var source = null; // { gray: Float32Array, w, h } of the current picture
+  var objectUrl = null;
+
+  function currentOpts() {
+    return {
+      detail: Number($('detail').value),
+      thickness: Number($('thickness').value),
+      smooth: Number($('smooth').value),
+      sketch: $('style').value === 'sketch'
+    };
+  }
+
+  function render() {
+    if (!source) return;
+    var alpha = toLineAlpha(source.gray, source.w, source.h, currentOpts());
+    var canvas = $('result-canvas');
+    canvas.width = source.w;
+    canvas.height = source.h;
+    var ctx = canvas.getContext('2d');
+    var img = ctx.createImageData(source.w, source.h);
+    // Black lines with alpha on transparency, so the page's random light
+    // print texture shows through as the paper background.
+    for (var i = 0; i < alpha.length; i++) {
+      img.data[i * 4 + 3] = alpha[i];
+    }
+    ctx.putImageData(img, 0, 0);
+    $('sheet-title').textContent = $('title-input').value.trim();
+  }
+
+  function setSourceFromCanvas(srcCanvas, statusText) {
+    var scale = Math.min(1, MAX_DIM / Math.max(srcCanvas.width, srcCanvas.height));
+    var w = Math.max(2, Math.round(srcCanvas.width * scale));
+    var h = Math.max(2, Math.round(srcCanvas.height * scale));
+    var work = document.createElement('canvas');
+    work.width = w; work.height = h;
+    var ctx = work.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(srcCanvas, 0, 0, w, h);
+    var data = ctx.getImageData(0, 0, w, h).data;
+    var gray = new Float32Array(w * h);
+    for (var i = 0; i < gray.length; i++) {
+      gray[i] = 0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2];
+    }
+    source = { gray: gray, w: w, h: h };
+    render();
+    $('status').textContent = statusText;
+  }
+
+  function loadFile(file) {
+    if (!file || !/^image\//.test(file.type)) {
+      $('status').textContent = I18N[lang].badFile;
+      return;
+    }
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = URL.createObjectURL(file); // local blob only, never sent anywhere
+    var img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas');
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      $('orig-img').src = objectUrl;
+      $('orig-figure').hidden = false;
+      setSourceFromCanvas(c, I18N[lang].ready);
+    };
+    img.onerror = function () { $('status').textContent = I18N[lang].badFile; };
+    img.src = objectUrl;
+  }
+
+  // Built-in sample scene drawn with shapes, so the tool demos without a photo.
+  function loadSample() {
+    var c = document.createElement('canvas');
+    c.width = 800; c.height = 600;
+    var x = c.getContext('2d');
+    x.fillStyle = '#bfe3ff'; x.fillRect(0, 0, 800, 600);            // sky
+    x.fillStyle = '#ffd23f'; x.beginPath();                          // sun
+    x.arc(660, 110, 62, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#ffffff';                                         // cloud
+    x.beginPath();
+    x.arc(180, 110, 48, 0, Math.PI * 2); x.arc(240, 95, 58, 0, Math.PI * 2);
+    x.arc(300, 112, 44, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#7ec850'; x.fillRect(0, 440, 800, 160);           // grass
+    x.fillStyle = '#fff3d6'; x.fillRect(270, 300, 260, 190);         // house walls
+    x.fillStyle = '#e63946'; x.beginPath();                          // roof
+    x.moveTo(240, 300); x.lineTo(400, 185); x.lineTo(560, 300); x.closePath(); x.fill();
+    x.fillStyle = '#8b5a2b'; x.fillRect(368, 385, 64, 105);          // door
+    x.fillStyle = '#aee2ff';                                         // windows
+    x.fillRect(300, 335, 52, 52); x.fillRect(448, 335, 52, 52);
+    x.fillStyle = '#8b5a2b'; x.fillRect(105, 350, 26, 110);          // tree trunk
+    x.fillStyle = '#2e9e4f'; x.beginPath();                          // tree top
+    x.arc(118, 300, 78, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#e63946';                                         // apples
+    [[90, 275], [150, 300], [115, 335]].forEach(function (p) {
+      x.beginPath(); x.arc(p[0], p[1], 13, 0, Math.PI * 2); x.fill();
+    });
+    $('orig-figure').hidden = true;
+    setSourceFromCanvas(c, I18N[lang].sampleReady);
+  }
+
+  function downloadPng() {
+    if (!source) { $('status').textContent = I18N[lang].noPhoto; return; }
+    var out = document.createElement('canvas');
+    out.width = source.w; out.height = source.h;
+    var ctx = out.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.drawImage($('result-canvas'), 0, 0);
+    var a = document.createElement('a');
+    a.href = out.toDataURL('image/png');
+    a.download = 'coloring-page.png';
+    a.click();
+    $('status').textContent = I18N[lang].downloaded;
+  }
+
+  function syncSliderLabels() {
+    $('detail-val').textContent = $('detail').value;
+    $('thickness-val').textContent = $('thickness').value;
+    $('smooth-val').textContent = $('smooth').value;
+  }
+
+  function applyPreset() {
+    var p = PRESETS[$('style').value];
+    $('detail').value = p.detail;
+    $('thickness').value = p.thickness;
+    $('smooth').value = p.smooth;
+    syncSliderLabels();
+    render();
+  }
+
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    var sel = $('style');
+    for (var i = 0; i < sel.options.length; i++) {
+      sel.options[i].textContent = t.styles[sel.options[i].value];
+    }
+    $('title-input').placeholder = t.titlePlaceholder;
+    if (source) render();
+  }
+
+  $('photo-input').addEventListener('change', function (e) { loadFile(e.target.files[0]); });
+  var zone = $('drop-zone');
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add('drag'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.remove('drag'); });
+  });
+  zone.addEventListener('drop', function (e) {
+    if (e.dataTransfer.files.length) loadFile(e.dataTransfer.files[0]);
+  });
+  document.addEventListener('paste', function (e) {
+    var items = (e.clipboardData || {}).items || [];
+    for (var i = 0; i < items.length; i++) {
+      if (/^image\//.test(items[i].type)) { loadFile(items[i].getAsFile()); break; }
+    }
+  });
+
+  $('style').addEventListener('change', applyPreset);
+  ['detail', 'thickness', 'smooth'].forEach(function (id) {
+    $(id).addEventListener('input', function () { syncSliderLabels(); render(); });
+  });
+  $('title-input').addEventListener('input', render);
+  $('sample').addEventListener('click', loadSample);
+  $('download').addEventListener('click', downloadPng);
+  $('print').addEventListener('click', function () {
+    if (!source) { $('status').textContent = I18N[lang].noPhoto; return; }
+    window.print();
+  });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyLang();
+  });
+
+  syncSliderLabels();
+  loadSample(); // show a finished coloring page immediately, no upload needed
+})();
+</script>
+<script src="js/print-texture.js?v=20261217d"></script>
+<script src="js/nav-i18n.js?v=20261217d"></script>
+<script src="js/convert.js?v=20261217e"></script>
+</body>
+</html>
