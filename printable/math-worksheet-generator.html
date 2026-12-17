@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Worksheet Generator — Free Printable Addition, Subtraction, Multiplication &amp; Division</title>
+<meta name="description" content="Make free printable math worksheets: addition, subtraction, multiplication and division within 10, 20 or 100, times tables and mixed practice. No negative answers, exact division, answer key included. No sign-up.">
+<link rel="canonical" href="https://play.msntyz.com/printable/math-worksheet-generator.html">
+<meta property="og:title" content="Math Worksheet Generator — Free Printable Arithmetic Practice">
+<meta property="og:description" content="Free printable addition, subtraction, multiplication and division worksheets with answer key. Pick a level, print, done. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/math-worksheet-generator.html">
+<link rel="stylesheet" href="css/style.css?v=20261217e">
+<style>
+.sheet-head{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;margin:10px auto 4px;font-size:1.05rem}
+.sheet-head .fill{display:inline-block;border-bottom:2px solid var(--ink);width:150px;height:1.3em;vertical-align:bottom}
+.problems{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px;max-width:760px;margin:22px auto;text-align:left;font-size:1.35rem}
+.problems .num{color:var(--muted);font-size:.95rem;margin-right:8px}
+.problems .blank{display:inline-block;border-bottom:2px solid var(--ink);width:64px;height:1.25em;vertical-align:bottom;margin-left:6px}
+.answer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px;max-width:760px;margin:18px auto;text-align:left;font-size:1.1rem}
+.lang-toggle{float:right}
+@media (max-width:640px){.problems{grid-template-columns:repeat(2,1fr);font-size:1.2rem}.answer-grid{grid-template-columns:repeat(2,1fr)}}
+@media print{.answer-key{page-break-before:always}.problems li,.problems div{page-break-inside:avoid}}
+h1,h2{font-family:Georgia,'Times New Roman',serif}
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}</style><nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="../games/">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="../about.html">About</a></nav>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="word-scramble-generator.html">Word Scramble</a>
+    <a href="scavenger-hunt-generator.html">Treasure Hunt</a>
+    <a href="party-invitation-generator.html">Invitations</a>
+    <a href="color-by-number-generator.html">Color by Number</a>
+    <a href="lunchbox-notes-generator.html">Lunchbox Notes</a>
+    <a href="spot-difference-generator.html">Spot the Difference</a>
+    <a href="math-worksheet-generator.html">Math Worksheets</a>
+    <a href="calendar/">Calendar</a>
+    <a href="../games/">🎮 Games</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
+  <h1 data-i18n="h1">Math Worksheet Generator</h1>
+  <p class="lede" data-i18n="lede">Pick an operation and a level, and print a fresh arithmetic
+  worksheet every time — addition, subtraction, multiplication, division or mixed practice.
+  No negative answers, division always comes out even, and the answer key prints on its own
+  page. No sign-up, no watermark.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="op" data-i18n="op">Operation</label>
+        <select id="op">
+          <option value="mixed" selected>Mixed (+ − × ÷)</option>
+          <option value="add">Addition only</option>
+          <option value="subtract">Subtraction only</option>
+          <option value="multiply">Multiplication only</option>
+          <option value="divide">Division only</option>
+        </select>
+      </div>
+      <div>
+        <label for="range" data-i18n="range">Level</label>
+        <select id="range">
+          <option value="10">Within 10 (ages 5–6)</option>
+          <option value="20" selected>Within 20 / times tables (ages 6–8)</option>
+          <option value="100">Two-digit (ages 8–10)</option>
+        </select>
+      </div>
+      <div>
+        <label for="count" data-i18n="count">Problems (6–60)</label>
+        <input type="text" id="count" value="24" inputmode="numeric">
+      </div>
+      <div>
+        <label for="title" data-i18n="title">Worksheet title</label>
+        <input type="text" id="title" value="Math Practice">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="generate" type="button" data-i18n="generate">Generate worksheet</button>
+      <button class="btn ghost" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <h2 id="sheet-title">Math Practice</h2>
+    <div class="sheet-head">
+      <span><span data-i18n="name">Name</span>: <span class="fill"></span></span>
+      <span><span data-i18n="date">Date</span>: <span class="fill"></span></span>
+      <span><span data-i18n="score">Score</span>: <span class="fill" style="width:80px"></span></span>
+    </div>
+    <p class="note" data-i18n="instruction">Work out each problem and write the answer on the line.</p>
+    <div class="problems" id="sheet"></div>
+    <div class="answer-key">
+      <h2 data-i18n="answers">Answer key</h2>
+      <div class="answer-grid" id="answer-list"></div>
+    </div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want 600 ready-made problems?</h2>
+    <p data-i18n="pack-p">The Math Quest Workbook has 600 problems on 50 practice pages in
+    3 levels (ages 5–10) with a full answer key — print the whole book in one go.</p>
+    <a class="btn" href="https://payhip.com/b/Cjq9R" rel="noopener" data-i18n="pack-btn">Get the math workbook — $6.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p data-i18n="play-p">Prefer playing on screen? Try the free mini games at play.msntyz.com/games.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Math workbook on <a href="https://payhip.com/b/Cjq9R" rel="noopener">Payhip</a></p>
+</footer>
+<script src="js/math-worksheet.js?v=20261217a"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var I18N = {
+    en: { h1:'Math Worksheet Generator',
+      lede:'Pick an operation and a level, and print a fresh arithmetic worksheet every time — addition, subtraction, multiplication, division or mixed practice. No negative answers, division always comes out even, and the answer key prints on its own page. No sign-up, no watermark.',
+      op:'Operation', range:'Level', count:'Problems (6–60)', title:'Worksheet title',
+      generate:'Generate worksheet', print:'Print / Save as PDF',
+      name:'Name', date:'Date', score:'Score',
+      instruction:'Work out each problem and write the answer on the line.',
+      answers:'Answer key',
+      'pack-h':'Want 600 ready-made problems?',
+      'pack-p':'The Math Quest Workbook has 600 problems on 50 practice pages in 3 levels (ages 5–10) with a full answer key — print the whole book in one go.',
+      'pack-btn':'Get the math workbook — $6.99',
+      'play-p':'Prefer playing on screen? Try the free mini games at play.msntyz.com/games.',
+      ops:{mixed:'Mixed (+ − × ÷)',add:'Addition only',subtract:'Subtraction only',multiply:'Multiplication only',divide:'Division only'},
+      ranges:{'10':'Within 10 (ages 5–6)','20':'Within 20 / times tables (ages 6–8)','100':'Two-digit (ages 8–10)'},
+      sheetTitle:'Math Practice',
+      status:function(n){return n+' problems generated, no duplicates. The answer key prints on its own page. To save a PDF, choose “Save as PDF” in the print dialog.';}
+    },
+    zh: { h1:'四则运算练习纸生成器',
+      lede:'选运算和难度，每次打印一张全新的练习纸：加、减、乘、除或混合练习。答案不会是负数，除法整除，答案页单独一页。免注册、无水印。',
+      op:'运算', range:'难度', count:'题数（6–60）', title:'练习纸标题',
+      generate:'生成练习纸', print:'打印 / 存为 PDF',
+      name:'姓名', date:'日期', score:'得分',
+      instruction:'算出每道题，把答案写在横线上。',
+      answers:'答案页',
+      'pack-h':'想要 600 道现成的题？',
+      'pack-p':'《数学大冒险》练习册 600 道题、50 页练习、3 个等级（5–10 岁），含完整答案，一次打印整本。',
+      'pack-btn':'数学练习册 $6.99',
+      'play-p':'想在线玩？试试 play.msntyz.com/games 的免费小游戏。',
+      ops:{mixed:'混合（+ − × ÷）',add:'只练加法',subtract:'只练减法',multiply:'只练乘法',divide:'只练除法'},
+      ranges:{'10':'10 以内（5–6 岁）','20':'20 以内 / 乘法口诀（6–8 岁）','100':'两位数（8–10 岁）'},
+      sheetTitle:'四则运算练习',
+      status:function(n){return '已生成 '+n+' 道题，不重复，答案页单独一页打印；存 PDF 在打印窗口选“另存为 PDF”。';}
+    }
+  };
+  var lang = 'en';
+
+  function generate() {
+    var count = parseInt($('count').value, 10);
+    if (isNaN(count)) count = 24;
+    var problems = window.MathWorksheet.generateProblems({
+      op: $('op').value, range: $('range').value, count: count
+    });
+    $('sheet-title').textContent = $('title').value || I18N[lang].sheetTitle;
+    $('sheet').innerHTML = problems.map(function (p, i) {
+      return '<div><span class="num">' + (i + 1) + '.</span>' + p.text +
+        '<span class="blank"></span></div>';
+    }).join('');
+    $('answer-list').innerHTML = problems.map(function (p, i) {
+      return '<div>' + (i + 1) + '. ' + p.text + ' <strong>' + p.answer + '</strong></div>';
+    }).join('');
+    $('status').textContent = I18N[lang].status(problems.length);
+  }
+
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    var op = $('op'), range = $('range');
+    for (var i = 0; i < op.options.length; i++) op.options[i].textContent = t.ops[op.options[i].value];
+    for (var j = 0; j < range.options.length; j++) range.options[j].textContent = t.ranges[range.options[j].value];
+    if ($('title').value === I18N.en.sheetTitle || $('title').value === I18N.zh.sheetTitle) {
+      $('title').value = t.sheetTitle;
+    }
+    generate();
+  }
+
+  $('op').addEventListener('change', generate);
+  $('range').addEventListener('change', generate);
+  $('generate').addEventListener('click', generate);
+  $('print').addEventListener('click', function () { window.print(); });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyLang();
+  });
+
+  generate();
+})();
+</script>
+<script src="js/print-texture.js?v=20261217d"></script>
+<script src="js/nav-i18n.js?v=20261217d"></script>
+<script src="js/convert.js?v=20261217e"></script>
+</body>
+</html>

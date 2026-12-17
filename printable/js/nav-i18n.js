@@ -14,6 +14,7 @@
     'color-by-number-generator.html': ['Color by Number', '按数字涂色'],
     'lunchbox-notes-generator.html': ['Lunchbox Notes', '午餐盒纸条'],
     'spot-difference-generator.html': ['Spot the Difference', '找不同'],
+    'math-worksheet-generator.html': ['Math Worksheets', '四则运算'],
     'calendar': ['Calendar', '日历'],
     'games': ['🎮 Games', '🎮 小游戏'],
     'christmas-printables.html': ['Christmas', '圣诞']
