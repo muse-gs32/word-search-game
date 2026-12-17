@@ -42,6 +42,10 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/{file}">
+<meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://play.msntyz.com/{file}">
 <meta name="theme-color" content="#14532d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -60,7 +64,7 @@ h1{{margin:6px 0 4px;font-size:clamp(28px,7vw,44px);letter-spacing:.5px}}
 .card{{background:#fffdf7;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:16px;margin-bottom:18px}}
 .controls{{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}}
 .controls .group{{display:flex;gap:4px;background:#eef2e6;border-radius:999px;padding:3px}}
-button{{font-family:inherit;font-size:15px;border:0;border-radius:999px;padding:8px 14px;background:transparent;color:#374151;cursor:pointer}}
+button{{font-family:inherit;font-size:15px;border:0;border-radius:999px;padding:10px 16px;min-height:44px;background:transparent;color:#374151;cursor:pointer}}
 button.on{{background:#b91c1c;color:#fff;font-weight:bold}}
 button.act{{background:#16652d;color:#fff}}
 button.act:active{{transform:scale(.97)}}
@@ -89,6 +93,8 @@ footer a{{color:#b91c1c;font-weight:bold;text-decoration:none}}
 /* AD SLOT: insert AdSense unit here after approval (responsive display ad) */
 .ad-slot{{min-height:0}}
 canvas#confetti{{position:fixed;inset:0;pointer-events:none;z-index:5}}
+button:focus-visible,a:focus-visible{{outline:3px solid #f59e0b;outline-offset:2px}}
+@media (prefers-reduced-motion:reduce){{.snow{{display:none}}.cell.hint{{animation:none}}}}
 </style>
 </head>
 <body>

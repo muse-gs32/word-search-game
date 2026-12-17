@@ -91,3 +91,22 @@ table.compare td:last-child{background:#fdf6ec}
   .print-area,.print-area *{
     -webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* 2026-12-17 optimization: mobile touch, focus, overflow */
+img{max-width:100%;height:auto}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+header.site nav a{display:inline-block;padding:6px 2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d97706;outline-offset:2px}
+.print-area{overflow-x:auto}
+@media (max-width:640px){
+  header.site{padding:12px 76px 12px 16px}
+  header.site nav a{margin-right:10px;font-size:.95rem}
+  main{padding:20px 14px 8px}
+  h1{font-size:1.65rem}
+  .cards{grid-template-columns:1fr}
+  .controls,.print-area,.card{padding:16px 14px}
+  .wordlist{columns:2}
+  table.ws td{width:1.45em;height:1.45em;font-size:1rem}
+  table.sudoku td{width:1.85em;height:1.85em;font-size:1.15rem}
+  .lang-toggle{top:10px;right:10px;padding:7px 14px}
+}
