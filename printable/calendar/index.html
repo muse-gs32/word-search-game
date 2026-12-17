@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printable Calendar Generator — Free 2027 Monthly Calendar to Print</title>
+<meta name="description" content="Make a free printable calendar for 2027 or any year. Monday or Sunday week start, color themes, print one month or all 12 months. No sign-up, no watermark.">
+<link rel="canonical" href="https://play.msntyz.com/printable/calendar/">
+<meta property="og:title" content="Printable Calendar Generator — Free 2027 Monthly Calendar">
+<meta property="og:description" content="Free printable monthly calendars for classrooms, families and planners. Any year, Monday or Sunday start, print-ready for A4 and Letter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/calendar/">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  :root{--cal-accent:#b3402a;--cal-soft:#fbe9e4}
+  .controls input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);
+    border-radius:8px;font-family:inherit;font-size:1rem;background:var(--paper)}
+  .cal-sheet{background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:24px;margin:20px 0}
+  .cal-sheet h2{text-align:center;margin:0 0 14px;font-size:1.7rem;color:var(--cal-accent)}
+  table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
+  table.cal th{background:var(--cal-accent);color:#fff;padding:8px 4px;font-size:.9rem}
+  table.cal td{border:1px solid #d7c9ae;height:92px;vertical-align:top;padding:6px;font-size:1rem}
+  table.cal td.weekend{background:var(--cal-soft)}
+  table.cal td.empty{background:#faf6ec}
+  table.cal td.today{outline:2.5px solid var(--cal-accent);outline-offset:-2.5px}
+  .cal-notes{margin-top:14px;color:var(--muted);font-size:.9rem}
+  .cal-notes .line{border-bottom:1px solid #d7c9ae;height:26px}
+  @media print{
+    main>h1,main>.lede{display:none}
+    .cal-sheet{border:0;border-radius:0;margin:0;padding:6px;page-break-after:always}
+    .cal-sheet:last-child{page-break-after:auto}
+    table.cal td{height:118px}
+    table.cal th,table.cal td.weekend{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Printable Puzzle Generator</a>
+  <nav>
+    <a href="../word-search-generator.html">Word Search</a>
+    <a href="../maze-generator.html">Maze</a>
+    <a href="../sudoku-generator.html">Sudoku</a>
+    <a href="./">Calendar</a>
+    <a href="../christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <h1>Printable Calendar Generator</h1>
+  <p class="lede">A clean monthly calendar for 2027 — or any year — generated in your
+  browser. Pick Monday or Sunday week start, choose a color theme, print one month
+  for the fridge or all 12 for a planner. No sign-up, no watermark, and every date
+  is checked against the real calendar (leap years included).</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="year">Year</label>
+        <input type="number" id="year" min="1900" max="2200" value="2027">
+      </div>
+      <div>
+        <label for="month">Month</label>
+        <select id="month"></select>
+      </div>
+      <div>
+        <label for="start">Week starts on</label>
+        <select id="start">
+          <option value="1" selected>Monday</option>
+          <option value="0">Sunday</option>
+        </select>
+      </div>
+      <div>
+        <label for="theme">Color theme</label>
+        <select id="theme">
+          <option value="#b3402a|#fbe9e4" selected>Classic Red</option>
+          <option value="#2e6b4f|#e2efe6">Forest Green</option>
+          <option value="#2563eb|#dbeafe">Ocean Blue</option>
+          <option value="#7c3aed|#ede9fe">Berry Purple</option>
+          <option value="#111827|#e5e7eb">Mono (saves ink)</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="print-month" type="button">Print this month</button>
+      <button class="btn secondary" id="print-year" type="button">Print all 12 months</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area" style="background:transparent;border:0;padding:0">
+    <div id="out"></div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. Do not put placeholder ad code. -->
+
+  <div class="pack-card no-print">
+    <h2>Planning family time?</h2>
+    <p>The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> has 54 printable pages —
+    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.
+    One payment, print as many copies as you need.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener">Get the 54-page pack — $7.99</a>
+  </div>
+
+  <div class="play-card no-print">
+    <h2>More free printables</h2>
+    <p>Back to the <a href="../">printable puzzle center</a> for word search, maze and
+    sudoku generators — or play on screen at
+    <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a>.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="../">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Open source (MIT) on <a href="https://github.com/muse-gs32/printable-calendar-generator" rel="noopener">GitHub</a></p>
+</footer>
+<script src="../js/calendar.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var monthSel = $('month');
+  CalendarGen.MONTH_NAMES.forEach(function (name, i) {
+    var o = document.createElement('option');
+    o.value = i + 1; o.textContent = name; monthSel.appendChild(o);
+  });
+  monthSel.value = 1;
+
+  function sheet(year, month, weekStart) {
+    var g = CalendarGen.monthGrid(year, month, weekStart);
+    var headers = CalendarGen.weekdayHeaders(weekStart);
+    var now = new Date();
+    var html = '<section class="cal-sheet"><h2>' + g.name + ' ' + year + '</h2>' +
+      '<table class="cal"><thead><tr>';
+    headers.forEach(function (h) { html += '<th>' + h + '</th>'; });
+    html += '</tr></thead><tbody>';
+    g.weeks.forEach(function (week) {
+      html += '<tr>';
+      week.forEach(function (day, col) {
+        if (day === null) { html += '<td class="empty"></td>'; return; }
+        var dow = (weekStart + col) % 7;
+        var cls = [];
+        if (dow === 0 || dow === 6) cls.push('weekend');
+        if (year === now.getFullYear() && month === now.getMonth() + 1 && day === now.getDate()) {
+          cls.push('today');
+        }
+        html += '<td' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') +
+          '><strong>' + day + '</strong></td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table><div class="cal-notes">Notes' +
+      '<div class="line"></div><div class="line"></div></div></section>';
+    return html;
+  }
+
+  function render(all) {
+    var year = Math.min(2200, Math.max(1900, parseInt($('year').value, 10) || 2027));
+    var weekStart = parseInt($('start').value, 10);
+    var theme = $('theme').value.split('|');
+    document.documentElement.style.setProperty('--cal-accent', theme[0]);
+    document.documentElement.style.setProperty('--cal-soft', theme[1]);
+    if (all) {
+      var html = '';
+      for (var m = 1; m <= 12; m++) html += sheet(year, m, weekStart);
+      $('out').innerHTML = html;
+      $('status').textContent = year + ' has ' + CalendarGen.daysInYear(year) +
+        ' days. Printing gives 12 pages, one month per page.';
+    } else {
+      var month = parseInt(monthSel.value, 10);
+      $('out').innerHTML = sheet(year, month, weekStart);
+      $('status').textContent = CalendarGen.MONTH_NAMES[month - 1] + ' ' + year +
+        ' starts on a ' + CalendarGen.WEEKDAY_NAMES[CalendarGen.weekday(year, month, 1)] +
+        ' and has ' + CalendarGen.daysInMonth(year, month) + ' days.';
+    }
+  }
+
+  ['year', 'month', 'start', 'theme'].forEach(function (id) {
+    $(id).addEventListener('change', function () { render(false); });
+  });
+  $('print-month').addEventListener('click', function () { render(false); window.print(); });
+  $('print-year').addEventListener('click', function () { render(true); window.print(); });
+  render(false);
+})();
+</script>
+</body>
+</html>
