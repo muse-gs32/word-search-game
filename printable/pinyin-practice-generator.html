@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinyin Practice Sheets Generator — Free Printable 四线三格</title>
+<meta name="description" content="Free printable pinyin practice sheets on four-line grids (四线三格): all 23 initials 声母, 24 finals 韵母, 16 whole-recognition syllables 整体认读音节, tone practice ā á ǎ à and your own syllables, plus one-page reference charts. Trace, then write. No sign-up, no watermark.">
+<link rel="canonical" href="https://play.msntyz.com/printable/pinyin-practice-generator.html">
+<meta property="og:title" content="Pinyin Practice Sheets Generator — Free Printable 四线三格">
+<meta property="og:description" content="Printable pinyin worksheets on four-line grids: initials, finals, whole-recognition syllables, tones and custom syllables, with reference charts. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/pinyin-practice-generator.html">
+<link rel="stylesheet" href="css/style.css?v=20261217e">
+<style>
+.py-wrap{max-width:820px;margin:14px auto}
+.py-row{margin:0 0 10px;break-inside:avoid}
+.py-svg{display:block;width:100%;height:auto;background:#fff}
+.py-svg text{font-family:'Comic Sans MS','Andika','Chalkboard SE','Segoe Print',sans-serif;letter-spacing:1px}
+.py-sec{text-align:left;margin:16px 0 6px;font-size:1.08rem}
+.py-notes{max-width:820px;margin:18px auto 4px;text-align:left;font-size:.98rem}
+.py-notes h3{margin:0 0 6px}
+.py-notes ul{margin:0;padding-left:1.3em}
+.py-notes li{margin:4px 0}
+.sheet-head[hidden]{display:none}
+.sheet-head{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;margin:10px auto 4px;font-size:1.05rem}
+.sheet-head .fill{display:inline-block;border-bottom:2px solid var(--ink);width:150px;height:1.3em;vertical-align:bottom}
+h1,h2{font-family:Georgia,'Times New Roman',serif}
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}</style><nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="../games/">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="../about.html">About</a></nav>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="word-scramble-generator.html">Word Scramble</a>
+    <a href="scavenger-hunt-generator.html">Treasure Hunt</a>
+    <a href="party-invitation-generator.html">Invitations</a>
+    <a href="color-by-number-generator.html">Color by Number</a>
+    <a href="photo-coloring-generator.html">Photo Coloring</a>
+    <a href="lunchbox-notes-generator.html">Lunchbox Notes</a>
+    <a href="spot-difference-generator.html">Spot the Difference</a>
+    <a href="math-worksheet-generator.html">Math Worksheets</a>
+    <a href="multiplication-chart-generator.html">Times Table</a>
+    <a href="clock-worksheet-generator.html">Telling Time</a>
+    <a href="pinyin-practice-generator.html">Pinyin Practice</a>
+    <a href="scissor-skills-generator.html">Scissor Skills</a>
+    <a href="routine-chart-generator.html">Routine Chart</a>
+    <a href="calendar/">Calendar</a>
+    <a href="../games/">🎮 Games</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
+  <h1 data-i18n="h1">Pinyin Practice Sheets Generator</h1>
+  <p class="lede" data-i18n="lede">Free printable pinyin practice on four-line grids
+  (四线三格): trace the grey syllable, then write it yourself. All 23 initials (声母),
+  24 finals (韵母), 16 whole-recognition syllables (整体认读音节), tone practice, your
+  own syllables, or a one-page reference chart. No sign-up, no watermark.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="type" data-i18n="type">Practice type</label>
+        <select id="type">
+          <option value="shengmu" selected>Initials 声母 (23)</option>
+          <option value="yunmu">Finals 韵母 (24)</option>
+          <option value="zhengti">Whole-recognition 整体认读 (16)</option>
+          <option value="tones">Tone practice 声调 (ā á ǎ à)</option>
+          <option value="custom">My own syllables 自定义</option>
+          <option value="table-shengmu">Reference chart: initials 声母表</option>
+          <option value="table-yunmu">Reference chart: finals 韵母表</option>
+          <option value="table-zhengti">Reference chart: whole-recognition 整体认读表</option>
+        </select>
+      </div>
+      <div>
+        <label for="blanks" data-i18n="blanks">Empty grids per row</label>
+        <select id="blanks">
+          <option value="3">3</option>
+          <option value="4" selected>4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+      <div>
+        <label for="theme" data-i18n="theme">Colors</label>
+        <select id="theme">
+          <option value="color" selected>Color</option>
+          <option value="bw">Black &amp; white (ink saver)</option>
+        </select>
+      </div>
+      <div>
+        <label for="child-name" data-i18n="childName">Child's name (optional)</label>
+        <input type="text" id="child-name" value="">
+      </div>
+    </div>
+    <div class="row">
+      <div style="flex:1 1 280px">
+        <label for="custom" data-i18n="customLabel">My own syllables (separated by spaces)</label>
+        <input type="text" id="custom" value="" placeholder="mā ma ba pa ni hao" disabled>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn secondary" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <h2 id="sheet-title">Pinyin Initials 声母</h2>
+    <div class="sheet-head" id="sheet-head">
+      <span><span data-i18n="name">Name</span>: <span class="fill" id="name-fill"></span></span>
+      <span><span data-i18n="date">Date</span>: <span class="fill"></span></span>
+    </div>
+    <p class="note" id="instruction"></p>
+    <div class="py-wrap" id="sheet"></div>
+    <div class="py-notes no-print">
+      <h3 data-i18n="notes-h">Four-line grid notes</h3>
+      <ul>
+        <li data-i18n="note-grid">The four lines make three grids: upper, middle and lower. Most letters sit in the middle grid.</li>
+        <li data-i18n="note-cell">Upper + middle grid: b d f h i k l t ü (the dots of i and ü go in the upper grid). Middle grid only: a c e m n o r s u w x z. Middle + lower grid: g p q y. All three grids: j (dot above, hook below).</li>
+        <li data-i18n="note-tone">Where the tone mark goes: on a if there is an a; otherwise on o or e; if i and u stand together, on the second one.</li>
+        <li data-i18n="note-umlaut">After j, q, x and y, ü is written without its two dots, as u (ju, qu, xu, yu). When i carries a tone mark, its dot is dropped: ī í ǐ ì.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <h2 data-i18n="how-h">How to use it</h2>
+  <p data-i18n="how-p">Pick a set — initials, finals, whole-recognition syllables or
+  tones — and each row starts with a light grey syllable to trace, followed by empty
+  four-line grids to write in. Choose “My own syllables” to practise this week's words,
+  or print a reference chart for the wall or homework folder. The middle grid lines are
+  red in color mode; switch to black &amp; white to save ink.</p>
+
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want a ready-made activity pack?</h2>
+    <p data-i18n="pack-p">The Nuonuo and Ali Christmas parent-child activity pack is
+    ready to print and play together at home.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the Christmas pack — $7.99</a>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a></p>
+</footer>
+<script src="js/pinyin-practice.js?v=20261218b"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var PP = window.PinyinPractice;
+  var I18N = {
+    en: { h1:'Pinyin Practice Sheets Generator',
+      lede:'Free printable pinyin practice on four-line grids (四线三格): trace the grey syllable, then write it yourself. All 23 initials (声母), 24 finals (韵母), 16 whole-recognition syllables (整体认读音节), tone practice, your own syllables, or a one-page reference chart. No sign-up, no watermark.',
+      type:'Practice type', blanks:'Empty grids per row', theme:'Colors',
+      childName:"Child's name (optional)",
+      customLabel:'My own syllables (separated by spaces)',
+      print:'Print / Save as PDF', name:'Name', date:'Date',
+      'notes-h':'Four-line grid notes',
+      'note-grid':'The four lines make three grids: upper, middle and lower. Most letters sit in the middle grid.',
+      'note-cell':'Upper + middle grid: b d f h i k l t ü (the dots of i and ü go in the upper grid). Middle grid only: a c e m n o r s u w x z. Middle + lower grid: g p q y. All three grids: j (dot above, hook below).',
+      'note-tone':'Where the tone mark goes: on a if there is an a; otherwise on o or e; if i and u stand together, on the second one.',
+      'note-umlaut':'After j, q, x and y, ü is written without its two dots, as u (ju, qu, xu, yu). When i carries a tone mark, its dot is dropped: ī í ǐ ì.',
+      'how-h':'How to use it',
+      'how-p':'Pick a set — initials, finals, whole-recognition syllables or tones — and each row starts with a light grey syllable to trace, followed by empty four-line grids to write in. Choose “My own syllables” to practise this week’s words, or print a reference chart for the wall or homework folder. The middle grid lines are red in color mode; switch to black & white to save ink.',
+      'pack-h':'Want a ready-made activity pack?',
+      'pack-p':'The Nuonuo and Ali Christmas parent-child activity pack is ready to print and play together at home.',
+      'pack-btn':'Get the Christmas pack — $7.99',
+      types:{shengmu:'Initials 声母 (23)', yunmu:'Finals 韵母 (24)',
+        zhengti:'Whole-recognition 整体认读 (16)', tones:'Tone practice 声调 (ā á ǎ à)',
+        custom:'My own syllables 自定义',
+        'table-shengmu':'Reference chart: initials 声母表',
+        'table-yunmu':'Reference chart: finals 韵母表',
+        'table-zhengti':'Reference chart: whole-recognition 整体认读表'},
+      themes:{color:'Color', bw:'Black & white (ink saver)'},
+      titles:{shengmu:'Pinyin Initials 声母', yunmu:'Pinyin Finals 韵母',
+        zhengti:'Whole-Recognition Syllables 整体认读音节', tones:'Tone Practice 声调',
+        custom:'Pinyin Practice 拼音练习',
+        'table-shengmu':'Initials Chart 声母表', 'table-yunmu':'Finals Chart 韵母表',
+        'table-zhengti':'Whole-Recognition Chart 整体认读音节表'},
+      sections:{single:'Single finals 单韵母', compound:'Compound finals 复韵母',
+        frontNasal:'Front nasal finals 前鼻韵母', backNasal:'Back nasal finals 后鼻韵母'},
+      instruction:function(type, count){
+        if (type.indexOf('table-') === 0)
+          return 'Reference chart: every syllable in its four-line grid.';
+        if (type === 'custom' && !count)
+          return 'Type your syllables above, separated by spaces — for example: mā ma ba pa.';
+        return 'Trace the grey syllable first, then write it yourself in each empty grid.';},
+      status:function(count){
+        return count + ' syllables on this sheet' + (count > 12 ? ' (prints on about 2 pages)' : '') + '. To save a PDF, choose “Save as PDF” in the print dialog.';}
+    },
+    zh: { h1:'拼音四线三格练习纸生成器',
+      lede:'免费打印拼音四线三格练习纸：先描灰色的拼音，再在空格里自己写。声母 23 个、韵母 24 个、整体认读音节 16 个、声调练习、自定义音节，或一页速查表。免注册、无水印。',
+      type:'练习类型', blanks:'每行空格数', theme:'颜色',
+      childName:'孩子名字（可选）',
+      customLabel:'自定义音节（空格分隔）',
+      print:'打印 / 存为 PDF', name:'姓名', date:'日期',
+      'notes-h':'四线三格小知识',
+      'note-grid':'四条线分出上格、中格、下格，大部分字母住在中格里。',
+      'note-cell':'占上中格：b d f h i k l t ü（i、ü 的点写在上格）。只占中格：a c e m n o r s u w x z。占中下格：g p q y。占满三格：j（点在上格，弯钩伸到下格）。',
+      'note-tone':'标调口诀：有 a 标 a，无 a 找 o、e，i、u 并列标后头。',
+      'note-umlaut':'j、q、x、y 后面 ü 的两点省略，写成 u（ju、qu、xu、yu）。i 标声调时去掉上面的点：ī í ǐ ì。',
+      'how-h':'怎么用',
+      'how-p':'选一组——声母、韵母、整体认读或声调——每行第一个是浅灰色描红，后面是空白四线三格自己写。选“自定义音节”练本周学的词，或打印速查表贴墙上、放进作业本。彩色版中格线是红色的，黑白版更省墨。',
+      'pack-h':'想要现成的活动包？',
+      'pack-p':'《糯糯和阿栗》圣诞亲子活动包，打印出来就能在家一起玩。',
+      'pack-btn':'圣诞活动包 $7.99',
+      types:{shengmu:'声母（23 个）', yunmu:'韵母（24 个）',
+        zhengti:'整体认读音节（16 个）', tones:'声调练习（ā á ǎ à）',
+        custom:'自定义音节',
+        'table-shengmu':'速查表：声母表', 'table-yunmu':'速查表：韵母表',
+        'table-zhengti':'速查表：整体认读音节表'},
+      themes:{color:'彩色', bw:'黑白（省墨）'},
+      titles:{shengmu:'声母练习', yunmu:'韵母练习',
+        zhengti:'整体认读音节练习', tones:'声调练习', custom:'拼音练习',
+        'table-shengmu':'声母表', 'table-yunmu':'韵母表',
+        'table-zhengti':'整体认读音节表'},
+      sections:{single:'单韵母', compound:'复韵母',
+        frontNasal:'前鼻韵母', backNasal:'后鼻韵母'},
+      instruction:function(type, count){
+        if (type.indexOf('table-') === 0)
+          return '速查表：每个拼音都写在四线三格里，照着看位置。';
+        if (type === 'custom' && !count)
+          return '在上面输入音节，用空格分开，例如：mā ma ba pa。';
+        return '先描一描灰色的拼音，再在后面的空格里自己写。';},
+      status:function(count){
+        return '这张练习纸共 ' + count + ' 个拼音' + (count > 12 ? '（打印约 2 页）' : '') + '；存 PDF 在打印窗口选“另存为 PDF”。';}
+    }
+  };
+  var lang = 'en';
+  var W = 820, H = 72;   // one 四线三格 row: grids of 24, baseline on line 3 (y=48)
+
+  function gridSvg(cells, renderCell) {
+    var bw = $('theme').value === 'bw';
+    var outer = bw ? '#999999' : '#8fb3d9';
+    var mid = bw ? '#888888' : '#e57373';
+    var sep = bw ? '#bbbbbb' : '#d7e3f0';
+    var cellW = W / cells;
+    var parts = ['<svg class="py-svg" viewBox="0 0 ' + W + ' ' + H +
+      '" role="img" aria-hidden="true">'];
+    [1, 24, 48, 71].forEach(function (y, i) {
+      parts.push('<line x1="0" y1="' + y + '" x2="' + W + '" y2="' + y +
+        '" stroke="' + (i === 1 || i === 2 ? mid : outer) + '" stroke-width="1.6"/>');
+    });
+    for (var i = 1; i < cells; i++) {
+      parts.push('<line x1="' + (cellW * i) + '" y1="0" x2="' + (cellW * i) +
+        '" y2="' + H + '" stroke="' + sep + '" stroke-width="1"/>');
+    }
+    for (var c = 0; c < cells; c++) parts.push(renderCell(c, cellW));
+    parts.push('</svg>');
+    return '<div class="py-row">' + parts.join('') + '</div>';
+  }
+
+  function traceText(text, x) {
+    return '<text x="' + x + '" y="48" text-anchor="middle" font-size="44" ' +
+      'fill="#c4c4c4" stroke="#8a8a8a" stroke-width="0.9" ' +
+      'stroke-dasharray="3 2" style="paint-order:stroke">' +
+      PP.escapeHtml(text) + '</text>';
+  }
+  function solidText(text, x) {
+    return '<text x="' + x + '" y="48" text-anchor="middle" font-size="40" ' +
+      'fill="#222222">' + PP.escapeHtml(text) + '</text>';
+  }
+
+  function render() {
+    var type = $('type').value;
+    var isTable = type.indexOf('table-') === 0;
+    $('blanks').disabled = isTable;
+    $('custom').disabled = type !== 'custom';
+    $('sheet-title').textContent = I18N[lang].titles[type];
+    $('sheet-head').hidden = isTable && !$('child-name').value;
+    $('name-fill').textContent = $('child-name').value;
+
+    var count = 0, html = '';
+    if (isTable) {
+      var sections = PP.buildTable(type);
+      sections.forEach(function (section) {
+        count += section.items.length;
+        if (sections.length > 1) {
+          html += '<h3 class="py-sec">' +
+            PP.escapeHtml(I18N[lang].sections[section.key] || section.key) + '</h3>';
+        }
+        for (var i = 0; i < section.items.length; i += 6) {
+          (function (chunk) {
+            html += gridSvg(6, function (c, cellW) {
+              return chunk[c] ? solidText(chunk[c].text, cellW * (c + 0.5)) : '';
+            });
+          })(section.items.slice(i, i + 6));
+        }
+      });
+    } else {
+      var rows = PP.buildRows(type, $('custom').value);
+      var blanks = parseInt($('blanks').value, 10);
+      count = rows.length;
+      html = rows.map(function (row) {
+        return gridSvg(blanks + 1, function (c, cellW) {
+          return c === 0 ? traceText(row.text, cellW * 0.5) : '';
+        });
+      }).join('');
+    }
+    $('sheet').innerHTML = html;
+    $('instruction').textContent = I18N[lang].instruction(type, count);
+    $('status').textContent = I18N[lang].status(count);
+  }
+
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    [['type', t.types], ['theme', t.themes]].forEach(function (pair) {
+      var sel = $(pair[0]);
+      for (var i = 0; i < sel.options.length; i++) {
+        if (pair[1][sel.options[i].value]) sel.options[i].textContent = pair[1][sel.options[i].value];
+      }
+    });
+    render();
+    document.dispatchEvent(new Event('langchange'));
+  }
+
+  $('type').addEventListener('change', render);
+  $('blanks').addEventListener('change', render);
+  $('theme').addEventListener('change', render);
+  $('custom').addEventListener('input', render);
+  $('child-name').addEventListener('input', render);
+  $('print').addEventListener('click', function () { window.print(); });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyLang();
+  });
+
+  render();
+})();
+</script>
+<script src="js/print-texture.js?v=20261217d"></script>
+<script src="js/nav-i18n.js?v=20261218a"></script>
+<script src="js/convert.js?v=20261217e"></script>
+</body>
+</html>
