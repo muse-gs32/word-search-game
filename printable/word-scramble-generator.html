@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Scramble Generator — Free Printable Unscramble Worksheets</title>
+<meta name="description" content="Make free printable word scramble worksheets: Christmas, New Year and classroom word lists, or your own spelling words. Scrambled letters, answer lines, first-letter hints and an answer key. No sign-up.">
+<link rel="canonical" href="https://play.msntyz.com/printable/word-scramble-generator.html">
+<meta property="og:title" content="Word Scramble Generator — Free Printable Worksheets">
+<meta property="og:description" content="Free printable word scramble worksheets with answer key: holiday themes, classroom words or your own list. No sign-up, print-ready.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/word-scramble-generator.html">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.scramble-list{max-width:680px;margin:14px auto;text-align:left;font-size:1.15rem}
+.scramble-list li{margin:16px 0;page-break-inside:avoid}
+.scrambled{font-weight:bold;letter-spacing:.35em;font-size:1.3rem}
+.hint{color:var(--muted);font-size:.95rem;margin-left:10px}
+.answer-line{display:inline-block;border-bottom:2px solid var(--ink);width:220px;height:1.4em;margin-left:14px;vertical-align:bottom}
+.first-letter{font-weight:bold}
+.lang-toggle{float:right}
+@media print{.answer-key{page-break-before:always}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="word-scramble-generator.html">Word Scramble</a>
+    <a href="calendar/">Calendar</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button">中文</button>
+  <h1 data-i18n="h1">Word Scramble Generator</h1>
+  <p class="lede" data-i18n="lede">Pick a theme or paste your own spelling words, and print an
+  unscramble worksheet with answer lines, first-letter hints and a separate answer key.
+  No sign-up, no watermark.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="theme" data-i18n="theme">Theme</label>
+        <select id="theme">
+          <option value="christmas" selected>Christmas words</option>
+          <option value="newyear">New Year words</option>
+          <option value="classroom">Classroom words</option>
+          <option value="custom">My own word list</option>
+        </select>
+      </div>
+      <div>
+        <label for="count" data-i18n="count">Words on sheet (5–20)</label>
+        <input type="text" id="count" value="12" inputmode="numeric">
+      </div>
+      <div>
+        <label for="title" data-i18n="title">Worksheet title</label>
+        <input type="text" id="title" value="Christmas Word Scramble">
+      </div>
+    </div>
+    <div id="custom-wrap" hidden>
+      <label for="words" data-i18n="words">Your words (one per line, letters only)</label>
+      <textarea id="words" rows="6"></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn" id="generate" type="button" data-i18n="generate">Generate worksheet</button>
+      <button class="btn ghost" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <h2 id="sheet-title">Christmas Word Scramble</h2>
+    <p class="note" data-i18n="instruction">Unscramble each word. The first letter is given as a hint.</p>
+    <ol class="scramble-list" id="sheet"></ol>
+    <div class="answer-key">
+      <h2 data-i18n="answers">Answer key</h2>
+      <ol class="scramble-list" id="answer-list"></ol>
+    </div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want a whole holiday activity book?</h2>
+    <p data-i18n="pack-p">The Nuonuo &amp; Ali Christmas Activity Pack includes 54 printable pages —
+    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p data-i18n="play-p">Prefer playing on screen? Try the free online word search game at play.msntyz.com.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a> ·
+  Open source (MIT) on <a href="https://github.com/muse-gs32/printable-puzzle-generator" rel="noopener">GitHub</a></p>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  // [word, Chinese hint]
+  var PRESETS = {
+    christmas: [['SANTA','圣诞老人'],['REINDEER','驯鹿'],['SNOWMAN','雪人'],['STOCKING','圣诞袜'],
+      ['SNOWFLAKE','雪花'],['PRESENT','礼物'],['GINGERBREAD','姜饼'],['ORNAMENT','装饰球'],
+      ['WREATH','花环'],['CANDLE','蜡烛'],['SLEIGH','雪橇'],['ANGEL','天使'],['MISTLETOE','槲寄生'],
+      ['CAROL','圣诞歌'],['CHIMNEY','烟囱'],['ICICLE','冰柱'],['SNOWBALL','雪球'],['RIBBON','丝带'],
+      ['FIREPLACE','壁炉'],['COOKIE','饼干']],
+    newyear: [['FIREWORKS','烟花'],['COUNTDOWN','倒计时'],['MIDNIGHT','午夜'],['CONFETTI','五彩纸屑'],
+      ['BALLOON','气球'],['CALENDAR','日历'],['SPARKLER','仙女棒'],['PARADE','游行'],['WISH','许愿'],
+      ['STREAMER','彩带'],['DANCE','跳舞'],['MUSIC','音乐'],['FRIENDS','朋友'],['FAMILY','家人'],
+      ['HOPE','希望'],['LUCK','好运'],['LANTERN','灯笼'],['DUMPLING','饺子'],['DRAGON','龙'],['COUPLET','春联']],
+    classroom: [['PENCIL','铅笔'],['NOTEBOOK','笔记本'],['RULER','尺子'],['ERASER','橡皮'],
+      ['BACKPACK','书包'],['SCISSORS','剪刀'],['CRAYON','蜡笔'],['TEACHER','老师'],['FRIEND','朋友'],
+      ['HOMEWORK','作业'],['READING','阅读'],['WRITING','写作'],['SCIENCE','科学'],['LIBRARY','图书馆'],
+      ['RECESS','课间休息'],['LUNCH','午餐'],['APPLE','苹果'],['GLOBE','地球仪'],['COMPUTER','电脑'],['MARKER','记号笔']]
+  };
+
+  var I18N = {
+    en: { h1:'Word Scramble Generator',
+      lede:'Pick a theme or paste your own spelling words, and print an unscramble worksheet with answer lines, first-letter hints and a separate answer key. No sign-up, no watermark.',
+      theme:'Theme', count:'Words on sheet (5–20)', title:'Worksheet title',
+      words:'Your words (one per line, letters only)',
+      generate:'Generate worksheet', print:'Print / Save as PDF',
+      instruction:'Unscramble each word. The first letter is given as a hint.',
+      answers:'Answer key',
+      'pack-h':'Want a whole holiday activity book?',
+      'pack-p':'The Nuonuo & Ali Christmas Activity Pack includes 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.',
+      'pack-btn':'Get the 54-page pack — $7.99',
+      'play-p':'Prefer playing on screen? Try the free online word search game at play.msntyz.com.',
+      themes:{christmas:'Christmas words',newyear:'New Year words',classroom:'Classroom words',custom:'My own word list'},
+      titles:{christmas:'Christmas Word Scramble',newyear:'New Year Word Scramble',classroom:'Classroom Word Scramble',custom:'My Word Scramble'},
+      status:function(n){return n+' words generated. The answer key prints on its own page. To save a PDF, choose “Save as PDF” in the print dialog.';},
+      need:function(have){return 'Need at least 5 words with 3+ letters — you have '+have+'. Add a few more.';}
+    },
+    zh: { h1:'单词乱序练习纸生成器',
+      lede:'选主题或粘贴自己的拼写词表，打印一张乱序练习纸：字母打乱、答题线、首字母提示，附单独答案页。免注册、无水印。',
+      theme:'主题', count:'每页词数（5–20）', title:'练习纸标题',
+      words:'你的词表（一行一个，只用字母）',
+      generate:'生成练习纸', print:'打印 / 存为 PDF',
+      instruction:'把打乱的字母拼回单词，首字母已给出作提示。',
+      answers:'答案页',
+      'pack-h':'想要整本节日活动册？',
+      'pack-p':'《糯糯和阿栗圣诞亲子活动包》54 页可打印：迷宫、找词、找不同、涂色，适合 4–8 岁孩子。',
+      'pack-btn':'活动包 $7.99',
+      'play-p':'想在线玩？试试 play.msntyz.com 的免费找词游戏。',
+      themes:{christmas:'圣诞词表',newyear:'新年词表',classroom:'课堂词表',custom:'我的词表'},
+      titles:{christmas:'圣诞单词乱序',newyear:'新年单词乱序',classroom:'课堂单词乱序',custom:'我的单词乱序'},
+      status:function(n){return '已生成 '+n+' 个词，答案页单独一页打印；存 PDF 在打印窗口选“另存为 PDF”。';},
+      need:function(have){return '至少需要 5 个 3 字母以上的词，你现在有 '+have+' 个，再补几个。';}
+    }
+  };
+
+  var lang = 'en';
+
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  // Scramble so the result is never the original word (when possible).
+  function scramble(word) {
+    var letters = word.split('');
+    for (var tries = 0; tries < 50; tries++) {
+      var s = shuffle(letters).join('');
+      if (s !== word) return s;
+    }
+    // Fallback: rotate (only identical if all letters same).
+    return word.slice(1) + word[0];
+  }
+
+  function pool() {
+    var theme = $('theme').value;
+    if (theme === 'custom') {
+      var seen = {}, out = [];
+      $('words').value.split(/\n/).forEach(function (w) {
+        w = w.trim().toUpperCase().replace(/[^A-Z]/g, '');
+        if (w.length >= 3 && !seen[w]) { seen[w] = 1; out.push([w, '']); }
+      });
+      return out;
+    }
+    return PRESETS[theme].slice();
+  }
+
+  function generate() {
+    var items = pool();
+    var t = I18N[lang];
+    if (items.length < 5) { $('status').textContent = t.need(items.length); return; }
+    var count = parseInt($('count').value, 10);
+    if (isNaN(count)) count = 12;
+    count = Math.max(5, Math.min(20, count, items.length));
+    var picked = shuffle(items).slice(0, count);
+
+    $('sheet-title').textContent = $('title').value || t.titles[$('theme').value];
+    $('sheet').innerHTML = picked.map(function (it) {
+      var hint = (lang === 'zh' && it[1]) ? '<span class="hint">（' + esc(it[1]) + '）</span>' : '';
+      return '<li><span class="scrambled">' + esc(scramble(it[0])) + '</span>' + hint +
+        '<span class="answer-line"><span class="first-letter">' + esc(it[0][0]) + '</span></span></li>';
+    }).join('');
+    $('answer-list').innerHTML = picked.map(function (it) {
+      var hint = it[1] ? ' — ' + esc(it[1]) : '';
+      return '<li><strong>' + esc(it[0]) + '</strong>' + hint + '</li>';
+    }).join('');
+    $('status').textContent = t.status(count);
+  }
+
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    var sel = $('theme');
+    for (var i = 0; i < sel.options.length; i++) {
+      sel.options[i].textContent = t.themes[sel.options[i].value];
+    }
+    $('title').value = t.titles[sel.value];
+    generate();
+  }
+
+  $('theme').addEventListener('change', function () {
+    $('custom-wrap').hidden = $('theme').value !== 'custom';
+    $('title').value = I18N[lang].titles[$('theme').value];
+    generate();
+  });
+  $('generate').addEventListener('click', generate);
+  $('print').addEventListener('click', function () { window.print(); });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyLang();
+  });
+
+  generate();
+})();
+</script>
+</body>
+</html>
