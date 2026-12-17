@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Sudoku Online Free — Play Sudoku with Notes &amp; Streak</title>
+<meta name="description" content="Play free sudoku online: a new daily puzzle for everyone, easy medium and hard, notes mode, mistake counter and streak. Guaranteed single solution, no sign-up.">
+<link rel="canonical" href="https://play.msntyz.com/games/sudoku.html">
+<meta property="og:title" content="Daily Sudoku Online Free">
+<meta property="og:description" content="Daily sudoku with notes mode and streak. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/games/sudoku.html">
+<meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../printable/css/style.css?v=20261217e">
+<link rel="stylesheet" href="css/games.css?v=20261217a">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./" data-i18n="brand">Puzzle Games</a>
+  <nav>
+    <a href="./" data-i18n="nav-hall">Games Hall</a>
+    <a href="sudoku.html" data-i18n="nav-sudoku">Sudoku</a>
+    <a href="maze.html" data-i18n="nav-maze">Maze</a>
+    <a href="spot-difference.html" data-i18n="nav-spot">Spot the Difference</a>
+    <a href="color-by-number.html" data-i18n="nav-color">Color by Number</a>
+    <a href="word-scramble.html" data-i18n="nav-scramble">Word Scramble</a>
+    <a href="../" data-i18n="nav-wordsearch">Word Search</a>
+    <a href="../printable/" data-i18n="nav-printable">Printables</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
+  <h1 data-i18n="h1">Daily Sudoku</h1>
+  <p class="lede" data-i18n="lede">Fill each row, column and 3 × 3 box with the numbers 1–9. Tap a cell, tap a number. Every puzzle has exactly one solution — no guessing required.</p>
+  <div class="streak-bar" id="streak" aria-live="polite"></div>
+
+  <div class="game-controls">
+    <label for="level" data-i18n="difficulty">Difficulty</label>
+    <select id="level">
+      <option value="easy" data-i18n="easy">Easy</option>
+      <option value="medium" data-i18n="medium">Medium</option>
+      <option value="hard" data-i18n="hard">Hard</option>
+    </select>
+    <button class="btn" id="dailyBtn" type="button" data-i18n="daily">📅 Daily challenge</button>
+    <button class="btn secondary" id="newBtn" type="button" data-i18n="newgame">New game</button>
+  </div>
+  <p class="mode-line" id="modeLine"></p>
+
+  <section class="game-card">
+    <div class="status-line">
+      <span id="timer">⏱ 0:00</span>
+      <span><span data-i18n="mistakes">Mistakes</span>: <b id="mistakes">0</b></span>
+      <span><span data-i18n="left">Cells left</span>: <b id="left">0</b></span>
+    </div>
+    <div id="board"></div>
+    <div class="numpad" id="numpad"></div>
+    <div class="win-box" id="winBox" hidden>
+      <h2 data-i18n="win">🎉 You did it!</h2>
+      <p id="winText"></p>
+      <button class="btn" id="shareBtn" type="button" data-i18n="share">Share result</button>
+      <button class="btn secondary" id="againBtn" type="button" data-i18n="newgame">New game</button>
+    </div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="play-card">
+    <p data-i18n-html="print-p">Want it on paper? Make a <a href="../printable/sudoku-generator.html">printable sudoku</a> — easy, medium or hard, with answer key.</p>
+  </div>
+  <div class="pack-card">
+    <h2 data-i18n="pack-h">Activities for the kids, too</h2>
+    <p data-i18n-html="pack-p">The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> has 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
+  </div>
+</main>
+<footer class="site">
+  <p><span data-i18n="footer-line">Free mini games · Printables at</span>
+  <a href="../printable/">play.msntyz.com/printable</a></p>
+</footer>
+<script src="js/games-common.js?v=20261217a"></script>
+<script>
+window.I18N = Games.mergeI18N({
+  en: {
+    h1: 'Daily Sudoku',
+    lede: 'Fill each row, column and 3 × 3 box with the numbers 1–9. Tap a cell, tap a number. Every puzzle has exactly one solution — no guessing required.',
+    mistakes: 'Mistakes', left: 'Cells left', notes: '✏️ Notes', erase: '⌫ Erase', hint: '💡 Hint',
+    'print-p': 'Want it on paper? Make a <a href="../printable/sudoku-generator.html">printable sudoku</a> — easy, medium or hard, with answer key.',
+    'share-text': 'I finished the {date} Daily Sudoku ({level}) in {time} with {mistakes} mistakes! 🔥 {streak}-day streak. Play the same puzzle:'
+  },
+  zh: {
+    h1: '每日数独',
+    lede: '每行、每列、每个 3 × 3 宫格都填入 1–9。点格子、点数字。每道题都只有一个解，不用猜。',
+    mistakes: '错误', left: '剩余格子', notes: '✏️ 笔记', erase: '⌫ 擦除', hint: '💡 提示',
+    'print-p': '想要纸质版？做一张<a href="../printable/sudoku-generator.html">可打印数独</a>——简单、中等、困难都有，带答案。',
+    'share-text': '我完成了 {date} 每日数独（{level}），用时 {time}，错 {mistakes} 次！🔥 打卡 {streak} 天。来玩同一道题：'
+  }
+});
+</script>
+<script src="../printable/js/i18n.js?v=20261217d"></script>
+<script src="../printable/js/puzzles.js?v=20261217d"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var puzzle = null, solution = null, mine = [], notes = [], given = [];
+  var sel = null, notesMode = false, mistakes = 0, isDaily = false, level = 'easy', won = false;
+  var timer = Games.makeTimer($('timer'));
+
+  function start(seed, daily, lvl) {
+    level = lvl || $('level').value;
+    $('level').value = level;
+    isDaily = !!daily; won = false; mistakes = 0; sel = null; notesMode = false;
+    var gen = Puzzles.generateSudoku(level, seed);
+    puzzle = gen.puzzle; solution = gen.solution;
+    mine = puzzle.map(function (r) { return r.slice(); });
+    given = puzzle.map(function (r) { return r.map(function (v) { return v !== 0; }); });
+    notes = Array.from({ length: 81 }, function () { return {}; });
+    $('winBox').hidden = true;
+    renderMode(); render(); timer.start();
+  }
+  function renderMode() {
+    $('modeLine').textContent = isDaily
+      ? Games.fill(t('daily-mode'), { date: Games.dateKey(), level: t(level) })
+      : t('free-mode') + ' · ' + t(level);
+    Games.renderStreak($('streak'), 'sudoku');
+  }
+  function leftCount() {
+    var n = 0;
+    for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++) if (mine[r][c] !== solution[r][c]) n++;
+    return n;
+  }
+  function render() {
+    var html = '<table class="sudoku-board" aria-label="Sudoku">';
+    for (var r = 0; r < 9; r++) {
+      html += '<tr>';
+      for (var c = 0; c < 9; c++) {
+        var cls = given[r][c] ? 'given' : 'mine';
+        if (!given[r][c] && mine[r][c] && mine[r][c] !== solution[r][c]) cls += ' wrong';
+        if (sel && sel[0] === r && sel[1] === c) cls += ' sel';
+        else if (sel && mine[sel[0]][sel[1]] && mine[r][c] === mine[sel[0]][sel[1]]) cls += ' same';
+        var inner = '';
+        if (mine[r][c]) inner = mine[r][c];
+        else {
+          var ns = notes[r * 9 + c], any = false, cells = '';
+          for (var n = 1; n <= 9; n++) { cells += '<span>' + (ns[n] ? n : '') + '</span>'; if (ns[n]) any = true; }
+          if (any) inner = '<span class="notes">' + cells + '</span>';
+        }
+        html += '<td class="' + cls + '" data-r="' + r + '" data-c="' + c + '">' + inner + '</td>';
+      }
+      html += '</tr>';
+    }
+    $('board').innerHTML = html + '</table>';
+    $('mistakes').textContent = mistakes;
+    $('left').textContent = leftCount();
+    renderPad();
+  }
+  function renderPad() {
+    var html = '';
+    for (var n = 1; n <= 9; n++) html += '<button type="button" data-num="' + n + '">' + n + '</button>';
+    html += '<button type="button" class="util' + (notesMode ? ' on' : '') + '" id="notesBtn">' + t('notes') + '</button>';
+    html += '<button type="button" class="util" id="eraseBtn">' + t('erase') + '</button>';
+    html += '<button type="button" class="util" id="hintBtn">' + t('hint') + '</button>';
+    $('numpad').innerHTML = html;
+    $('notesBtn').addEventListener('click', function () { notesMode = !notesMode; renderPad(); });
+    $('eraseBtn').addEventListener('click', function () { input(0); });
+    $('hintBtn').addEventListener('click', hint);
+  }
+  function input(n) {
+    if (won || !sel) return;
+    var r = sel[0], c = sel[1];
+    if (given[r][c]) return;
+    if (notesMode && n) {
+      var ns = notes[r * 9 + c];
+      if (ns[n]) delete ns[n]; else ns[n] = 1;
+      mine[r][c] = 0;
+    } else {
+      mine[r][c] = n;
+      notes[r * 9 + c] = {};
+      if (n && n !== solution[r][c]) { mistakes++; Games.buzz(60); }
+    }
+    render();
+    if (leftCount() === 0) win();
+  }
+  function hint() {
+    if (won) return;
+    var empties = [];
+    for (var r = 0; r < 9; r++) for (var c = 0; c < 9; c++)
+      if (mine[r][c] !== solution[r][c]) empties.push([r, c]);
+    if (!empties.length) return;
+    var pick = (sel && mine[sel[0]][sel[1]] !== solution[sel[0]][sel[1]])
+      ? sel : empties[Math.floor(Math.random() * empties.length)];
+    sel = pick;
+    mine[pick[0]][pick[1]] = solution[pick[0]][pick[1]];
+    notes[pick[0] * 9 + pick[1]] = {};
+    render();
+    if (leftCount() === 0) win();
+  }
+  function win() {
+    won = true;
+    var sec = Math.round(timer.stop());
+    var best = Games.bestTime('sudoku', level, sec);
+    var streak = isDaily ? Games.recordDaily('sudoku').streak : (Games.streakState('sudoku').streak || 0);
+    $('winText').textContent = Games.fill(t('win-time'), { time: Games.fmtTime(sec) }) +
+      (best.isNew ? t('new-best') : '');
+    $('winBox').hidden = false;
+    $('winBox').dataset.share = Games.fill(t('share-text'), {
+      date: Games.dateKey(), level: t(level), time: Games.fmtTime(sec),
+      mistakes: mistakes, streak: streak
+    });
+    Games.celebrate(); renderMode();
+  }
+  $('board').addEventListener('click', function (e) {
+    var td = e.target.closest('td'); if (!td) return;
+    sel = [+td.dataset.r, +td.dataset.c]; render();
+  });
+  $('numpad').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-num]'); if (b) input(+b.dataset.num);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!sel) return;
+    if (/^[1-9]$/.test(e.key)) input(+e.key);
+    else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') input(0);
+    else if (e.key.indexOf('Arrow') === 0) {
+      e.preventDefault();
+      var r = sel[0], c = sel[1];
+      if (e.key === 'ArrowUp') r = Math.max(0, r - 1);
+      if (e.key === 'ArrowDown') r = Math.min(8, r + 1);
+      if (e.key === 'ArrowLeft') c = Math.max(0, c - 1);
+      if (e.key === 'ArrowRight') c = Math.min(8, c + 1);
+      sel = [r, c]; render();
+    }
+  });
+  $('dailyBtn').addEventListener('click', function () {
+    start(Games.dailySeed('sudoku'), true, Games.dailyLevel());
+  });
+  $('newBtn').addEventListener('click', function () {
+    start('free-' + Date.now() + '-' + Math.random(), false, $('level').value);
+  });
+  $('againBtn').addEventListener('click', function () { $('newBtn').click(); });
+  $('level').addEventListener('change', function () {
+    start('free-' + Date.now() + '-' + Math.random(), false, $('level').value);
+  });
+  $('shareBtn').addEventListener('click', function () {
+    Games.share($('winBox').dataset.share || '', function () { $('winText').textContent = t('copied'); });
+  });
+  document.addEventListener('langchange', function () { renderMode(); render(); });
+  start(Games.dailySeed('sudoku'), true, Games.dailyLevel());
+})();
+</script>
+</body>
+</html>

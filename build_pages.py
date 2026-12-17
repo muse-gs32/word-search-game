@@ -158,7 +158,7 @@ button:focus-visible,a:focus-visible{{outline:3px solid #f59e0b;outline-offset:2
 <a href="https://payhip.com/b/F6XL5" rel="noopener">Nuonuo &amp; Ali Christmas Activity Pack</a>
 — 54 pages of mazes, word searches and spot-the-difference, ready to print at home.</p>
 <p>Made with care &middot; Free to play, no sign-up</p>
-<p>🖨️ <a href="printable/">Printable Puzzle Generator</a> · <a href="printable/christmas-printables.html">Christmas Printables</a> · <a href="printable/calendar/">2027 Printable Calendar</a> · 💸 <a href="deals/">Free AI API Credits &amp; Deals</a> — free worksheets to print · 打印版谜题与日历生成器</p>
+<p>🎮 <a href="games/">Mini Games Hall</a> · 🖨️ <a href="printable/">Printable Puzzle Generator</a> · <a href="printable/christmas-printables.html">Christmas Printables</a> · <a href="printable/calendar/">2027 Printable Calendar</a> · 💸 <a href="deals/">Free AI API Credits &amp; Deals</a> — free worksheets to print · 打印版谜题与日历生成器</p>
 </footer>
 <script src="js/puzzle.js"></script>
 <script>

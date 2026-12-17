@@ -15,6 +15,7 @@
     'lunchbox-notes-generator.html': ['Lunchbox Notes', '午餐盒纸条'],
     'spot-difference-generator.html': ['Spot the Difference', '找不同'],
     'calendar': ['Calendar', '日历'],
+    'games': ['🎮 Games', '🎮 小游戏'],
     'christmas-printables.html': ['Christmas', '圣诞']
   };
   var BRAND = ['Printable Puzzle Generator', '可打印谜题生成器'];

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the Difference Game Online Free — Daily Picture Puzzle</title>
+<meta name="description" content="Play spot the difference online free: Christmas room, garden, beach and farm scenes. Tap every change between the two pictures. Daily challenge, timer and streak, no sign-up.">
+<link rel="canonical" href="https://play.msntyz.com/games/spot-difference.html">
+<meta property="og:title" content="Spot the Difference Game Online Free">
+<meta property="og:description" content="Daily spot-the-difference with timer and streak. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/games/spot-difference.html">
+<meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../printable/css/style.css?v=20261217e">
+<link rel="stylesheet" href="css/games.css?v=20261217a">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./" data-i18n="brand">Puzzle Games</a>
+  <nav>
+    <a href="./" data-i18n="nav-hall">Games Hall</a>
+    <a href="sudoku.html" data-i18n="nav-sudoku">Sudoku</a>
+    <a href="maze.html" data-i18n="nav-maze">Maze</a>
+    <a href="spot-difference.html" data-i18n="nav-spot">Spot the Difference</a>
+    <a href="color-by-number.html" data-i18n="nav-color">Color by Number</a>
+    <a href="word-scramble.html" data-i18n="nav-scramble">Word Scramble</a>
+    <a href="../" data-i18n="nav-wordsearch">Word Search</a>
+    <a href="../printable/" data-i18n="nav-printable">Printables</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
+  <h1 data-i18n="h1">Spot the Difference</h1>
+  <p class="lede" data-i18n="lede">Things vanish or change in the second picture. Tap each difference — on either picture — and find them all. Wrong taps count as misses!</p>
+  <div class="streak-bar" id="streak" aria-live="polite"></div>
+
+  <div class="game-controls">
+    <label for="scene" data-i18n="scene">Scene</label>
+    <select id="scene">
+      <option value="christmas" data-i18n="sc-christmas">🎄 Christmas room</option>
+      <option value="garden" data-i18n="sc-garden">🌻 Garden</option>
+      <option value="beach" data-i18n="sc-beach">🏖️ Beach</option>
+      <option value="farm" data-i18n="sc-farm">🚜 Farm</option>
+    </select>
+    <label for="level" data-i18n="difficulty">Difficulty</label>
+    <select id="level">
+      <option value="easy" data-i18n="diff-easy">Easy — 3 differences</option>
+      <option value="medium" data-i18n="diff-medium">Medium — 5 differences</option>
+      <option value="hard" data-i18n="diff-hard">Hard — 7 differences</option>
+    </select>
+    <button class="btn" id="dailyBtn" type="button" data-i18n="daily">📅 Daily challenge</button>
+    <button class="btn secondary" id="newBtn" type="button" data-i18n="newgame">New game</button>
+  </div>
+  <p class="mode-line" id="modeLine"></p>
+
+  <section class="game-card">
+    <div class="status-line">
+      <span id="timer">⏱ 0:00</span>
+      <span><span data-i18n="found">Found</span>: <b id="found">0/0</b></span>
+      <span><span data-i18n="misses">Misses</span>: <b id="misses">0</b></span>
+      <button class="btn ghost" id="hintBtn" type="button" data-i18n="hint">💡 Hint</button>
+    </div>
+    <div class="spot-pair" id="pair"></div>
+    <p class="note" id="lastFound" aria-live="polite"></p>
+    <div class="win-box" id="winBox" hidden>
+      <h2 data-i18n="win">🎉 You did it!</h2>
+      <p id="winText"></p>
+      <button class="btn" id="shareBtn" type="button" data-i18n="share">Share result</button>
+      <button class="btn secondary" id="againBtn" type="button" data-i18n="newgame">New game</button>
+    </div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="play-card">
+    <p data-i18n-html="print-p">Want it on paper? Make a <a href="../printable/spot-difference-generator.html">printable spot-the-difference</a> with answer key.</p>
+  </div>
+  <div class="pack-card">
+    <h2 data-i18n="pack-h">Activities for the kids, too</h2>
+    <p data-i18n-html="pack-p">The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> has 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
+  </div>
+</main>
+<footer class="site">
+  <p><span data-i18n="footer-line">Free mini games · Printables at</span>
+  <a href="../printable/">play.msntyz.com/printable</a></p>
+</footer>
+<script src="js/games-common.js?v=20261217a"></script>
+<script>
+window.I18N = Games.mergeI18N({
+  en: {
+    h1: 'Spot the Difference',
+    lede: 'Things vanish or change in the second picture. Tap each difference — on either picture — and find them all. Wrong taps count as misses!',
+    scene: 'Scene',
+    'sc-christmas': '🎄 Christmas room', 'sc-garden': '🌻 Garden', 'sc-beach': '🏖️ Beach', 'sc-farm': '🚜 Farm',
+    'diff-easy': 'Easy — 3 differences', 'diff-medium': 'Medium — 5 differences', 'diff-hard': 'Hard — 7 differences',
+    found: 'Found', misses: 'Misses', hint: '💡 Hint',
+    pic1: 'Picture 1', pic2: 'Picture 2 — what changed?',
+    gone: 'The {name} is gone.', became: 'The {a} became a {b}.',
+    'print-p': 'Want it on paper? Make a <a href="../printable/spot-difference-generator.html">printable spot-the-difference</a> with answer key.',
+    'share-text': 'I found all {n} differences in the {date} Daily Spot-the-Difference ({level}) in {time}! 🔥 {streak}-day streak. Play the same puzzle:'
+  },
+  zh: {
+    h1: '找不同',
+    lede: '第二张图里东西会消失或变样。点出每处不同——点哪张图都行——全部找出来。点错算一次失误！',
+    scene: '场景',
+    'sc-christmas': '🎄 圣诞小屋', 'sc-garden': '🌻 花园', 'sc-beach': '🏖️ 海滩', 'sc-farm': '🚜 农场',
+    'diff-easy': '简单 — 3 处不同', 'diff-medium': '中等 — 5 处不同', 'diff-hard': '困难 — 7 处不同',
+    found: '已找到', misses: '失误', hint: '💡 提示',
+    pic1: '图一', pic2: '图二 — 哪里变了？',
+    gone: '{name}不见了。', became: '{a}变成了{b}。',
+    'print-p': '想要纸质版？做一张<a href="../printable/spot-difference-generator.html">可打印找不同</a>，带答案页。',
+    'share-text': '我找出了 {date} 每日找不同（{level}）全部 {n} 处，用时 {time}！🔥 打卡 {streak} 天。来玩同一道题：'
+  }
+});
+</script>
+<script src="../printable/js/i18n.js?v=20261217d"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var SCENES = {
+    christmas: { img: 'img/spot/christmas.jpg', slots: [
+      { x:50, y:87, a:'🧸', b:'🐰', en:['teddy bear','bunny'], zh:['小熊','小兔子'] },
+      { x:63, y:56, a:'🐱', b:'🐶', en:['cat on the sofa','dog on the sofa'], zh:['沙发上的小猫','沙发上的小狗'] },
+      { x:20, y:16, a:'⭐', b:'🌙', en:['star by the pictures','moon by the pictures'], zh:['画框旁的星星','画框旁的月亮'] },
+      { x:90, y:44, a:'🔔', b:'🎀', en:['bell on the tree','bow on the tree'], zh:['树上的铃铛','树上的蝴蝶结'] },
+      { x:50, y:20, a:'❄️', b:'☀️', en:['snowflake in the window','sun in the window'], zh:['窗外的雪花','窗外的太阳'] },
+      { x:25, y:90, a:'🎈', b:'🪀', en:['balloon on the rug','yo-yo on the rug'], zh:['地毯上的气球','地毯上的悠悠球'] },
+      { x:76, y:18, a:'🧦', b:'🧤', en:['sock on the shelf','mitten on the shelf'], zh:['架子上的袜子','架子上的手套'] },
+      { x:8,  y:72, a:'🕯️', b:'🏮', en:['candle by the fireplace','lantern by the fireplace'], zh:['壁炉旁的蜡烛','壁炉旁的灯笼'] },
+      { x:82, y:76, a:'🎁', b:'🧁', en:['gift by the tree','cupcake by the tree'], zh:['树下的礼物','树下的纸杯蛋糕'] },
+      { x:36, y:60, a:'🍪', b:'🍎', en:['cookie by the lamp','apple by the lamp'], zh:['台灯旁的饼干','台灯旁的苹果'] }
+    ]},
+    garden: { img: 'img/spot/garden.jpg', slots: [
+      { x:70, y:14, a:'🦋', b:'🐝', en:['butterfly in the sky','bee in the sky'], zh:['天上的蝴蝶','天上的蜜蜂'] },
+      { x:27, y:54, a:'🐱', b:'🐶', en:['cat on the bench','dog on the bench'], zh:['长椅上的小猫','长椅上的小狗'] },
+      { x:38, y:82, a:'🐰', b:'🦊', en:['bunny on the path','fox on the path'], zh:['小路上的小兔子','小路上的狐狸'] },
+      { x:80, y:62, a:'🦆', b:'🐸', en:['duck in the pond','frog in the pond'], zh:['池塘里的鸭子','池塘里的青蛙'] },
+      { x:68, y:86, a:'🌻', b:'🌷', en:['sunflower on the lawn','tulip on the lawn'], zh:['草地上的向日葵','草地上的郁金香'] },
+      { x:18, y:16, a:'🐦', b:'🦉', en:['bird in the tree','owl in the tree'], zh:['树上的小鸟','树上的猫头鹰'] },
+      { x:88, y:20, a:'🎈', b:'🪁', en:['balloon in the sky','kite in the sky'], zh:['天上的气球','天上的风筝'] },
+      { x:10, y:86, a:'🍄', b:'🌼', en:['mushroom in the grass','daisy in the grass'], zh:['草地里的蘑菇','草地里的雏菊'] },
+      { x:62, y:68, a:'🐢', b:'🦢', en:['turtle by the pond','swan by the pond'], zh:['池塘边的乌龟','池塘边的天鹅'] },
+      { x:52, y:40, a:'🐞', b:'🐌', en:['ladybug by the fence','snail by the fence'], zh:['篱笆旁的瓢虫','篱笆旁的蜗牛'] }
+    ]},
+    beach: { img: 'img/spot/beach.jpg', slots: [
+      { x:72, y:16, a:'🐦', b:'🦋', en:['seagull in the sky','butterfly in the sky'], zh:['天上的海鸥','天上的蝴蝶'] },
+      { x:38, y:56, a:'🐬', b:'🐳', en:['dolphin in the sea','whale in the sea'], zh:['海里的海豚','海里的鲸鱼'] },
+      { x:68, y:82, a:'🦀', b:'🐙', en:['crab on the sand','octopus on the sand'], zh:['沙滩上的螃蟹','沙滩上的章鱼'] },
+      { x:20, y:70, a:'🍦', b:'🧃', en:['ice cream by the towel','juice box by the towel'], zh:['毛巾旁的冰淇淋','毛巾旁的果汁'] },
+      { x:17, y:36, a:'🦜', b:'🐵', en:['parrot in the palm tree','monkey in the palm tree'], zh:['棕榈树上的鹦鹉','棕榈树上的猴子'] },
+      { x:50, y:14, a:'🎈', b:'🪁', en:['balloon in the sky','kite in the sky'], zh:['天上的气球','天上的风筝'] },
+      { x:88, y:68, a:'🏖️', b:'⛱️', en:['beach umbrella','parasol'], zh:['沙滩伞','遮阳伞'] },
+      { x:80, y:58, a:'🐠', b:'🦈', en:['fish jumping from the sea','shark fin in the sea'], zh:['跃出海面的小鱼','海里的鲨鱼'] },
+      { x:8,  y:88, a:'🐚', b:'⭐', en:['shell on the sand','starfish on the sand'], zh:['沙滩上的贝壳','沙滩上的海星'] },
+      { x:47, y:86, a:'🪣', b:'⚽', en:['bucket by the sandcastle','ball by the sandcastle'], zh:['沙堡旁的小桶','沙堡旁的球'] }
+    ]},
+    farm: { img: 'img/spot/farm.jpg', slots: [
+      { x:45, y:14, a:'🦋', b:'🐝', en:['butterfly in the sky','bee in the sky'], zh:['天上的蝴蝶','天上的蜜蜂'] },
+      { x:42, y:60, a:'🐔', b:'🐤', en:['hen by the gate','chick by the gate'], zh:['栅栏门旁的母鸡','栅栏门旁的小鸡'] },
+      { x:12, y:82, a:'🐰', b:'🦊', en:['bunny in the grass','fox in the grass'], zh:['草地里的小兔子','草地里的狐狸'] },
+      { x:50, y:90, a:'🐢', b:'🦔', en:['turtle on the path','hedgehog on the path'], zh:['小路上的乌龟','小路上的刺猬'] },
+      { x:82, y:28, a:'🐦', b:'🦉', en:['bird in the apple tree','owl in the apple tree'], zh:['苹果树上的小鸟','苹果树上的猫头鹰'] },
+      { x:20, y:47, a:'🐷', b:'🐮', en:['pig in the barn doorway','cow in the barn doorway'], zh:['谷仓门口的小猪','谷仓门口的奶牛'] },
+      { x:65, y:70, a:'🍅', b:'🍓', en:['tomato in the vegetable patch','strawberry in the vegetable patch'], zh:['菜地里的番茄','菜地里的草莓'] },
+      { x:38, y:46, a:'🐱', b:'🐶', en:['cat on the hay','dog on the hay'], zh:['干草上的小猫','干草上的小狗'] },
+      { x:65, y:20, a:'🎈', b:'🪁', en:['balloon in the sky','kite in the sky'], zh:['天上的气球','天上的风筝'] },
+      { x:90, y:88, a:'🌻', b:'🌷', en:['sunflower by the barrel','tulip by the barrel'], zh:['木桶旁的向日葵','木桶旁的郁金香'] }
+    ]}
+  };
+  var COUNTS = { easy: 3, medium: 5, hard: 7 };
+  var SCENE_KEYS = ['christmas', 'garden', 'beach', 'farm'];
+  var current = null, found = {}, misses = 0, isDaily = false, level = 'easy', won = false;
+  var timer = Games.makeTimer($('timer'));
+
+  function start(seed, daily, lvl, sceneKey) {
+    level = lvl || $('level').value;
+    $('level').value = level;
+    if (sceneKey) $('scene').value = sceneKey;
+    isDaily = !!daily; won = false; misses = 0; found = {};
+    var rand = Games.rng(seed);
+    var slots = SCENES[$('scene').value].slots;
+    var idx = Games.shuffleSeeded(slots.map(function (_, i) { return i; }), seed + '-pick')
+      .slice(0, COUNTS[level]);
+    current = {
+      scene: $('scene').value,
+      diffs: idx.map(function (i) { return { slot: i, type: rand() < 0.5 ? 'gone' : 'swap' }; })
+    };
+    $('winBox').hidden = true;
+    $('lastFound').textContent = '';
+    renderMode(); render(); timer.start();
+  }
+  function renderMode() {
+    $('modeLine').textContent = isDaily
+      ? Games.fill(t('daily-mode'), { date: Games.dateKey(), level: t(level) })
+      : t('free-mode') + ' · ' + t(level);
+    Games.renderStreak($('streak'), 'spot');
+  }
+  function pictureHtml(second) {
+    var scene = SCENES[current.scene];
+    var diffBySlot = {};
+    current.diffs.forEach(function (d) { diffBySlot[d.slot] = d; });
+    var html = '<div><p class="note">' + t(second ? 'pic2' : 'pic1') + '</p>' +
+      '<div class="spot-pic" data-pic="' + (second ? 2 : 1) + '">' +
+      '<img src="../printable/' + scene.img + '" alt="">';
+    scene.slots.forEach(function (s, i) {
+      var d = diffBySlot[i];
+      if (!(second && d && d.type === 'gone')) {
+        var obj = (second && d && d.type === 'swap') ? s.b : s.a;
+        html += '<span class="spot-obj" style="left:' + s.x + '%;top:' + s.y +
+          '%;font-size:clamp(22px,6vw,44px)">' + obj + '</span>';
+      }
+      if (d && found[i]) {
+        html += '<span class="spot-ring" style="left:' + s.x + '%;top:' + s.y +
+          '%;width:12%;aspect-ratio:1"></span>';
+      }
+    });
+    return html + '</div></div>';
+  }
+  function render() {
+    $('pair').innerHTML = pictureHtml(false) + pictureHtml(true);
+    $('found').textContent = Object.keys(found).length + '/' + current.diffs.length;
+    $('misses').textContent = misses;
+  }
+  function describe(d) {
+    var s = SCENES[current.scene].slots[d.slot];
+    var names = s[pageLang() === 'zh' ? 'zh' : 'en'];
+    return d.type === 'gone'
+      ? Games.fill(t('gone'), { name: names[0] })
+      : Games.fill(t('became'), { a: names[0], b: names[1] });
+  }
+  function tap(e) {
+    if (won) return;
+    var pic = e.target.closest('.spot-pic'); if (!pic) return;
+    var rect = pic.getBoundingClientRect();
+    var x = (e.clientX - rect.left) / rect.width * 100;
+    var y = (e.clientY - rect.top) / rect.height * 100;
+    var hit = null;
+    current.diffs.forEach(function (d) {
+      if (found[d.slot]) return;
+      var s = SCENES[current.scene].slots[d.slot];
+      // y is % of height; scale by aspect so the tap radius feels round
+      var dy = (y - s.y) * rect.height / rect.width;
+      if (Math.hypot(x - s.x, dy) < 8) hit = d;
+    });
+    if (hit) {
+      found[hit.slot] = 1;
+      $('lastFound').textContent = '✓ ' + describe(hit);
+      render();
+      if (Object.keys(found).length === current.diffs.length) win();
+    } else {
+      misses++; Games.buzz(50);
+      var miss = document.createElement('span');
+      miss.className = 'spot-miss'; miss.textContent = '✗';
+      miss.style.left = x + '%'; miss.style.top = y + '%';
+      pic.appendChild(miss);
+      pic.classList.remove('shake'); void pic.offsetWidth; pic.classList.add('shake');
+      $('misses').textContent = misses;
+      setTimeout(function () { miss.remove(); }, 700);
+    }
+  }
+  function win() {
+    won = true;
+    var sec = Math.round(timer.stop());
+    var best = Games.bestTime('spot', level, sec);
+    var streak = isDaily ? Games.recordDaily('spot').streak : (Games.streakState('spot').streak || 0);
+    $('winText').textContent = Games.fill(t('win-time'), { time: Games.fmtTime(sec) }) +
+      (best.isNew ? t('new-best') : '');
+    $('winBox').hidden = false;
+    $('winBox').dataset.share = Games.fill(t('share-text'), {
+      date: Games.dateKey(), level: t(level), time: Games.fmtTime(sec),
+      n: current.diffs.length, streak: streak
+    });
+    Games.celebrate(); renderMode();
+  }
+  $('pair').addEventListener('click', tap);
+  $('hintBtn').addEventListener('click', function () {
+    if (won) return;
+    var left = current.diffs.filter(function (d) { return !found[d.slot]; });
+    if (!left.length) return;
+    var d = left[Math.floor(Math.random() * left.length)];
+    found[d.slot] = 1; misses++;
+    $('lastFound').textContent = '💡 ' + describe(d);
+    render();
+    if (Object.keys(found).length === current.diffs.length) win();
+  });
+  $('dailyBtn').addEventListener('click', function () {
+    var lvl = Games.dailyLevel();
+    var scene = SCENE_KEYS[Games.hashSeed(Games.dailySeed('spot-scene')) % SCENE_KEYS.length];
+    start(Games.dailySeed('spot'), true, lvl, scene);
+  });
+  $('newBtn').addEventListener('click', function () {
+    start('free-' + Date.now() + '-' + Math.random(), false, $('level').value);
+  });
+  $('againBtn').addEventListener('click', function () { $('newBtn').click(); });
+  $('scene').addEventListener('change', function () { $('newBtn').click(); });
+  $('level').addEventListener('change', function () { $('newBtn').click(); });
+  $('shareBtn').addEventListener('click', function () {
+    Games.share($('winBox').dataset.share || '', function () { $('winText').textContent = t('copied'); });
+  });
+  document.addEventListener('langchange', function () { renderMode(); render(); });
+  $('dailyBtn').click();
+})();
+</script>
+</body>
+</html>
