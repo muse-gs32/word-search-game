@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color by Number Generator — Free Printable Coloring Pages for Kids</title>
+<meta name="description" content="Free printable color by number pages: Christmas tree, snowman, New Year fireworks, lantern, cat and panda pixel pictures. Pick a difficulty, print the numbered grid with color legend and answer key. No sign-up.">
+<link rel="canonical" href="https://play.msntyz.com/printable/color-by-number-generator.html">
+<meta property="og:title" content="Color by Number Generator — Free Printable Coloring Pages">
+<meta property="og:description" content="Christmas, New Year and animal color-by-number printables with legend and answer key, in easy, medium and hard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/color-by-number-generator.html">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.lang-toggle{float:right}
+.cbn-wrap{max-width:640px;margin:16px auto;text-align:center}
+.cbn-grid{display:grid;gap:0;border:2px solid #333;margin:10px auto;width:fit-content}
+.cbn-cell{width:34px;height:34px;border:1px solid #bbb;display:flex;align-items:center;justify-content:center;font-size:.95rem;color:#555;background:#fff}
+.cbn-answer .cbn-cell{color:transparent}
+.legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.legend-item{display:flex;align-items:center;gap:6px;font-weight:bold}
+.swatch{width:26px;height:26px;border:1px solid #888;border-radius:5px;display:inline-block}
+.answer-page{page-break-before:always}
+@media print{.cbn-cell{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="word-scramble-generator.html">Word Scramble</a>
+    <a href="scavenger-hunt-generator.html">Treasure Hunt</a>
+    <a href="party-invitation-generator.html">Invitations</a>
+    <a href="color-by-number-generator.html">Color by Number</a>
+    <a href="calendar/">Calendar</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button">中文</button>
+  <h1 data-i18n="h1">Color by Number Generator</h1>
+  <p class="lede" data-i18n="lede">Pick a picture — Christmas tree, snowman, New Year
+  fireworks, lantern, cat or panda — choose a difficulty, and print the numbered grid
+  with its color legend. Easy merges similar colors for younger kids; hard keeps every
+  shade. Answer key included. No sign-up.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="pattern" data-i18n="pattern">Picture</label>
+        <select id="pattern">
+          <option value="tree" selected>🎄 Christmas tree</option>
+          <option value="snowman">⛄ Snowman</option>
+          <option value="fireworks">🎆 New Year fireworks</option>
+          <option value="lantern">🏮 Red lantern</option>
+          <option value="cat">🐱 Cat</option>
+          <option value="panda">🐼 Panda</option>
+        </select>
+      </div>
+      <div>
+        <label for="difficulty" data-i18n="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="easy">Easy — fewer colors</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard — every shade, no color names</option>
+        </select>
+      </div>
+      <div>
+        <label for="show-answer" data-i18n="answer">Answer key</label>
+        <select id="show-answer">
+          <option value="print" selected>Print on second page</option>
+          <option value="hide">Hide</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="generate" type="button" data-i18n="generate">Make coloring page</button>
+      <button class="btn ghost" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <div id="sheet"></div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want more coloring pages?</h2>
+    <p data-i18n="pack-p">The Nuonuo &amp; Ali Christmas Activity Pack includes 54 printable pages —
+    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p data-i18n="play-p">Prefer playing on screen? Try the free online word search game at play.msntyz.com.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a> ·
+  Open source (MIT) on <a href="https://github.com/muse-gs32/printable-puzzle-generator" rel="noopener">GitHub</a></p>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  var PALETTE = {
+    '.': { hex:'#dcefff', en:'light blue', zh:'浅蓝' },
+    'G': { hex:'#3da35d', en:'green', zh:'绿色' },
+    'D': { hex:'#1e6b3a', en:'dark green', zh:'深绿' },
+    'R': { hex:'#e63946', en:'red', zh:'红色' },
+    'Y': { hex:'#ffd23f', en:'yellow', zh:'黄色' },
+    'B': { hex:'#8b5a2b', en:'brown', zh:'棕色' },
+    'W': { hex:'#ffffff', en:'white', zh:'白色' },
+    'K': { hex:'#222222', en:'black', zh:'黑色' },
+    'O': { hex:'#f4842c', en:'orange', zh:'橙色' },
+    'P': { hex:'#f7a8c4', en:'pink', zh:'粉色' },
+    'S': { hex:'#b8dcf5', en:'pale blue', zh:'淡蓝' }
+  };
+
+  var PATTERNS = {
+    tree: { easy:{D:'G'}, rows:[
+      '.......Y.......','......GGD......','......GDG......','.....GDGGD.....',
+      '.....RGGDG.....','....DGGDGRD....','....GGDGGDG....','...GGDRGDGGD...',
+      '...GDGGDGGRG...','..GDRGDGGDGGD..','..DGGDGGDGGDG..','......YYY......',
+      '......BBB......','......BBB......','......BBB......','..WWWWWWWWWWW..']},
+    snowman: { easy:{S:'W'}, rows:[
+      '......KKK......','.....KKKKK.....','.....WWWWW.....','.....WKWKW.....',
+      '.....WWOWW.....','.....RRRRR.....','.....WWWWR.....','....WWWKWRW....',
+      '...WWWWWWWWW...','...WWWWKWWWW...','...WWWWWWWWW...','....WWWKWWW....',
+      '.....WWWWW.....','...............','.SSSSSSSSSSSSS.','...............']},
+    fireworks: { easy:{P:'R'}, rows:[
+      '................','.Y..R.........Y.','..R.R.R.Y..Y....','...RRR...Y.Y.Y..',
+      '.RRRWRRR..YYY...','...RRR..YYYWYYY.','..R.R.R...YYY...','....R..P.Y.Y.Y..',
+      '.....P.P.P.Y....','......PPP.......','....PPPWPPP.....','......PPP.......',
+      '.....P.P.P...Y..','..Y....P........','................','DDDDDDDDDDDDDDDD']},
+    lantern: { easy:{O:'Y'}, rows:[
+      '......YYY......','.......Y.......','.....YYYYY.....','....RRRORRR....',
+      '...RRRRORRRR...','..RRRRRORRRRR..','..RRRRRORRRRR..','..RRRRRORRRRR..',
+      '..RRRRRORRRRR..','...RRRRORRRR...','....RRRORRR....','.....YYYYY.....',
+      '.......Y.......','......YYY......','.......Y.......','...............']},
+    cat: { easy:{D:'O',P:'R'}, rows:[
+      '.....O...O.....','....OO...OO....','...POOOOOOOP...','..OOOOOOOOOOO..',
+      '..OOOOODOOOOO..','..OOOOODOOOOO..','..OOKOOOOOKOO..','.OOOOOOOOOOOOO.',
+      '..OOOOOPOOOOO..','..OOOKKOKKOOO..','..OOOOOOOOOOO..','...OOOOOOOOO...',
+      '.....OOOOO.....','...............']},
+    panda: { easy:{}, rows:[
+      '...............','.KKK.......KKK.','.KKK.WWWWW.KKK.','.KKKWWWWWWWKKK.',
+      '..WWWWWWWWWWW..','..WKKKWWWKKKW..','..WKWKWWWKWKW..','.WWKKKWWWKKKWW.',
+      '..WWWWWKWWWWW..','..WWWWKWKWWWW..','..WWWWWWWWWWW..','...WWWWWWWWW...',
+      '.....WWWWW.....','...............']}
+  };
+
+  var I18N = {
+    en: { h1:'Color by Number Generator',
+      lede:'Pick a picture — Christmas tree, snowman, New Year fireworks, lantern, cat or panda — choose a difficulty, and print the numbered grid with its color legend. Easy merges similar colors for younger kids; hard keeps every shade. Answer key included. No sign-up.',
+      pattern:'Picture', difficulty:'Difficulty', answer:'Answer key',
+      generate:'Make coloring page', print:'Print / Save as PDF',
+      'pack-h':'Want more coloring pages?',
+      'pack-p':'The Nuonuo & Ali Christmas Activity Pack includes 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.',
+      'pack-btn':'Get the 54-page pack — $7.99',
+      'play-p':'Prefer playing on screen? Try the free online word search game at play.msntyz.com.',
+      patterns:{tree:'🎄 Christmas tree',snowman:'⛄ Snowman',fireworks:'🎆 New Year fireworks',lantern:'🏮 Red lantern',cat:'🐱 Cat',panda:'🐼 Panda'},
+      diffs:{easy:'Easy — fewer colors',medium:'Medium',hard:'Hard — every shade, no color names'},
+      answers:{print:'Print on second page',hide:'Hide'},
+      title:function(p){return 'Color by Number: '+p;},
+      answerTitle:'Answer key',
+      status:function(n){return 'Ready — '+n+' colors in the legend. Print and color each numbered square.';}
+    },
+    zh: { h1:'按数字涂色生成器',
+      lede:'选图案（圣诞树、雪人、新年烟花、红灯笼、小猫、熊猫），选难度，打印带数字格和颜色图例的涂色页。简单版合并相近颜色适合小小孩，困难版保留每个色阶。含答案页，免注册。',
+      pattern:'图案', difficulty:'难度', answer:'答案页',
+      generate:'生成涂色页', print:'打印 / 存为 PDF',
+      'pack-h':'想要更多涂色页？',
+      'pack-p':'《糯糯和阿栗圣诞亲子活动包》54 页可打印：迷宫、找词、找不同、涂色，适合 4–8 岁孩子。',
+      'pack-btn':'活动包 $7.99',
+      'play-p':'想在线玩？试试 play.msntyz.com 的免费找词游戏。',
+      patterns:{tree:'🎄 圣诞树',snowman:'⛄ 雪人',fireworks:'🎆 新年烟花',lantern:'🏮 红灯笼',cat:'🐱 小猫',panda:'🐼 熊猫'},
+      diffs:{easy:'简单 — 颜色更少',medium:'中等',hard:'困难 — 每个色阶，不标颜色名'},
+      answers:{print:'打印在第二页',hide:'不打印'},
+      title:function(p){return '按数字涂色：'+p;},
+      answerTitle:'答案页',
+      status:function(n){return '好了 — 图例共 '+n+' 种颜色，打印后按数字涂色。';}
+    }
+  };
+
+  var lang = 'en';
+
+  function build() {
+    var pat = PATTERNS[$('pattern').value];
+    var diff = $('difficulty').value;
+    var map = diff === 'easy' ? pat.easy : {};
+    var rows = pat.rows.map(function (r) {
+      return r.split('').map(function (c) { return map[c] || c; });
+    });
+    var used = [];
+    rows.forEach(function (r) { r.forEach(function (c) {
+      if (used.indexOf(c) === -1) used.push(c);
+    }); });
+    used.sort();
+    var num = {};
+    used.forEach(function (c, i) { num[c] = i + 1; });
+    return { rows: rows, used: used, num: num };
+  }
+
+  function gridHtml(data, answer) {
+    var cols = data.rows[0].length;
+    var html = '<div class="cbn-grid' + (answer ? ' cbn-answer' : '') +
+      '" style="grid-template-columns:repeat(' + cols + ',34px)">';
+    data.rows.forEach(function (r) {
+      r.forEach(function (c) {
+        var bg = answer ? PALETTE[c].hex : '#fff';
+        html += '<div class="cbn-cell" style="background:' + bg + '">' + data.num[c] + '</div>';
+      });
+    });
+    return html + '</div>';
+  }
+
+  function generate() {
+    var t = I18N[lang];
+    var data = build();
+    var hard = $('difficulty').value === 'hard';
+    var legend = '<div class="legend">' + data.used.map(function (c) {
+      return '<span class="legend-item"><span class="swatch" style="background:' +
+        PALETTE[c].hex + '"></span>' + data.num[c] +
+        (hard ? '' : ' = ' + PALETTE[c][lang]) + '</span>';
+    }).join('') + '</div>';
+    var name = t.patterns[$('pattern').value].replace(/^\S+\s/, '');
+    var html = '<div class="cbn-wrap"><h2>' + t.title(name) + '</h2>' + legend +
+      gridHtml(data, false) + '</div>';
+    if ($('show-answer').value === 'print') {
+      html += '<div class="cbn-wrap answer-page"><h2>' + t.answerTitle + '</h2>' +
+        gridHtml(data, true) + '</div>';
+    }
+    $('sheet').innerHTML = html;
+    $('status').textContent = t.status(data.used.length);
+  }
+
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    [['pattern', t.patterns], ['difficulty', t.diffs], ['show-answer', t.answers]]
+      .forEach(function (pair) {
+        var sel = $(pair[0]);
+        for (var i = 0; i < sel.options.length; i++) {
+          sel.options[i].textContent = pair[1][sel.options[i].value];
+        }
+      });
+    generate();
+  }
+
+  ['pattern','difficulty','show-answer'].forEach(function (id) {
+    $(id).addEventListener('change', generate);
+  });
+  $('generate').addEventListener('click', generate);
+  $('print').addEventListener('click', function () { window.print(); });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyLang();
+  });
+
+  generate();
+})();
+</script>
+</body>
+</html>
