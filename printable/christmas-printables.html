@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Printables — Free Christmas Word Search &amp; Mazes</title>
-<meta name="description" content="Free Christmas printables for kids and classrooms: a one-click Christmas word search with fresh words every time, printable mazes, and a 54-page Christmas activity pack.">
+<meta name="description" content="Free printable Christmas word search in 4 difficulty levels (kids 8×8 to hard 15×15) with a printable answer key. Fresh puzzle every click, no sign-up, plus a 54-page Christmas activity pack.">
 <link rel="canonical" href="https://play.msntyz.com/printable/christmas-printables.html">
 <meta property="og:title" content="Christmas Printables — Free Christmas Word Search &amp; Mazes">
 <meta property="og:description" content="One-click Christmas word search for kids and classrooms, plus printable mazes. Free, no sign-up.">
@@ -25,17 +25,18 @@
 <main>
   <h1>Christmas Printables</h1>
   <p class="lede">Need a calm activity for the last week of term, a family gathering or a
-  Christmas Eve table? Generate a fresh Christmas word search below — new words every click,
-  ready to print.</p>
+  Christmas Eve table? Pick a difficulty and print a free Christmas word search — fresh words
+  every click, with a printable answer key for teachers and parents. No sign-up, no email.</p>
 
   <div class="controls no-print">
     <div class="row">
       <div>
         <label for="level">Difficulty</label>
         <select id="level">
-          <option value="easy" selected>Easy — younger kids</option>
-          <option value="medium">Medium</option>
-          <option value="hard">Hard — older kids &amp; adults</option>
+          <option value="kids">Kids — ages 4–6 (8×8, 6 short words)</option>
+          <option value="easy" selected>Easy — ages 6–8 (10×10, 8 words)</option>
+          <option value="medium">Medium — ages 8–12 (12×12, 12 words, diagonals)</option>
+          <option value="hard">Hard — teens &amp; adults (15×15, 16 words, backwards too)</option>
         </select>
       </div>
     </div>
@@ -43,13 +44,14 @@
       <button class="btn" id="generate" type="button">New Christmas word search</button>
       <button class="btn secondary" id="toggle-answer" type="button">Show answers</button>
       <button class="btn ghost" id="print" type="button">Print puzzle</button>
+      <button class="btn ghost" id="print-answer" type="button">Print answer key</button>
     </div>
     <p class="note" id="status"></p>
   </div>
 
   <section class="print-area" id="print-area">
-    <h2>Christmas Word Search</h2>
-    <p class="note">Find each Christmas word hidden in the grid.</p>
+    <h2 id="print-title">Christmas Word Search</h2>
+    <p class="note" id="print-sub">Find each Christmas word hidden in the grid.</p>
     <div id="grid"></div>
     <ul class="wordlist" id="wordlist"></ul>
   </section>
@@ -70,13 +72,36 @@
     </div>
   </div>
 
-  <div class="pack-card no-print">
-    <h2>The full Christmas activity pack</h2>
-    <p><strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> — 54 printable pages of mazes,
-    word searches, spot-the-difference and coloring pages for kids ages 4–8. Print the whole
-    pack for a holiday activity binder, or a few pages at a time.</p>
-    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener">Get the 54-page pack — $7.99</a>
-  </div>
+  <section class="no-print" aria-label="Free printables versus the activity pack">
+    <h2>Free here vs. the 54-page activity pack</h2>
+    <p class="lede">The generator above is free forever. The pack is for when you want a whole
+    holiday binder ready to print in one go — no generating page by page.</p>
+    <div class="compare-wrap"><table class="compare">
+      <thead><tr><th></th><th>Free on this page</th><th>Nuonuo &amp; Ali Christmas Activity Pack</th></tr></thead>
+      <tbody>
+        <tr><th>Price</th><td><strong>Free</strong>, no sign-up</td><td><strong>$7.99</strong> one-time download</td></tr>
+        <tr><th>Pages</th><td>Unlimited word searches, generated one at a time</td><td><strong>54 ready-made pages</strong> in one PDF</td></tr>
+        <tr><th>Activities</th><td>Christmas word search (4 difficulties) + maze &amp; sudoku generators</td><td>Mazes, word searches, spot-the-difference, coloring and more, with Nuonuo the red panda &amp; Ali the hedgehog</td></tr>
+        <tr><th>Ages</th><td>4 to adult, by difficulty</td><td>Designed for ages 4–8</td></tr>
+        <tr><th>Answers</th><td>Show or print the answer key above</td><td>Answer pages included in the pack</td></tr>
+        <tr><th>Best for</th><td>One quick worksheet, classroom warm-up</td><td>Holiday binder, travel, Christmas Eve table, gifts</td></tr>
+      </tbody>
+    </table></div>
+    <p><a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener">Get the 54-page pack — $7.99</a></p>
+  </section>
+
+  <section class="no-print" aria-label="Frequently asked questions">
+    <h2>Questions</h2>
+    <h3>Where are the answers?</h3>
+    <p>Click <strong>Show answers</strong> to highlight them on screen, or <strong>Print answer key</strong>
+    for a separate answer page to keep with the teacher copy.</p>
+    <h3>Which difficulty for my child?</h3>
+    <p>Kids (8×8) suits ages 4–6 with short words running across and down. Easy adds diagonals,
+    Medium is a bigger grid for 8–12s, and Hard hides words backwards for teens and adults.</p>
+    <h3>Can I print for a whole class?</h3>
+    <p>Yes — print as many copies as you need, or click <strong>New Christmas word search</strong>
+    to give every table a different puzzle so neighbours can't copy.</p>
+  </section>
   <div class="play-card no-print">
     <p>Want to play online instead? The free Christmas word search game lives at
     <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a>.</p>
@@ -117,22 +142,43 @@
     $('status').textContent = current.placed.length + ' Christmas words hidden and verified.';
   }
 
+  var LEVELS = {
+    kids:   { size: 8,  count: 6,  gen: 'easy',   label: 'Kids (ages 4–6)' },
+    easy:   { size: 10, count: 8,  gen: 'easy',   label: 'Easy (ages 6–8)' },
+    medium: { size: 12, count: 12, gen: 'medium', label: 'Medium (ages 8–12)' },
+    hard:   { size: 15, count: 16, gen: 'hard',   label: 'Hard (teens & adults)' }
+  };
   function generate() {
-    var level = $('level').value;
-    var size = level === 'easy' ? 12 : 15;
-    var count = level === 'easy' ? 10 : 14;
+    var cfg = LEVELS[$('level').value] || LEVELS.easy;
+    var size = cfg.size, count = cfg.count;
     var pool = POOL.filter(function (w) { return w.length <= size; }).slice();
     for (var i = pool.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1)); var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
     }
-    current = Puzzles.generateWordSearch(pool.slice(0, count), size, level, Date.now() + Math.random());
+    current = Puzzles.generateWordSearch(pool.slice(0, count), size, cfg.gen, Date.now() + Math.random());
+    $('print-title').textContent = 'Christmas Word Search — ' + cfg.label;
     showAnswers = false;
     render();
   }
 
+  function printWith(answers) {
+    var prev = showAnswers;
+    showAnswers = answers; render();
+    $('print-sub').textContent = answers
+      ? 'Answer key — highlighted cells show where each word hides.'
+      : 'Find each Christmas word hidden in the grid.';
+    setTimeout(function () { window.print(); }, 60);
+    window.addEventListener('afterprint', function restore() {
+      window.removeEventListener('afterprint', restore);
+      showAnswers = prev; render();
+      $('print-sub').textContent = 'Find each Christmas word hidden in the grid.';
+    });
+  }
   $('generate').addEventListener('click', generate);
+  $('level').addEventListener('change', generate);
   $('toggle-answer').addEventListener('click', function () { showAnswers = !showAnswers; render(); });
-  $('print').addEventListener('click', function () { window.print(); });
+  $('print').addEventListener('click', function () { printWith(false); });
+  $('print-answer').addEventListener('click', function () { printWith(true); });
   generate();
 })();
 </script>

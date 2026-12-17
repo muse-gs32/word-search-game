@@ -58,7 +58,7 @@
     'Christmas': '圣诞', 'New Year': '新年', 'Winter': '冬季', 'Cozy': '温馨',
     'Easy': '简单', 'Medium': '中等', 'Hard': '困难',
     'New puzzle': '换一题', 'Daily puzzle': '每日一题', 'Hint': '提示',
-    'Play another': '再来一局', 'You found them all!': '全部找到了！',
+    'Play another': '再来一局', 'You found them all!': '全部找到了！', 'Share result': '分享成绩', 'Copied!': '已复制！',
     'How to play': '玩法',
     'More free word search puzzles': '更多免费找词游戏',
     'Cozy Memories': '温馨回忆'
@@ -77,8 +77,8 @@
      '慢下来找找怀旧的词——门廊秋千、被子、茶壶和萤火虫。字母又大又清楚，不费眼睛。']
   ];
 
-  var GENERIC_EN = 'On Easy words run across, down and diagonally. Medium adds the other diagonal, and Hard hides words backwards and upwards too — a proper brain workout. Use the Hint button if you get stuck, and come back tomorrow for a brand-new daily puzzle: everyone in the world gets the same grid, so you can compare times with family.';
-  var GENERIC_ZH = '简单模式单词横、竖、斜着排；中等模式多了另一条斜线；困难模式还有倒着、向上的词，真正练脑子。卡住了点「提示」，明天再来玩新的每日一题：全世界同一道题，可以和家人比谁找得快。';
+  var GENERIC_EN = 'On Easy words run across, down and diagonally. Medium adds the other diagonal, and Hard hides words backwards and upwards too — a proper brain workout. Use the Hint button if you get stuck, and come back tomorrow for a brand-new daily puzzle: everyone gets the same grid that day, difficulty climbs through the week (easy on Monday, hardest at the weekend), and finishing keeps your daily streak alive — no account needed, it is saved in your browser. Share your time and challenge the family to beat it.';
+  var GENERIC_ZH = '简单模式单词横、竖、斜着排；中等模式多了另一条斜线；困难模式还有倒着、向上的词，真正练脑子。卡住了点「提示」，明天再来玩新的每日一题：当天全世界同一道题，难度随星期爬坡（周一最易、周末最难），做完能续上每日打卡 streak，不用注册、存在浏览器里。把成绩分享给家人，比比谁更快。';
 
   function pickLang() {
     var m = /[?&]lang=(zh|en)/.exec(location.search);
@@ -110,7 +110,7 @@
       h1.textContent = lang === 'zh' ? zh : h1.dataset.i18nOrig;
       document.title = lang === 'zh' ? zh + ' — 免费在线玩，每日一题' : origTitle;
     }
-    document.querySelectorAll('.sub, #themes button, #levels button, #newBtn, #dailyBtn, #hintBtn, #againBtn, #winTitle, .seo h2, nav.themes a')
+    document.querySelectorAll('.sub, #themes button, #levels button, #newBtn, #dailyBtn, #hintBtn, #againBtn, #shareBtn, #winTitle, .seo h2, nav.themes a')
       .forEach(function (el) {
         var key = (el.dataset.i18nOrig || el.textContent).trim().replace(/\s+/g, ' ');
         if (TEXT_ZH[key]) setText(el, TEXT_ZH[key]);
@@ -150,17 +150,29 @@
     }
     var mode = document.getElementById('mode');
     if (mode && mode.textContent) {
-      if (/^Daily/.test(mode.textContent) || mode.textContent === '每日一题') {
-        var d = /(\d{4}-\d{1,2}-\d{1,2})/.exec(mode.textContent);
-        mode.textContent = lang === 'zh' ? '每日一题' : ('Daily' + (d ? ' ' + d[1] : ' puzzle'));
-      }
+      var d = /(\d{4}-\d{2}-\d{2})/.exec(mode.textContent);
+      var lv = /(Easy|Medium|Hard|简单|中等|困难)/.exec(mode.textContent);
+      var lvEn = lv ? ({'简单':'Easy','中等':'Medium','困难':'Hard'}[lv[1]] || lv[1]) : '';
+      var lvZh = lvEn ? {'Easy':'简单','Medium':'中等','Hard':'困难'}[lvEn] : '';
+      if (d) mode.textContent = lang === 'zh'
+        ? '每日一题 ' + d[1] + (lvZh ? ' · ' + lvZh : '')
+        : 'Daily ' + d[1] + (lvEn ? ' · ' + lvEn : '');
+    }
+    var streak = document.getElementById('streak');
+    if (streak && streak.textContent) {
+      var nums = streak.textContent.match(/\d+/g) || [];
+      var doneToday = /Done today|今日已完成/.test(streak.textContent);
+      if (nums.length >= 2) streak.innerHTML = lang === 'zh'
+        ? '🔥 每日打卡 <b>' + nums[0] + '</b> 天 · 最高 <b>' + nums[1] + '</b>' + (doneToday ? ' · ✓ 今日已完成，明天再来！' : ' · 做完今日题续上打卡')
+        : '🔥 Daily streak <b>' + nums[0] + '</b> ' + (nums[0] === '1' ? 'day' : 'days') + ' · Best <b>' + nums[1] + '</b>' + (doneToday ? ' · ✓ Done today, come back tomorrow!' : ' · Finish today\'s puzzle to keep it going');
     }
     var winText = document.getElementById('winText');
     if (winText && winText.textContent) {
       var t = /(\d+:\d{2})/.exec(winText.textContent);
+      var sk = /(\d+)(?:-day streak| 天打卡)/.exec(winText.textContent);
       if (t) winText.textContent = lang === 'zh'
-        ? '用时 ' + t[1] + '——把成绩发给家人，比比谁更快！'
-        : 'Finished in ' + t[1] + ' — share your time and challenge the family!';
+        ? '用时 ' + t[1] + (sk ? ' 🔥 ' + sk[1] + ' 天打卡！' : '') + '——把成绩发给家人，比比谁更快！'
+        : 'Finished in ' + t[1] + (sk ? ' 🔥 ' + sk[1] + '-day streak!' : '') + ' — share your time and challenge the family!';
     }
   }
 
@@ -215,7 +227,7 @@
     busy = true;
     setTimeout(function () { applyDynamic(); glossWords(); busy = false; }, 0);
   });
-  ['words', 'progress', 'mode', 'winText'].forEach(function (id) {
+  ['words', 'progress', 'mode', 'winText', 'streak'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) obs.observe(el, { childList: true, characterData: true, subtree: true });
   });

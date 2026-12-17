@@ -29,6 +29,9 @@ button.on{background:#b91c1c;color:#fff;font-weight:bold}
 button.act{background:#16652d;color:#fff}
 button.act:active{transform:scale(.97)}
 .status{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin:4px 2px 10px;color:#4b5563}
+#streak{text-align:center;font-size:15px;color:#92400e;background:#fef3c7;border-radius:999px;padding:6px 12px;margin:0 auto 12px;width:fit-content;max-width:100%}
+#streak b{color:#b91c1c}
+#shareBtn{background:#b91c1c;color:#fff;margin-left:8px}
 .status b{color:#14532d;font-size:19px}
 #grid{display:grid;gap:2px;touch-action:none;user-select:none;-webkit-user-select:none;margin:0 auto;width:100%;max-width:560px}
 .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#f3efe2;border-radius:6px;font-weight:bold;color:#374151;cursor:pointer}
@@ -70,11 +73,12 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
 <button data-level="easy">Easy</button><button data-level="medium">Medium</button><button data-level="hard">Hard</button>
 </div>
 </div>
+<div id="streak" aria-live="polite"></div>
 <div class="status"><span>Time <b id="timer">0:00</b></span><span id="progress"></span><span id="mode"></span></div>
 <div id="grid" aria-label="Letter grid"></div>
 <ul id="words"></ul>
 <div id="win"><h2 id="winTitle">You found them all!</h2><p id="winText"></p>
-<button class="act" id="againBtn">Play another</button></div>
+<button class="act" id="againBtn">Play another</button><button class="act" id="shareBtn">Share result</button></div>
 <div class="controls" style="margin-top:14px">
 <button class="act" id="newBtn">New puzzle</button>
 <button class="act" id="dailyBtn">Daily puzzle</button>
@@ -85,7 +89,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
 <section class="card seo">
 <h2>How to play</h2>
 <p>Find the hidden Christmas words in the letter grid. Drag across letters (or tap the first and last letter) to select a word. Words can run across, down, or diagonally.</p>
-<p>On <b>Easy</b> words run across, down and diagonally. <b>Medium</b> adds the other diagonal, and <b>Hard</b> hides words backwards and upwards too — a proper brain workout. Use the <b>Hint</b> button if you get stuck, and come back tomorrow for a brand-new <b>daily puzzle</b>: everyone in the world gets the same grid, so you can compare times with family.</p>
+<p>On <b>Easy</b> words run across, down and diagonally. <b>Medium</b> adds the other diagonal, and <b>Hard</b> hides words backwards and upwards too — a proper brain workout. Use the <b>Hint</b> button if you get stuck, and come back tomorrow for a brand-new <b>daily puzzle</b>: everyone gets the same grid that day, difficulty climbs through the week (easy on Monday, hardest at the weekend), and finishing keeps your <b>daily streak</b> alive — no account needed, it is saved in your browser. Share your time and challenge the family to beat it.</p>
 <h2>More free word search puzzles</h2>
 <nav class="themes">
 <a href="christmas-word-search.html">Christmas</a>
@@ -108,6 +112,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
 'use strict';
 var PRESET_THEME = 'christmas';
 var theme = PRESET_THEME, level = 'easy', puzzle = null, found = {}, startTime = null, timerId = null, finished = false;
+var isDaily = false, dailyKey = '', lastWinTime = '';
 var gridEl = document.getElementById('grid'), wordsEl = document.getElementById('words');
 var timerEl = document.getElementById('timer'), progressEl = document.getElementById('progress'), modeEl = document.getElementById('mode');
 var COLORS = ['#bbf7d0','#bfdbfe','#fbcfe8','#fde68a','#ddd6fe','#99f6e4','#fed7aa','#fecaca'];
@@ -125,6 +130,29 @@ function stopTimer(){ if(timerId) clearInterval(timerId); timerId=null; }
 function markOn(id, attr, val){ var bs=document.querySelectorAll('#'+id+' button');
  bs.forEach(function(b){ b.classList.toggle('on', b.dataset[attr]===val); }); }
 
+/* ---- daily puzzle: same grid for everyone that day, weekday difficulty ramp, streak in localStorage ---- */
+function dateKey(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function dailyLevel(d){ var day=d.getDay(); return (day===1||day===2)?'easy':(day===3||day===4)?'medium':'hard'; }
+function loadStreak(){ try{ return JSON.parse(localStorage.getItem('ws-daily-streak'))||{}; }catch(e){ return {}; } }
+function saveStreak(st){ try{ localStorage.setItem('ws-daily-streak', JSON.stringify(st)); }catch(e){} }
+function renderStreak(){
+ var st=loadStreak(), today=dateKey(new Date()), el=document.getElementById('streak');
+ var n=st.streak||0, best=st.best||0, done=st.last===today;
+ el.innerHTML='🔥 Daily streak <b>'+n+'</b> '+(n===1?'day':'days')+' · Best <b>'+best+'</b>'+(done?' · ✓ Done today, come back tomorrow!':' · Finish today\'s puzzle to keep it going');
+}
+function recordDailyWin(){
+ var st=loadStreak(), today=dateKey(new Date());
+ if(st.last===today) return st;
+ var y=new Date(); y.setDate(y.getDate()-1);
+ st.streak=(st.last===dateKey(y))?(st.streak||0)+1:1;
+ st.best=Math.max(st.best||0, st.streak);
+ st.last=today; st.total=(st.total||0)+1;
+ saveStreak(st); return st;
+}
+function startDaily(){
+ var d=new Date(); dailyKey=dateKey(d); level=dailyLevel(d); isDaily=true;
+ newGame('daily-'+theme+'-'+dailyKey, 'Daily '+dailyKey+' · '+level.charAt(0).toUpperCase()+level.slice(1));
+}
 function newGame(seed, label){
  puzzle = WordSearch.generate(theme, level, seed);
  found = {}; finished = false;
@@ -184,8 +212,10 @@ function trySubmit(){
 }
 function win(){
  finished=true; stopTimer();
- var t=fmt(Date.now()-startTime);
- document.getElementById('winText').textContent='Finished in '+t+' — share your time and challenge the family!';
+ var t=fmt(Date.now()-startTime); lastWinTime=t;
+ var extra='';
+ if(isDaily && dailyKey===dateKey(new Date())){ var st=recordDailyWin(); renderStreak(); extra=' 🔥 '+st.streak+'-day streak!'; }
+ document.getElementById('winText').textContent='Finished in '+t+extra+' — share your time and challenge the family!';
  document.getElementById('win').style.display='block';
  confetti();
 }
@@ -236,14 +266,23 @@ function confetti(){
 }
 
 document.getElementById('themes').addEventListener('click',function(e){
- if(e.target.dataset.theme){ theme=e.target.dataset.theme; newGame(theme+level+Date.now()); } });
+ if(e.target.dataset.theme){ theme=e.target.dataset.theme; isDaily=false; newGame(theme+level+Date.now()); } });
 document.getElementById('levels').addEventListener('click',function(e){
- if(e.target.dataset.level){ level=e.target.dataset.level; newGame(theme+level+Date.now()); } });
-document.getElementById('newBtn').addEventListener('click',function(){ newGame(theme+level+Date.now()+Math.random()); });
-document.getElementById('againBtn').addEventListener('click',function(){ newGame(theme+level+Date.now()+Math.random()); });
-document.getElementById('dailyBtn').addEventListener('click',function(){
- var d=new Date(), key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
- newGame('daily-'+theme+'-'+level+'-'+key, 'Daily '+key);
+ if(e.target.dataset.level){ level=e.target.dataset.level; isDaily=false; newGame(theme+level+Date.now()); } });
+document.getElementById('newBtn').addEventListener('click',function(){ isDaily=false; newGame(theme+level+Date.now()+Math.random()); });
+document.getElementById('againBtn').addEventListener('click',function(){ isDaily=false; newGame(theme+level+Date.now()+Math.random()); });
+document.getElementById('dailyBtn').addEventListener('click',startDaily);
+document.getElementById('shareBtn').addEventListener('click',function(){
+ var st=loadStreak(), url='https://play.msntyz.com/';
+ var text=isDaily
+  ? 'I finished the '+dailyKey+' Daily Word Search ('+level+') in '+lastWinTime+(st.streak?' 🔥 '+st.streak+'-day streak!':'')+' Play the same puzzle: '+url
+  : 'I finished a Word Search puzzle in '+lastWinTime+'! Play free: '+url;
+ var btn=this, orig=btn.textContent;
+ function done(msg){ btn.textContent=msg; setTimeout(function(){ btn.textContent=orig; },2200); }
+ if(navigator.share){ navigator.share({title:'Daily Word Search', text:text, url:url}).catch(function(){}); return; }
+ if(navigator.clipboard && navigator.clipboard.writeText){
+   navigator.clipboard.writeText(text).then(function(){ done('Copied!'); },function(){ window.prompt('Copy your result:', text); });
+ } else window.prompt('Copy your result:', text);
 });
 document.getElementById('hintBtn').addEventListener('click',function(){
  var rest=puzzle.words.filter(function(p){return !found[p.word];});
@@ -253,7 +292,8 @@ document.getElementById('hintBtn').addEventListener('click',function(){
  e.classList.add('hint'); setTimeout(function(){e.classList.remove('hint');},1600);
 });
 
-newGame('daily-'+theme+'-'+level+'-'+(function(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();})(), 'Daily puzzle');
+renderStreak();
+startDaily();
 })();
 </script>
 <script src="js/i18n.js"></script>
