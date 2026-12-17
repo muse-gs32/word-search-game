@@ -110,3 +110,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   table.sudoku td{width:1.85em;height:1.85em;font-size:1.15rem}
   .lang-toggle{top:10px;right:10px;padding:7px 14px}
 }
+
+/* 2026-12-17 marketing conversion: print footer QR, post-print zone,
+   subscribe lead-magnet slot, bundle entry (js/convert.js) */
+.print-foot{display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:14px 0 4px;color:var(--muted);font-size:.95rem;text-align:left}
+.print-foot img{width:56px;height:56px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.convert-zone{margin:28px 0}
+.convert-thanks{background:linear-gradient(135deg,#eaf4ec,#fdf3e0);
+  border:1.5px solid var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:16px}
+.convert-thanks h2{margin-top:0}
+.convert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.convert-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.convert-bundle{border:1.5px solid var(--accent);background:linear-gradient(135deg,#fdf3e0,#fbe9e4)}
+.convert-card h2{margin-top:0}
+.convert-actions{display:flex;flex-wrap:wrap;gap:10px}
+.convert-form{display:flex;flex-wrap:wrap;gap:10px}
+.convert-form input[type=email]{flex:1 1 200px;padding:11px 12px;border:1px solid var(--line);
+  border-radius:9px;font-size:1rem;font-family:inherit;background:var(--paper)}
+.convert-flash{outline:3px solid var(--accent2);outline-offset:6px;border-radius:12px}
+@media print{
+  .convert-zone{display:none !important}
+  .print-foot{position:fixed;bottom:0;left:0;right:0;margin:0;padding:4px 0;
+    background:#fff;font-size:10pt;color:#444;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-foot img{width:44px;height:44px}
+}
