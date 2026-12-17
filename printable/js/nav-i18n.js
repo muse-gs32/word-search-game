@@ -16,6 +16,10 @@
     'spot-difference-generator.html': ['Spot the Difference', '找不同'],
     'math-worksheet-generator.html': ['Math Worksheets', '四则运算'],
     'multiplication-chart-generator.html': ['Times Table', '乘法表/百数表'],
+    'clock-worksheet-generator.html': ['Telling Time', '认时钟'],
+    'pinyin-practice-generator.html': ['Pinyin Practice', '拼音练习'],
+    'scissor-skills-generator.html': ['Scissor Skills', '剪刀剪贴'],
+    'routine-chart-generator.html': ['Routine Chart', '作息流程图'],
     'photo-coloring-generator.html': ['Photo Coloring', '照片涂色'],
     'calendar': ['Calendar', '日历'],
     'games': ['🎮 Games', '🎮 小游戏'],
@@ -49,14 +53,14 @@
   }
 
   function init() {
+    var saved = null;
+    try { saved = (localStorage.getItem(KEY)||localStorage.getItem('printable-lang')); } catch (e) {}
     applyNav();
     new MutationObserver(applyNav).observe(document.documentElement, {
       attributes: true, attributeFilter: ['lang']
     });
     // Restore the visitor's language on pages that have a toggle.
     var toggle = document.getElementById('lang-toggle');
-    var saved = null;
-    try { saved = (localStorage.getItem(KEY)||localStorage.getItem('printable-lang')); } catch (e) {}
     if (toggle && saved === 'zh' && !isZh()) toggle.click();
   }
 
