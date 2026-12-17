@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossword Generator — Free Printable Crosswords with Clues &amp; Answer Key</title>
+<meta name="description" content="Make free printable crosswords in seconds: Christmas, New Year and classroom presets, or your own words and clues. Auto-layout grid, numbered clues and a separate answer key. No sign-up.">
+<link rel="canonical" href="https://play.msntyz.com/printable/crossword-generator.html">
+<meta property="og:title" content="Crossword Generator — Free Printable Crosswords">
+<meta property="og:description" content="Free printable crosswords with clues and answer key: holiday themes, classroom words or your own list. No sign-up, print-ready.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/crossword-generator.html">
+<link rel="stylesheet" href="css/style.css">
+<style>
+table.cw{border-collapse:collapse;margin:14px auto;background:#fff}
+table.cw td{border:1.5px solid var(--ink);width:2em;height:2em;text-align:center;vertical-align:middle;
+  font-size:1.15rem;font-weight:bold;padding:0;position:relative}
+table.cw td.block{background:var(--ink);border-color:var(--ink)}
+table.cw td .num{position:absolute;top:1px;left:3px;font-size:.55rem;font-weight:normal;color:var(--muted)}
+.clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 28px;
+  max-width:760px;margin:10px auto;text-align:left}
+.clues h3{margin:.6em 0 .3em}
+.clues ol{margin:0;padding-left:1.4em}
+.clues li{margin:3px 0}
+.answer-wrap{page-break-before:always}
+.lang-toggle{float:right}
+.checkline{display:flex;align-items:center;gap:8px;font-weight:bold;margin-top:12px}
+@media print{
+  table.cw td{width:1.9em;height:1.9em}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="calendar/">Calendar</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button">中文</button>
+  <h1 data-i18n="h1">Crossword Generator</h1>
+  <p class="lede" data-i18n="lede">Pick a theme or write your own words and clues — the grid
+  lays itself out with proper crossings, numbered clues and a separate answer key.
+  No sign-up, no watermark.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="theme" data-i18n="theme">Theme</label>
+        <select id="theme">
+          <option value="christmas" selected>Christmas</option>
+          <option value="newyear">New Year</option>
+          <option value="classroom">Classroom</option>
+          <option value="custom">My own words &amp; clues</option>
+        </select>
+      </div>
+      <div>
+        <label for="title" data-i18n="title">Puzzle title</label>
+        <input type="text" id="title" value="Christmas Crossword">
+      </div>
+    </div>
+    <label for="entries" data-i18n="entries">Words &amp; clues (one per line: WORD | clue)</label>
+    <textarea id="entries" rows="10"></textarea>
+    <label class="checkline"><input type="checkbox" id="with-answer" checked>
+      <span data-i18n="with-answer">Include answer key page when printing</span></label>
+    <div class="actions">
+      <button class="btn" id="generate" type="button" data-i18n="generate">Generate crossword</button>
+      <button class="btn ghost" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+      <button class="btn ghost" id="toggle-answer" type="button" data-i18n="show-answer">Show answers</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <h2 id="puzzle-title"></h2>
+    <div id="grid"></div>
+    <div class="clues">
+      <div><h3 data-i18n="across">Across</h3><ol id="clues-across"></ol></div>
+      <div><h3 data-i18n="down">Down</h3><ol id="clues-down"></ol></div>
+    </div>
+    <div class="answer-wrap" id="answer-wrap" hidden>
+      <h2 data-i18n="answer-key">Answer key</h2>
+      <div id="answer-grid"></div>
+    </div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want a whole holiday activity book?</h2>
+    <p data-i18n="pack-p">The Nuonuo &amp; Ali Christmas Activity Pack includes 54 printable pages —
+    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p data-i18n="play-p">Prefer playing on screen? Try the free online word search game at play.msntyz.com.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a> ·
+  Open source (MIT) on <a href="https://github.com/muse-gs32/printable-puzzle-generator" rel="noopener">GitHub</a></p>
+</footer>
+<script src="js/crossword.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  var PRESETS = {
+    christmas: {
+      en: [
+        ['SANTA', 'He delivers presents on Christmas Eve'],
+        ['REINDEER', 'Santa\'s sleigh team'],
+        ['SNOWMAN', 'Built from three snowballs, with a carrot nose'],
+        ['STOCKING', 'Hung by the fireplace for small gifts'],
+        ['CANDY', 'Sweet striped cane treat'],
+        ['STAR', 'Shines on top of the tree'],
+        ['TREE', 'Decorated with lights and ornaments'],
+        ['BELL', 'It jingles all the way'],
+        ['ELF', 'Santa\'s toy-making helper'],
+        ['SLEIGH', 'Santa rides it across the sky'],
+        ['WREATH', 'Round greenery hung on the door'],
+        ['CANDLE', 'Wax light with a flame'],
+        ['SNOW', 'White flakes falling in winter'],
+        ['GIFT', 'Wrapped present under the tree'],
+        ['ANGEL', 'Winged figure on the treetop'],
+        ['CAROL', 'Song sung door to door']
+      ],
+      zh: [
+        ['圣诞老人', '平安夜送礼物的老爷爷'],
+        ['老人', '白胡子老爷爷'],
+        ['雪人', '三个雪球堆成，胡萝卜鼻子'],
+        ['雪花', '冬天飘落的白色小花'],
+        ['花环', '挂在门上的圆形绿叶装饰'],
+        ['礼物', '包好放在树下的惊喜'],
+        ['人物', '故事里的人'],
+        ['圣诞糖', '红白条纹的节日糖果'],
+        ['糖果', '甜甜的小零食'],
+        ['拐杖糖', '弯弯的条纹糖'],
+        ['圣诞铃', '叮叮当响的铃铛'],
+        ['铃铛', '摇一摇就响'],
+        ['圣诞灯', '节日里亮起的彩灯'],
+        ['灯光', '灯发出的光']
+      ]
+    },
+    newyear: {
+      en: [
+        ['FIREWORKS', 'Colorful bursts in the midnight sky'],
+        ['COUNTDOWN', 'Ten, nine, eight…'],
+        ['MIDNIGHT', 'When the new year begins'],
+        ['CONFETTI', 'Tiny paper pieces thrown in celebration'],
+        ['BALLOON', 'It floats and pops'],
+        ['CALENDAR', 'Hang a new one for the new year'],
+        ['CLOCK', 'It strikes twelve'],
+        ['TOAST', 'Raise a glass and cheer'],
+        ['PARADE', 'Marching bands down the street'],
+        ['WISH', 'Make one for the year ahead'],
+        ['LANTERN', 'Glowing red festival light'],
+        ['DUMPLING', 'Folded dough, eaten for luck'],
+        ['DRAGON', 'It dances through the street'],
+        ['PARTY', 'Celebration with friends']
+      ],
+      zh: [
+        ['新年', '辞旧迎新的节日'],
+        ['新年愿望', '对来年的期许'],
+        ['愿望', '心里盼望的事'],
+        ['新春', '春节的别称'],
+        ['春节', '农历新年'],
+        ['春联', '贴在门两边的红纸对句'],
+        ['节日', '庆祝的日子'],
+        ['节日灯', '节日里挂的灯'],
+        ['日历', '新年换一本新的'],
+        ['灯笼', '红红的节日灯'],
+        ['红灯笼', '高高挂起的红灯'],
+        ['红包', '长辈给的压岁钱袋子'],
+        ['包饺子', '除夕一起动手做'],
+        ['饺子', '包着好运的食物'],
+        ['舞龙', '长龙在街上游动'],
+        ['龙灯', '龙形的花灯'],
+        ['跨年', '从旧年到新年']
+      ]
+    },
+    classroom: {
+      en: [
+        ['PENCIL', 'You write and draw with it, and can erase'],
+        ['NOTEBOOK', 'Pages bound together for notes'],
+        ['RULER', 'Measures straight lines'],
+        ['ERASER', 'Rub out pencil mistakes'],
+        ['BACKPACK', 'Carry books on your back'],
+        ['SCISSORS', 'They cut paper'],
+        ['GLUE', 'Sticks things together'],
+        ['CRAYON', 'Waxy color stick'],
+        ['TEACHER', 'Leads the class'],
+        ['HOMEWORK', 'Schoolwork done at home'],
+        ['READING', 'Books, stories and quiet time'],
+        ['LIBRARY', 'Borrow books here'],
+        ['DESK', 'Your classroom table'],
+        ['APPLE', 'A classic gift for the teacher']
+      ],
+      zh: [
+        ['课本', '上课用的书'],
+        ['蜡笔', '蜡做的彩色笔'],
+        ['水彩笔', '画画用的彩笔'],
+        ['胶水', '把东西粘在一起'],
+        ['笔记本', '记笔记的本子'],
+        ['本子', '写字的册子'],
+        ['学生', '在学校学习的人'],
+        ['同学', '一起上课的伙伴'],
+        ['数学课', '学数字的课'],
+        ['课桌', '教室里你的桌子'],
+        ['桌椅', '教室里的家具'],
+        ['椅子', '坐的家具'],
+        ['尺子', '量长度画直线'],
+        ['刀子', '切东西的工具'],
+        ['剪刀', '用来剪纸']
+      ]
+    }
+  };
+
+  var I18N = {
+    en: { h1: 'Crossword Generator',
+      lede: 'Pick a theme or write your own words and clues — the grid lays itself out with proper crossings, numbered clues and a separate answer key. No sign-up, no watermark.',
+      theme: 'Theme', title: 'Puzzle title',
+      entries: 'Words & clues (one per line: WORD | clue)',
+      'with-answer': 'Include answer key page when printing',
+      generate: 'Generate crossword', print: 'Print / Save as PDF',
+      'show-answer': 'Show answers', 'hide-answer': 'Hide answers',
+      across: 'Across', down: 'Down', 'answer-key': 'Answer key',
+      'pack-h': 'Want a whole holiday activity book?',
+      'pack-p': 'The Nuonuo & Ali Christmas Activity Pack includes 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.',
+      'pack-btn': 'Get the 54-page pack — $7.99',
+      'play-p': 'Prefer playing on screen? Try the free online word search game at play.msntyz.com.',
+      themes: { christmas: 'Christmas', newyear: 'New Year', classroom: 'Classroom', custom: 'My own words & clues' },
+      titles: { christmas: 'Christmas Crossword', newyear: 'New Year Crossword', classroom: 'Classroom Crossword', custom: 'My Crossword' },
+      status: function (placed, total, unplaced) {
+        var s = placed + ' of ' + total + ' words placed.';
+        if (unplaced.length) s += ' Could not fit: ' + unplaced.join(', ') + ' — try words that share more letters.';
+        s += ' To save a PDF, choose “Save as PDF” in the print dialog.';
+        return s;
+      },
+      need: 'Add at least 3 words (one per line: WORD | clue).'
+    },
+    zh: { h1: '填字游戏生成器',
+      lede: '选主题或自己写词和线索，格子自动排版、交叉对齐，带编号线索和单独答案页。免注册、无水印。',
+      theme: '主题', title: '标题',
+      entries: '词与线索（一行一个：词 | 线索）',
+      'with-answer': '打印时附带答案页',
+      generate: '生成填字', print: '打印 / 存为 PDF',
+      'show-answer': '显示答案', 'hide-answer': '隐藏答案',
+      across: '横向', down: '纵向', 'answer-key': '答案页',
+      'pack-h': '想要整本节日活动册？',
+      'pack-p': '《糯糯和阿栗圣诞亲子活动包》54 页可打印：迷宫、找词、找不同、涂色，适合 4–8 岁孩子。',
+      'pack-btn': '活动包 $7.99',
+      'play-p': '想在线玩？试试 play.msntyz.com 的免费找词游戏。',
+      themes: { christmas: '圣诞', newyear: '新年', classroom: '课堂', custom: '我的词与线索' },
+      titles: { christmas: '圣诞填字', newyear: '新年填字', classroom: '课堂填字', custom: '我的填字' },
+      status: function (placed, total, unplaced) {
+        var s = '已排入 ' + placed + ' / ' + total + ' 个词。';
+        if (unplaced.length) s += ' 没排进去：' + unplaced.join('、') + '——换共享字更多的词试试。';
+        s += ' 存 PDF 在打印窗口选“另存为 PDF”。';
+        return s;
+      },
+      need: '至少写 3 个词（一行一个：词 | 线索）。'
+    }
+  };
+
+  var lang = 'en';
+  var answerShown = false;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function fillEntries() {
+    var theme = $('theme').value;
+    if (theme === 'custom') return;
+    $('entries').value = PRESETS[theme][lang].map(function (p) { return p[0] + ' | ' + p[1]; }).join('\n');
+  }
+
+  function gridHtml(result, showLetters) {
+    var numbers = {};
+    result.placed.forEach(function (p) { numbers[p.row + ',' + p.col] = p.number; });
+    var html = '<table class="cw">';
+    for (var r = 0; r < result.rows; r++) {
+      html += '<tr>';
+      for (var c = 0; c < result.cols; c++) {
+        var ch = result.grid[r][c];
+        if (!ch) { html += '<td class="block"></td>'; continue; }
+        var num = numbers[r + ',' + c];
+        html += '<td>' + (num ? '<span class="num">' + num + '</span>' : '') +
+          (showLetters ? esc(ch) : '') + '</td>';
+      }
+      html += '</tr>';
+    }
+    return html + '</table>';
+  }
+
+  function generate() {
+    var entries = Crossword.parseEntries($('entries').value);
+    if (entries.length < 3) {
+      $('status').textContent = I18N[lang].need;
+      $('status').className = 'warn';
+      return;
+    }
+    var result = Crossword.generateCrossword(entries);
+    $('puzzle-title').textContent = $('title').value || I18N[lang].titles[$('theme').value];
+    $('grid').innerHTML = gridHtml(result, false);
+    $('answer-grid').innerHTML = gridHtml(result, true);
+    ['A', 'D'].forEach(function (dir) {
+      var list = result.placed.filter(function (p) { return p.dir === dir; });
+      $(dir === 'A' ? 'clues-across' : 'clues-down').innerHTML = list.map(function (p) {
+        return '<li value="' + p.number + '">' + esc(p.clue || p.word) + '</li>';
+      }).join('');
+    });
+    $('status').className = 'note';
+    $('status').textContent = I18N[lang].status(
+      result.placed.length, entries.length,
+      result.unplaced.map(function (e) { return e.word; }));
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'English' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = I18N[lang][el.getAttribute('data-i18n')];
+      if (typeof v === 'string') el.textContent = v;
+    });
+    var sel = $('theme');
+    for (var i = 0; i < sel.options.length; i++) {
+      sel.options[i].textContent = I18N[lang].themes[sel.options[i].value];
+    }
+    var defaults = [];
+    ['en', 'zh'].forEach(function (l) {
+      Object.keys(I18N[l].titles).forEach(function (k) { defaults.push(I18N[l].titles[k]); });
+    });
+    if (defaults.indexOf($('title').value) >= 0) $('title').value = I18N[lang].titles[sel.value];
+    $('toggle-answer').textContent = answerShown ? I18N[lang]['hide-answer'] : I18N[lang]['show-answer'];
+  }
+
+  $('theme').addEventListener('change', function () {
+    $('title').value = I18N[lang].titles[$('theme').value];
+    fillEntries();
+    generate();
+  });
+  $('generate').addEventListener('click', generate);
+  $('print').addEventListener('click', function () {
+    $('answer-wrap').hidden = !$('with-answer').checked;
+    window.print();
+    $('answer-wrap').hidden = !answerShown;
+  });
+  $('toggle-answer').addEventListener('click', function () {
+    answerShown = !answerShown;
+    $('answer-wrap').hidden = !answerShown;
+    $('toggle-answer').textContent = answerShown ? I18N[lang]['hide-answer'] : I18N[lang]['show-answer'];
+  });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyLang();
+    fillEntries();
+    generate();
+  });
+
+  applyLang();
+  fillEntries();
+  generate();
+})();
+</script>
+</body>
+</html>
