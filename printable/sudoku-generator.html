@@ -30,50 +30,48 @@
   </nav>
 </div></header>
 <main>
-  <h1>Sudoku Generator</h1>
-  <p class="lede">Print a fresh sudoku for the classroom, the waiting room or the fridge door.
+  <h1 data-i18n="h1">Sudoku Generator</h1>
+  <p class="lede" data-i18n="lede">Print a fresh sudoku for the classroom, the waiting room or the fridge door.
   Every puzzle has exactly one solution — no guessing required.</p>
 
   <div class="controls no-print">
     <div class="row">
       <div>
-        <label for="level">Difficulty</label>
+        <label for="level" data-i18n="level-l">Difficulty</label>
         <select id="level">
-          <option value="easy" selected>Easy</option>
-          <option value="medium">Medium</option>
-          <option value="hard">Hard</option>
+          <option value="easy" selected data-i18n="easy">Easy</option>
+          <option value="medium" data-i18n="medium">Medium</option>
+          <option value="hard" data-i18n="hard">Hard</option>
         </select>
       </div>
       <div>
-        <label for="title">Puzzle title</label>
+        <label for="title" data-i18n="title-l">Puzzle title</label>
         <input type="text" id="title" value="Sudoku">
       </div>
     </div>
     <div class="actions">
-      <button class="btn" id="generate" type="button">Generate new sudoku</button>
+      <button class="btn" id="generate" type="button" data-i18n="generate">Generate new sudoku</button>
       <button class="btn secondary" id="toggle-answer" type="button">Show solution</button>
-      <button class="btn ghost" id="print" type="button">Print puzzle</button>
+      <button class="btn ghost" id="print" type="button" data-i18n="print">Print puzzle</button>
     </div>
     <p class="note" id="status"></p>
   </div>
 
   <section class="print-area" id="print-area">
     <h2 id="puzzle-title">Sudoku</h2>
-    <p class="note">Fill each row, column and 3 × 3 box with the numbers 1–9.</p>
+    <p class="note" data-i18n="find">Fill each row, column and 3 × 3 box with the numbers 1–9.</p>
     <div id="grid"></div>
   </section>
 
   <!-- AdSense slot reserved: insert ad unit here after approval. -->
 
   <div class="pack-card no-print">
-    <h2>Activities for the kids, too</h2>
-    <p>The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> has 54 printable pages —
-    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
-    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener">Get the 54-page pack — $7.99</a>
+    <h2 data-i18n="pack-h">Activities for the kids, too</h2>
+    <p data-i18n-html="pack-p">The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> has 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
   </div>
   <div class="play-card no-print">
-    <p>Prefer playing on screen? Try the free online word search game at
-    <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a>.</p>
+    <p data-i18n-html="play-p">Prefer playing on screen? Try the free online word search game at <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a>.</p>
   </div>
 </main>
 <footer class="site">
@@ -101,9 +99,9 @@
       html += '</tr>';
     }
     $('grid').innerHTML = html + '</table>';
-    $('toggle-answer').textContent = showSolution ? 'Hide solution' : 'Show solution';
+    $('toggle-answer').textContent = showSolution ? t('hide') : t('show');
     var givens = current.puzzle.flat().filter(function (v) { return v !== 0; }).length;
-    $('status').textContent = givens + ' numbers given · single solution verified.';
+    $('status').textContent = givens + t('given');
   }
 
   function generate() {
@@ -116,9 +114,12 @@
   $('toggle-answer').addEventListener('click', function () { showSolution = !showSolution; render(); });
   $('print').addEventListener('click', function () { window.print(); });
   $('title').addEventListener('input', render);
+  document.addEventListener('langchange', render);
   generate();
 })();
 </script>
+<script>window.I18N={"en": {"h1": "Sudoku Generator", "lede": "Print a fresh sudoku for the classroom, the waiting room or the fridge door. Every puzzle has exactly one solution — no guessing required.", "level-l": "Difficulty", "easy": "Easy", "medium": "Medium", "hard": "Hard", "title-l": "Puzzle title", "generate": "Generate new sudoku", "print": "Print puzzle", "find": "Fill each row, column and 3 × 3 box with the numbers 1–9.", "pack-h": "Activities for the kids, too", "pack-p": "The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> has 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.", "pack-btn": "Get the 54-page pack — $7.99", "play-p": "Prefer playing on screen? Try the free online word search game at <a href=\"https://play.msntyz.com\" rel=\"noopener\">play.msntyz.com</a>.", "show": "Show solution", "hide": "Hide solution", "given": " numbers given · single solution verified."}, "zh": {"h1": "数独生成器", "lede": "打印一道新数独，贴教室、等候区或冰箱门。每道题都只有一个解，不用猜。", "level-l": "难度", "easy": "简单", "medium": "中等", "hard": "困难", "title-l": "题目名称", "generate": "生成新数独", "print": "打印题目", "find": "每行、每列、每个 3 × 3 宫格都填入 1–9。", "pack-h": "也有给孩子们的活动", "pack-p": "<strong>《糯糯和阿栗》圣诞亲子活动包</strong>共 54 页可打印内容：迷宫、找词、找不同、涂色，适合 4–8 岁孩子。", "pack-btn": "获取 54 页活动包 — $7.99", "play-p": "想在屏幕上玩？试试免费找词游戏 <a href=\"https://play.msntyz.com\" rel=\"noopener\">play.msntyz.com</a>。", "show": "显示答案", "hide": "隐藏答案", "given": " 个已知数 · 唯一解已验算。"}};</script>
+<script src="js/i18n.js"></script>
 <script src="js/nav-i18n.js"></script>
 </body>
 </html>

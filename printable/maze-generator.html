@@ -30,51 +30,49 @@
   </nav>
 </div></header>
 <main>
-  <h1>Maze Generator</h1>
-  <p class="lede">A brand-new maze every click. Start at the top-left, finish at the
+  <h1 data-i18n="h1">Maze Generator</h1>
+  <p class="lede" data-i18n="lede">A brand-new maze every click. Start at the top-left, finish at the
   bottom-right. Each maze is checked with a path-finding solver, so there is always a way through.</p>
 
   <div class="controls no-print">
     <div class="row">
       <div>
-        <label for="size">Maze size</label>
+        <label for="size" data-i18n="size-l">Maze size</label>
         <select id="size">
-          <option value="8x10">Easy — 8 × 10</option>
-          <option value="12x14" selected>Medium — 12 × 14</option>
-          <option value="16x18">Hard — 16 × 18</option>
-          <option value="22x24">Expert — 22 × 24</option>
+          <option value="8x10" data-i18n="easy">Easy — 8 × 10</option>
+          <option value="12x14" selected data-i18n="medium">Medium — 12 × 14</option>
+          <option value="16x18" data-i18n="hard">Hard — 16 × 18</option>
+          <option value="22x24" data-i18n="expert">Expert — 22 × 24</option>
         </select>
       </div>
       <div>
-        <label for="title">Puzzle title</label>
+        <label for="title" data-i18n="title-l">Puzzle title</label>
         <input type="text" id="title" value="Maze">
       </div>
     </div>
     <div class="actions">
-      <button class="btn" id="generate" type="button">Generate new maze</button>
+      <button class="btn" id="generate" type="button" data-i18n="generate">Generate new maze</button>
       <button class="btn secondary" id="toggle-answer" type="button">Show solution</button>
-      <button class="btn ghost" id="print" type="button">Print maze</button>
+      <button class="btn ghost" id="print" type="button" data-i18n="print">Print maze</button>
     </div>
     <p class="note" id="status"></p>
   </div>
 
   <section class="print-area" id="print-area">
     <h2 id="puzzle-title">Maze</h2>
-    <p class="note">Start at the top-left corner. Find your way to the star.</p>
+    <p class="note" data-i18n="find">Start at the top-left corner. Find your way to the star.</p>
     <div id="maze"></div>
   </section>
 
   <!-- AdSense slot reserved: insert ad unit here after approval. -->
 
   <div class="pack-card no-print">
-    <h2>Want mazes plus a whole activity book?</h2>
-    <p>The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> includes 54 printable pages —
-    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
-    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener">Get the 54-page pack — $7.99</a>
+    <h2 data-i18n="pack-h">Want mazes plus a whole activity book?</h2>
+    <p data-i18n-html="pack-p">The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> includes 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
   </div>
   <div class="play-card no-print">
-    <p>Prefer playing on screen? Try the free online word search game at
-    <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a>.</p>
+    <p data-i18n-html="play-p">Prefer playing on screen? Try the free online word search game at <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a>.</p>
   </div>
 </main>
 <footer class="site">
@@ -124,8 +122,8 @@
          '" text-anchor="middle" font-size="19" fill="#b3402a">&#9733;</text>';
     s += '</svg>';
     $('maze').innerHTML = s;
-    $('toggle-answer').textContent = showSolution ? 'Hide solution' : 'Show solution';
-    $('status').textContent = 'Solution verified: ' + m.path.length + ' steps from start to star.';
+    $('toggle-answer').textContent = showSolution ? t('hide') : t('show');
+    $('status').textContent = t('verified') + m.path.length + t('steps');
   }
 
   function generate() {
@@ -140,9 +138,12 @@
   $('toggle-answer').addEventListener('click', function () { showSolution = !showSolution; render(); });
   $('print').addEventListener('click', function () { window.print(); });
   $('title').addEventListener('input', render);
+  document.addEventListener('langchange', render);
   generate();
 })();
 </script>
+<script>window.I18N={"en": {"h1": "Maze Generator", "lede": "A brand-new maze every click. Start at the top-left, finish at the bottom-right. Each maze is checked with a path-finding solver, so there is always a way through.", "size-l": "Maze size", "easy": "Easy — 8 × 10", "medium": "Medium — 12 × 14", "hard": "Hard — 16 × 18", "expert": "Expert — 22 × 24", "title-l": "Puzzle title", "generate": "Generate new maze", "print": "Print maze", "find": "Start at the top-left corner. Find your way to the star.", "pack-h": "Want mazes plus a whole activity book?", "pack-p": "The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> includes 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.", "pack-btn": "Get the 54-page pack — $7.99", "play-p": "Prefer playing on screen? Try the free online word search game at <a href=\"https://play.msntyz.com\" rel=\"noopener\">play.msntyz.com</a>.", "show": "Show solution", "hide": "Hide solution", "verified": "Solution verified: ", "steps": " steps from start to star."}, "zh": {"h1": "迷宫生成器", "lede": "每点一次生成一个新迷宫。从左上角出发，走到右下角。每个迷宫都用寻路算法验算过，保证有路可走。", "size-l": "迷宫大小", "easy": "简单 — 8 × 10", "medium": "中等 — 12 × 14", "hard": "困难 — 16 × 18", "expert": "专家 — 22 × 24", "title-l": "题目名称", "generate": "生成新迷宫", "print": "打印迷宫", "find": "从左上角出发，找到星星。", "pack-h": "想要迷宫加整本活动书吗？", "pack-p": "<strong>《糯糯和阿栗》圣诞亲子活动包</strong>共 54 页可打印内容：迷宫、找词、找不同、涂色，适合 4–8 岁孩子。", "pack-btn": "获取 54 页活动包 — $7.99", "play-p": "想在屏幕上玩？试试免费找词游戏 <a href=\"https://play.msntyz.com\" rel=\"noopener\">play.msntyz.com</a>。", "show": "显示路线", "hide": "隐藏路线", "verified": "路线已验算：从起点到星星共 ", "steps": " 步。"}};</script>
+<script src="js/i18n.js"></script>
 <script src="js/nav-i18n.js"></script>
 </body>
 </html>

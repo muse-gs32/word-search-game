@@ -70,3 +70,8 @@ table.compare td:last-child{background:#fdf6ec}
   .print-area{border:0;border-radius:0;padding:10px;margin:0}
   @page{margin:14mm}
 }
+.lang-toggle{position:fixed;top:14px;right:14px;z-index:999;float:none !important;
+  background:var(--card);border:1.5px solid var(--accent);color:var(--accent);
+  border-radius:999px;padding:7px 18px;font-weight:700;cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@media print{.lang-toggle{display:none !important}}
