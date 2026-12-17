@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo Card Generator — Free Printable Bingo Cards &amp; Calling Sheet</title>
+<meta name="description" content="Make free printable bingo cards in seconds: Christmas, New Year and classroom word bingo, classic 1–75 number bingo, or your own word list. Batch unique 5×5 cards plus a calling sheet. No sign-up.">
+<link rel="canonical" href="https://play.msntyz.com/printable/bingo-generator.html">
+<meta property="og:title" content="Bingo Card Generator — Free Printable Bingo Cards">
+<meta property="og:description" content="Free printable bingo cards with calling sheet: holiday themes, classroom words, classic numbers or your own list. No sign-up, print-ready.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/bingo-generator.html">
+<link rel="stylesheet" href="css/style.css">
+<style>
+table.bingo{border-collapse:collapse;margin:14px auto;background:#fff;width:min(92vw,620px)}
+table.bingo td{border:2px solid var(--ink);width:20%;height:92px;text-align:center;vertical-align:middle;
+  font-size:1.02rem;font-weight:bold;padding:6px;word-break:break-word}
+table.bingo td.free{background:#fdf3e0;color:var(--accent);font-size:1.25rem}
+table.bingo th{border:2px solid var(--ink);background:var(--accent);color:#fff;font-size:1.6rem;
+  padding:6px 0;letter-spacing:.2em}
+.bingo-card{page-break-inside:avoid;margin:0 auto 26px}
+.bingo-card .card-no{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+.calling{columns:3;max-width:640px;margin:14px auto;text-align:left;font-size:1.05rem}
+.calling li{margin:3px 0}
+.lang-toggle{float:right}
+@media print{
+  .bingo-card{page-break-after:always}
+  .bingo-card:last-child{page-break-after:auto}
+  table.bingo td{height:88px}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="calendar/">Calendar</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button">中文</button>
+  <h1 data-i18n="h1">Bingo Card Generator</h1>
+  <p class="lede" data-i18n="lede">Pick a theme or paste your own words, choose how many cards,
+  and print. Every card in the batch is unique, and a shuffled calling sheet comes with it.
+  No sign-up, no watermark.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="theme" data-i18n="theme">Theme</label>
+        <select id="theme">
+          <option value="christmas" selected>Christmas words</option>
+          <option value="newyear">New Year words</option>
+          <option value="classroom">Classroom words</option>
+          <option value="numbers">Classic numbers 1–75</option>
+          <option value="custom">My own word list</option>
+        </select>
+      </div>
+      <div>
+        <label for="count" data-i18n="count">Number of cards (1–30)</label>
+        <input type="text" id="count" value="6" inputmode="numeric">
+      </div>
+      <div>
+        <label for="title" data-i18n="title">Card title</label>
+        <input type="text" id="title" value="Christmas Bingo">
+      </div>
+    </div>
+    <div id="custom-wrap" hidden>
+      <label for="words" data-i18n="words">Your words (one per line, at least 24 for 5×5)</label>
+      <textarea id="words" rows="6"></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn" id="generate" type="button" data-i18n="generate">Generate cards</button>
+      <button class="btn ghost" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <div id="cards"></div>
+    <div class="bingo-card" id="calling-wrap">
+      <h2 data-i18n="calling">Calling sheet</h2>
+      <p class="note" data-i18n="calling-note">Cut these up or read them in order — tick each one off as you call it.</p>
+      <ol class="calling" id="calling"></ol>
+    </div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want a whole holiday activity book?</h2>
+    <p data-i18n="pack-p">The Nuonuo &amp; Ali Christmas Activity Pack includes 54 printable pages —
+    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p data-i18n="play-p">Prefer playing on screen? Try the free online word search game at play.msntyz.com.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a> ·
+  Open source (MIT) on <a href="https://github.com/muse-gs32/printable-puzzle-generator" rel="noopener">GitHub</a></p>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  var PRESETS = {
+    christmas: {
+      en: ['Santa','Reindeer','Snowman','Christmas tree','Stocking','Candy cane','Snowflake','Present','Gingerbread','Ornament','Wreath','Bell','Candle','Elf','Sleigh','Star','Angel','Hot cocoa','Mistletoe','Carol','Chimney','Icicle','Toy shop','North Pole','Snowball','Pine cone','Ribbon','Fireplace','Cookie','Winter hat'],
+      zh: ['圣诞老人','驯鹿','雪人','圣诞树','圣诞袜','拐杖糖','雪花','礼物','姜饼','装饰球','花环','铃铛','蜡烛','小精灵','雪橇','星星','天使','热可可','槲寄生','圣诞歌','烟囱','冰柱','玩具店','北极','雪球','松果','丝带','壁炉','饼干','冬帽']
+    },
+    newyear: {
+      en: ['Fireworks','Countdown','Midnight','Confetti','Balloon','Party hat','Resolution','Calendar','Clock','Toast','Sparkler','Parade','Wish','New beginning','Champagne','Streamer','Horn','Dance','Music','Friends','Family','Hope','Luck','Prosperity','Lantern','Dumpling','Red envelope','Dragon dance','Lion dance','Spring couplet'],
+      zh: ['烟花','倒计时','午夜','五彩纸屑','气球','派对帽','新年愿望','日历','时钟','干杯','仙女棒','游行','许愿','新开始','香槟','彩带','喇叭','跳舞','音乐','朋友','家人','希望','好运','富贵','灯笼','饺子','红包','舞龙','舞狮','春联']
+    },
+    classroom: {
+      en: ['Pencil','Notebook','Ruler','Eraser','Backpack','Scissors','Glue','Crayon','Book','Desk','Chair','Teacher','Friend','Homework','Reading','Writing','Math','Science','Art','Music','Library','Recess','Lunch','Apple','Clock','Map','Globe','Computer','Paper','Marker'],
+      zh: ['铅笔','笔记本','尺子','橡皮','书包','剪刀','胶水','蜡笔','书','课桌','椅子','老师','朋友','作业','阅读','写作','数学','科学','美术','音乐','图书馆','课间休息','午餐','苹果','时钟','地图','地球仪','电脑','纸','记号笔']
+    }
+  };
+
+  var I18N = {
+    en: { h1:'Bingo Card Generator',
+      lede:'Pick a theme or paste your own words, choose how many cards, and print. Every card in the batch is unique, and a shuffled calling sheet comes with it. No sign-up, no watermark.',
+      theme:'Theme', count:'Number of cards (1–30)', title:'Card title',
+      words:'Your words (one per line, at least 24 for 5×5)',
+      generate:'Generate cards', print:'Print / Save as PDF',
+      calling:'Calling sheet', 'calling-note':'Cut these up or read them in order — tick each one off as you call it.',
+      'pack-h':'Want a whole holiday activity book?',
+      'pack-p':'The Nuonuo & Ali Christmas Activity Pack includes 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.',
+      'pack-btn':'Get the 54-page pack — $7.99',
+      'play-p':'Prefer playing on screen? Try the free online word search game at play.msntyz.com.',
+      free:'FREE', card:'Card',
+      themes:{christmas:'Christmas words',newyear:'New Year words',classroom:'Classroom words',numbers:'Classic numbers 1–75',custom:'My own word list'},
+      titles:{christmas:'Christmas Bingo',newyear:'New Year Bingo',classroom:'Classroom Bingo',numbers:'Bingo',custom:'My Bingo'},
+      status:function(n,total){return n+' unique cards generated from '+total+' items. Print view puts one card per page, calling sheet last. To save a PDF, choose “Save as PDF” in the print dialog.';},
+      need:function(have){return 'Need at least 24 different words for a 5×5 card — you have '+have+'. Add a few more.';}
+    },
+    zh: { h1:'Bingo 卡生成器',
+      lede:'选主题或粘贴自己的词表，定好卡片数量就能打印。整批每张卡都不重复，还附一张打乱顺序的叫号单。免注册、无水印。',
+      theme:'主题', count:'卡片数量（1–30）', title:'卡片标题',
+      words:'你的词表（一行一个，5×5 至少 24 个）',
+      generate:'生成卡片', print:'打印 / 存为 PDF',
+      calling:'叫号单', 'calling-note':'剪开抽签，或按顺序念，念一个划掉一个。',
+      'pack-h':'想要整本节日活动册？',
+      'pack-p':'《糯糯和阿栗圣诞亲子活动包》54 页可打印：迷宫、找词、找不同、涂色，适合 4–8 岁孩子。',
+      'pack-btn':'活动包 $7.99',
+      'play-p':'想在线玩？试试 play.msntyz.com 的免费找词游戏。',
+      free:'免费格', card:'第',
+      themes:{christmas:'圣诞词表',newyear:'新年词表',classroom:'课堂词表',numbers:'经典数字 1–75',custom:'我的词表'},
+      titles:{christmas:'圣诞 Bingo',newyear:'新年 Bingo',classroom:'课堂 Bingo',numbers:'Bingo',custom:'我的 Bingo'},
+      status:function(n,total){return '已生成 '+n+' 张不重复卡片（共 '+total+' 个词/号）。打印时一卡一页，叫号单在最后；存 PDF 在打印窗口选“另存为 PDF”。';},
+      need:function(have){return '5×5 卡至少需要 24 个不同的词，你现在有 '+have+' 个，再补几个。';}
+    }
+  };
+
+  var lang = 'en';
+
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function pool() {
+    var theme = $('theme').value;
+    if (theme === 'numbers') {
+      var nums = [];
+      for (var n = 1; n <= 75; n++) nums.push(n);
+      return nums;
+    }
+    if (theme === 'custom') {
+      var seen = {}, out = [];
+      $('words').value.split(/\n/).forEach(function (w) {
+        w = w.trim();
+        if (w && !seen[w]) { seen[w] = 1; out.push(w); }
+      });
+      return out;
+    }
+    return PRESETS[theme][lang].slice();
+  }
+
+  // Classic 75-ball: column B=1-15, I=16-30, N=31-45 (free center), G=46-60, O=61-75
+  function numberCard() {
+    var cols = [];
+    for (var c = 0; c < 5; c++) {
+      var range = [];
+      for (var n = c * 15 + 1; n <= c * 15 + 15; n++) range.push(n);
+      cols.push(shuffle(range).slice(0, 5));
+    }
+    var cells = [];
+    for (var r = 0; r < 5; r++) for (var c2 = 0; c2 < 5; c2++) cells.push(cols[c2][r]);
+    cells[12] = null;
+    return cells;
+  }
+  function wordCard(items) {
+    var picked = shuffle(items).slice(0, 24);
+    picked.splice(12, 0, null);
+    return picked;
+  }
+
+  function generate() {
+    var theme = $('theme').value;
+    var count = Math.max(1, Math.min(30, parseInt($('count').value, 10) || 1));
+    $('count').value = count;
+    var items = pool();
+    if (theme !== 'numbers' && items.length < 24) {
+      $('status').textContent = I18N[lang].need(items.length);
+      $('status').className = 'warn';
+      return;
+    }
+    var seen = {}, cards = [], guard = 0;
+    while (cards.length < count && guard < count * 200) {
+      guard++;
+      var cells = theme === 'numbers' ? numberCard() : wordCard(items);
+      var sig = cells.join('|');
+      if (seen[sig]) continue;
+      seen[sig] = 1;
+      cards.push(cells);
+    }
+    var title = $('title').value || I18N[lang].titles[theme];
+    var html = '';
+    cards.forEach(function (cells, idx) {
+      html += '<div class="bingo-card"><h2>' + esc(title) + '</h2><table class="bingo">';
+      if (theme === 'numbers') html += '<tr><th>B</th><th>I</th><th>N</th><th>G</th><th>O</th></tr>';
+      for (var r = 0; r < 5; r++) {
+        html += '<tr>';
+        for (var c = 0; c < 5; c++) {
+          var v = cells[r * 5 + c];
+          html += v === null
+            ? '<td class="free">★<br>' + I18N[lang].free + '</td>'
+            : '<td>' + esc(v) + '</td>';
+        }
+        html += '</tr>';
+      }
+      var label = lang === 'zh' ? I18N.zh.card + ' ' + (idx + 1) + ' 张' : I18N.en.card + ' ' + (idx + 1);
+      html += '</table><p class="card-no">' + label + ' / ' + cards.length + '</p></div>';
+    });
+    $('cards').innerHTML = html;
+
+    var calls;
+    if (theme === 'numbers') {
+      calls = shuffle(items).map(function (n) { return 'BINGO'[Math.floor((n - 1) / 15)] + '-' + n; });
+    } else {
+      calls = shuffle(items);
+    }
+    $('calling').innerHTML = calls.map(function (v) { return '<li>' + esc(v) + '</li>'; }).join('');
+
+    $('status').className = 'note';
+    $('status').textContent = I18N[lang].status(cards.length, items.length);
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'English' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = I18N[lang][el.getAttribute('data-i18n')];
+    });
+    var sel = $('theme');
+    for (var i = 0; i < sel.options.length; i++) {
+      sel.options[i].textContent = I18N[lang].themes[sel.options[i].value];
+    }
+    // refresh default title if it still matches a preset default in either language
+    var defaults = [];
+    ['en','zh'].forEach(function (l) {
+      Object.keys(I18N[l].titles).forEach(function (k) { defaults.push(I18N[l].titles[k]); });
+    });
+    if (defaults.indexOf($('title').value) >= 0) $('title').value = I18N[lang].titles[sel.value];
+  }
+
+  $('theme').addEventListener('change', function () {
+    $('custom-wrap').hidden = $('theme').value !== 'custom';
+    $('title').value = I18N[lang].titles[$('theme').value];
+    generate();
+  });
+  $('generate').addEventListener('click', generate);
+  $('print').addEventListener('click', function () { window.print(); });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyLang();
+    generate();
+  });
+
+  applyLang();
+  generate();
+})();
+</script>
+</body>
+</html>
