@@ -13,6 +13,9 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://play.msntyz.com/new-year-word-search.html">
 <meta name="theme-color" content="#14532d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(180deg,#0b3d24,#14532d 40%,#f7f3e8 40.2%,#f7f3e8);color:#1f2937;min-height:100vh}
@@ -37,7 +40,15 @@ button.act:active{transform:scale(.97)}
 #shareBtn{background:#b91c1c;color:#fff;margin-left:8px}
 .status b{color:#14532d;font-size:19px}
 #grid{display:grid;gap:2px;touch-action:none;user-select:none;-webkit-user-select:none;margin:0 auto;width:100%;max-width:560px}
-.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#f3efe2;border-radius:6px;font-weight:bold;color:#374151;cursor:pointer}
+.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#f3efe2;border-radius:6px;font-weight:bold;color:#374151;cursor:pointer;transition:background .12s,transform .12s}
+@media(hover:hover){.cell:hover{background:#e7dfc8}}
+.cell.sel{transform:scale(1.08);box-shadow:0 2px 6px rgba(0,0,0,.18);position:relative;z-index:1}
+.cell.pop{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.22)}}
+.cell.wrong{background:#fecaca!important;color:#991b1b;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+#pbar{height:8px;background:#eef2e6;border-radius:999px;overflow:hidden;margin:0 2px 10px}
+#pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16652d,#22c55e);border-radius:999px;transition:width .35s}
 .cell.sel{background:#fbbf24;color:#78350f}
 .cell.found{background:#bbf7d0;color:#14532d}
 .cell.hint{background:#fca5a5;color:#7f1d1d;animation:pulse .5s 3}
@@ -45,6 +56,8 @@ button.act:active{transform:scale(.97)}
 #words{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:14px;padding:0;list-style:none}
 #words li{font-size:16px;letter-spacing:1px;color:#374151}
 #words li.done{text-decoration:line-through;color:#9ca3af}
+#words li.justfound{animation:pop .4s;color:#16652d;font-weight:bold}
+#words li.hintword{background:#fecaca;border-radius:6px;padding:0 5px}
 #win{display:none;text-align:center;background:#fef3c7;border:2px dashed #b45309;border-radius:14px;padding:16px;margin-top:14px}
 #win h2{margin:0 0 6px;color:#92400e}
 .seo{color:#4b5563;line-height:1.65;font-size:16px}
@@ -57,11 +70,8 @@ footer a{color:#b91c1c;font-weight:bold;text-decoration:none}
 .ad-slot{min-height:0}
 canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
 button:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.snow{display:none}.cell.hint{animation:none}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.cell.hint,.cell.pop,.cell.wrong,#words li.justfound{animation:none}.cell.sel{transform:none}}
 </style>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
@@ -82,7 +92,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2p
 </div>
 </div>
 <div id="streak" aria-live="polite"></div>
-<div class="status"><span>Time <b id="timer">0:00</b></span><span id="progress"></span><span id="mode"></span></div>
+<div class="status"><span>Time <b id="timer">0:00</b></span><span id="progress"></span><span id="best"></span><span id="mode"></span></div>
+<div id="pbar" aria-hidden="true"><i></i></div>
 <div id="grid" aria-label="Letter grid"></div>
 <ul id="words"></ul>
 <div id="win"><h2 id="winTitle">You found them all!</h2><p id="winText"></p>
@@ -91,6 +102,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2p
 <button class="act" id="newBtn">New puzzle</button>
 <button class="act" id="dailyBtn">Daily puzzle</button>
 <button class="act" id="hintBtn">Hint</button>
+<button class="act" id="soundBtn" aria-label="Toggle sound">🔊 Sound</button>
 </div>
 </section>
 <div class="ad-slot"><!-- AD SLOT placeholder --></div>
@@ -112,7 +124,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2p
 <a href="https://payhip.com/b/F6XL5" rel="noopener">Nuonuo &amp; Ali Christmas Activity Pack</a>
 — 54 pages of mazes, word searches and spot-the-difference, ready to print at home.</p>
 <p>Made with care &middot; Free to play, no sign-up</p>
-<p>🖨️ <a href="printable/">Printable Puzzle Generator</a> · <a href="printable/christmas-printables.html">Christmas Printables</a> · <a href="printable/calendar/">2027 Printable Calendar</a> — free worksheets to print · 打印版谜题与日历生成器</p>
+<p>🖨️ <a href="printable/">Printable Puzzle Generator</a> · <a href="printable/christmas-printables.html">Christmas Printables</a> · <a href="printable/calendar/">2027 Printable Calendar</a> · 💸 <a href="deals/">Free AI API Credits &amp; Deals</a> — free worksheets to print · 打印版谜题与日历生成器</p>
 </footer>
 <script src="js/puzzle.js"></script>
 <script>
@@ -124,6 +136,26 @@ var isDaily = false, dailyKey = '', lastWinTime = '';
 var gridEl = document.getElementById('grid'), wordsEl = document.getElementById('words');
 var timerEl = document.getElementById('timer'), progressEl = document.getElementById('progress'), modeEl = document.getElementById('mode');
 var COLORS = ['#bbf7d0','#bfdbfe','#fbcfe8','#fde68a','#ddd6fe','#99f6e4','#fed7aa','#fecaca'];
+var muted=false; try{ muted=localStorage.getItem('ws-muted')==='1'; }catch(e){}
+var audioCtx=null;
+function beep(freq,dur,delay){
+ if(muted) return;
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  var t=audioCtx.currentTime+(delay||0), o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.type='sine'; o.frequency.value=freq;
+  g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur);
+ }catch(e){}
+}
+function buzz(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+function soundBtnLabel(){ document.getElementById('soundBtn').textContent=muted?'🔇 Muted':'🔊 Sound'; }
+function bestKey(){ return 'ws-best-'+theme+'-'+level; }
+function renderBest(){
+ var b=null; try{ b=+localStorage.getItem(bestKey())||null; }catch(e){}
+ document.getElementById('best').textContent=b?('Best '+fmt(b)):'';
+}
 
 function snow(){ var s=document.getElementById('snow'); for(var i=0;i<40;i++){ var d=document.createElement('i'); var sz=3+Math.random()*5;
  d.style.width=d.style.height=sz+'px'; d.style.left=Math.random()*100+'vw';
@@ -131,8 +163,11 @@ function snow(){ var s=document.getElementById('snow'); for(var i=0;i<40;i++){ v
 snow();
 
 function fmt(ms){ var s=Math.floor(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
-function startTimer(){ stopTimer(); startTime=Date.now(); timerEl.textContent='0:00';
- timerId=setInterval(function(){ timerEl.textContent=fmt(Date.now()-startTime); },500); }
+var elapsed=0, timerStarted=false, lastTick=0;
+function startTimer(){ stopTimer(); elapsed=0; timerStarted=false; lastTick=Date.now(); timerEl.textContent='0:00';
+ timerId=setInterval(function(){ var now=Date.now();
+  if(timerStarted && !finished && !document.hidden) elapsed+=now-lastTick;
+  lastTick=now; timerEl.textContent=fmt(elapsed); },250); }
 function stopTimer(){ if(timerId) clearInterval(timerId); timerId=null; }
 
 function markOn(id, attr, val){ var bs=document.querySelectorAll('#'+id+' button');
@@ -167,7 +202,7 @@ function newGame(seed, label){
  document.getElementById('win').style.display='none';
  modeEl.textContent = label || '';
  markOn('themes','theme',theme); markOn('levels','level',level);
- render(); startTimer();
+ render(); renderBest(); startTimer();
 }
 function render(){
  var n = puzzle.size;
@@ -183,17 +218,24 @@ function render(){
  updateProgress();
 }
 function updateProgress(){ var done=Object.keys(found).length;
- progressEl.textContent = done+' / '+puzzle.words.length+' found'; }
+ progressEl.textContent = done+' / '+puzzle.words.length+' found';
+ document.querySelector('#pbar i').style.width=(puzzle.words.length?done/puzzle.words.length*100:0)+'%'; }
 function cellEl(r,c){ return gridEl.children[r*puzzle.size+c]; }
 
 /* selection: drag or tap-tap */
 var selStart=null, selCells=[], dragging=false;
 function lineCells(a,b){
  var dr=b.r-a.r, dc=b.c-a.c;
- if(dr!==0 && dc!==0 && Math.abs(dr)!==Math.abs(dc)) return null;
- var steps=Math.max(Math.abs(dr),Math.abs(dc));
- var sr=steps?dr/steps:0, sc=steps?dc/steps:0, out=[];
- for(var i=0;i<=steps;i++) out.push({r:a.r+sr*i, c:a.c+sc*i});
+ if(dr===0 && dc===0) return [{r:a.r,c:a.c}];
+ var ang=Math.atan2(dr,dc), sector=Math.round(ang/(Math.PI/4));
+ var dirs=[[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1]];
+ var d=dirs[((sector%8)+8)%8];
+ var steps=(d[0]&&d[1])?Math.max(Math.abs(dr),Math.abs(dc)):Math.abs(dr*d[0]+dc*d[1]);
+ if(steps<0) steps=0;
+ var maxSteps=steps;
+ while(maxSteps>0 && (a.r+d[0]*maxSteps<0||a.r+d[0]*maxSteps>=puzzle.size||a.c+d[1]*maxSteps<0||a.c+d[1]*maxSteps>=puzzle.size)) maxSteps--;
+ var out=[];
+ for(var i=0;i<=maxSteps;i++) out.push({r:a.r+d[0]*i, c:a.c+d[1]*i});
  return out;
 }
 function paintSel(){
@@ -210,20 +252,31 @@ function trySubmit(){
    if(p.word===str || p.word===rev){
      found[p.word]=true;
      var col=COLORS[(Object.keys(found).length-1)%COLORS.length];
-     p.cells.forEach(function(cell){ var e=cellEl(cell[0],cell[1]); e.classList.add('found'); e.style.background=col; });
-     document.getElementById('w-'+p.word).classList.add('done');
+     p.cells.forEach(function(cell,idx){ var e=cellEl(cell[0],cell[1]); e.classList.add('found'); e.style.background=col;
+       e.classList.remove('pop'); void e.offsetWidth; e.style.animationDelay=(idx*35)+'ms'; e.classList.add('pop'); });
+     var li=document.getElementById('w-'+p.word); li.classList.add('done','justfound');
+     beep(660,.12); beep(880,.16,.09); buzz(30);
      updateProgress();
      if(Object.keys(found).length===puzzle.words.length) win();
-     return;
+     return true;
    }
  }
+ var bad=selCells.slice();
+ bad.forEach(function(c){ cellEl(c.r,c.c).classList.add('wrong'); });
+ setTimeout(function(){ bad.forEach(function(c){ cellEl(c.r,c.c).classList.remove('wrong'); }); },320);
+ beep(196,.15); buzz([40,40,40]);
+ return false;
 }
 function win(){
  finished=true; stopTimer();
- var t=fmt(Date.now()-startTime); lastWinTime=t;
+ var t=fmt(elapsed); lastWinTime=t;
+ var prevBest=null; try{ prevBest=+localStorage.getItem(bestKey())||null; }catch(e){}
+ var newBest=!prevBest||elapsed<prevBest;
+ if(newBest){ try{ localStorage.setItem(bestKey(),String(elapsed)); }catch(e){} renderBest(); }
+ beep(523,.15); beep(659,.15,.13); beep(784,.15,.26); beep(1047,.3,.39); buzz([60,50,60,50,120]);
  var extra='';
  if(isDaily && dailyKey===dateKey(new Date())){ var st=recordDailyWin(); renderStreak(); extra=' 🔥 '+st.streak+'-day streak!'; }
- document.getElementById('winText').textContent='Finished in '+t+extra+' — share your time and challenge the family!';
+ document.getElementById('winText').textContent='Finished in '+t+(newBest?' 🏆 New best time!':'')+extra+' — share your time and challenge the family!';
  document.getElementById('win').style.display='block';
  confetti();
 }
@@ -235,7 +288,7 @@ function posFromEvent(e){
 gridEl.addEventListener('pointerdown',function(e){
  if(finished) return;
  var p=posFromEvent(e); if(!p) return;
- e.preventDefault();
+ e.preventDefault(); timerStarted=true;
  if(selStart && !dragging){ /* second tap */
    var cells=lineCells(selStart,p);
    if(cells){ selCells=cells; paintSel(); trySubmit(); }
@@ -247,7 +300,7 @@ gridEl.addEventListener('pointermove',function(e){
  if(!dragging || !selStart) return;
  var p=posFromEvent(e); if(!p) return;
  var cells=lineCells(selStart,p);
- if(cells){ selCells=cells; paintSel(); }
+ if(cells && cells.length!==selCells.length){ selCells=cells; paintSel(); beep(440+selCells.length*30,.05); }
 });
 window.addEventListener('pointerup',function(){
  if(!dragging) return;
@@ -297,9 +350,17 @@ document.getElementById('hintBtn').addEventListener('click',function(){
  if(!rest.length) return;
  var p=rest[Math.floor(Math.random()*rest.length)];
  var e=cellEl(p.cells[0][0],p.cells[0][1]);
- e.classList.add('hint'); setTimeout(function(){e.classList.remove('hint');},1600);
+ e.classList.add('hint');
+ var li=document.getElementById('w-'+p.word); li.classList.add('hintword');
+ beep(988,.1);
+ setTimeout(function(){e.classList.remove('hint'); li.classList.remove('hintword');},1600);
 });
 
+document.getElementById('soundBtn').addEventListener('click',function(){
+ muted=!muted; try{ localStorage.setItem('ws-muted',muted?'1':'0'); }catch(e){}
+ soundBtnLabel(); if(!muted) beep(880,.1);
+});
+soundBtnLabel();
 renderStreak();
 startDaily();
 })();
