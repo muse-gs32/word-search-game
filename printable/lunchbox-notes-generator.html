@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunchbox Notes Generator — Free Printable Lunch Box Cards for Kids</title>
+<meta name="description" content="Make free printable lunchbox notes for kids: encouragement, jokes and riddles, Christmas countdown and New Year cards. 12 unique cards per page with cut lines. No sign-up.">
+<link rel="canonical" href="https://play.msntyz.com/printable/lunchbox-notes-generator.html">
+<meta property="og:title" content="Lunchbox Notes Generator — Free Printable Lunch Box Cards for Kids">
+<meta property="og:description" content="Free printable lunchbox notes: encouragement, jokes, Christmas countdown and New Year. 12 unique cards per page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/lunchbox-notes-generator.html">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.lang-toggle{float:right}
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.note-card{border:2px dashed var(--accent2);border-radius:12px;padding:16px 12px;background:#fff;text-align:center;page-break-inside:avoid;min-height:110px;display:flex;flex-direction:column;justify-content:center}
+.note-card .emoji{font-size:1.6rem;line-height:1.2}
+.note-card .to{font-weight:bold;color:var(--accent);margin:.25em 0}
+.note-card p{margin:.25em 0}
+.note-card .from{color:var(--muted);font-size:.88rem;margin-top:.5em}
+.theme-encourage{background:linear-gradient(160deg,#fff7e0,#ffe9f3)}
+.theme-jokes{background:linear-gradient(160deg,#eef7f0,#fdf6ec)}
+.theme-christmas{background:linear-gradient(160deg,#fdf3e0,#fbe9e4)}
+.theme-newyear{background:linear-gradient(160deg,#eef3ff,#fdf3e0)}
+@media print{.notes-grid{gap:8px}.note-card{min-height:95px}}
+@media(max-width:700px){.notes-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="word-scramble-generator.html">Word Scramble</a>
+    <a href="scavenger-hunt-generator.html">Treasure Hunt</a>
+    <a href="party-invitation-generator.html">Invitations</a>
+    <a href="color-by-number-generator.html">Color by Number</a>
+    <a href="lunchbox-notes-generator.html">Lunchbox Notes</a>
+    <a href="calendar/">Calendar</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button">中文</button>
+  <h1 data-i18n="h1">Lunchbox Notes Generator</h1>
+  <p class="lede" data-i18n="lede">A little card in the lunchbox makes the whole day brighter.
+  Pick a theme and age, add your child's name, and print 12 unique notes to cut out —
+  one for each school day. No sign-up, no watermark.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="theme" data-i18n="theme">Theme</label>
+        <select id="theme">
+          <option value="encourage" selected>💛 Encouragement</option>
+          <option value="jokes">😄 Jokes &amp; riddles</option>
+          <option value="christmas">🎄 Christmas countdown</option>
+          <option value="newyear">🎆 New Year wishes</option>
+        </select>
+      </div>
+      <div>
+        <label for="age" data-i18n="age">Age</label>
+        <select id="age">
+          <option value="young">Ages 4–6</option>
+          <option value="mid" selected>Ages 7–9</option>
+          <option value="older">Ages 10+</option>
+        </select>
+      </div>
+      <div>
+        <label for="name" data-i18n="name">Child's name (optional)</label>
+        <input type="text" id="name" value="">
+      </div>
+      <div>
+        <label for="from" data-i18n="from">From (optional)</label>
+        <input type="text" id="from" value="">
+      </div>
+    </div>
+    <div>
+      <label for="custom" data-i18n="custom">Your own notes (optional, one per line — they replace the first cards)</label>
+      <textarea id="custom" rows="3" style="width:100%"></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn" id="generate" type="button" data-i18n="generate">Shuffle new notes</button>
+      <button class="btn ghost" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <div id="notes"></div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want a whole holiday activity book?</h2>
+    <p data-i18n="pack-p">The Nuonuo &amp; Ali Christmas Activity Pack includes 54 printable pages —
+    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p data-i18n="play-p">Prefer playing on screen? Try the free online word search game at play.msntyz.com.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a> ·
+  Open source (MIT) on <a href="https://github.com/muse-gs32/printable-puzzle-generator" rel="noopener">GitHub</a></p>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var EMOJI = { encourage:'💛🌈⭐', jokes:'😄🤔🎈', christmas:'🎄🎅⭐', newyear:'🎆✨🥳' };
+
+  var NOTES = {
+    en: {
+      encourage: [
+        'You are braver than you think. Have a great day!',
+        'One small step at a time — you are doing it!',
+        'Mistakes mean your brain is growing. Keep going!',
+        'Be kind, be curious, be you.',
+        'You make our family smile every day.',
+        'Try your best; that is always enough.',
+        'A new day, a new chance to shine.',
+        'You are loved more than all the stars.',
+        'Ask questions — smart kids always do.',
+        'Share a smile with someone today.',
+        'Hard things get easier with practice.',
+        'You are a wonderful friend to have.',
+        'Believe in yourself; we always do.',
+        'Drink some water and take a deep breath.',
+        'Your ideas matter. Speak up today!',
+        'Finish strong — we are proud of you.',
+        'Be patient with yourself today.',
+        'Today is going to be a good day.'
+      ],
+      jokes: [
+        'Why did the cookie go to the doctor? It felt crumby!',
+        'What do you call a fish without eyes? A fsh!',
+        'Why did the teddy bear skip dessert? It was stuffed!',
+        'What has ears but cannot hear? A cornfield!',
+        'Why do cows wear bells? Their horns do not work!',
+        'What room has no doors? A mushroom!',
+        'Why did the bicycle fall over? It was two-tired!',
+        'What do elves learn in school? The elf-abet!',
+        'Why was the math book sad? Too many problems!',
+        'What has a head and a tail but no body? A coin!',
+        'Why did the banana go out with the prune? It could not find a date!',
+        'What do you call cheese that is not yours? Nacho cheese!',
+        'Why did the scarecrow win an award? He was outstanding in his field!',
+        'What has hands but cannot clap? A clock!',
+        'Why do bees have sticky hair? They use honeycombs!',
+        'What did one wall say to the other? Meet you at the corner!',
+        'Why did the student eat his homework? The teacher said it was a piece of cake!',
+        'What has a neck but no head? A bottle!'
+      ],
+      christmas: [
+        '12 days to Christmas! Spot something red today.',
+        '11 days to Christmas! Hum a Christmas song.',
+        '10 days to Christmas! Draw a tiny snowman.',
+        '9 days to Christmas! Say thank you to a teacher.',
+        '8 days to Christmas! Count the lights you see.',
+        '7 days to Christmas! Make a card for a friend.',
+        '6 days to Christmas! Tell someone a kind word.',
+        '5 days to Christmas! Look for a star shape.',
+        '4 days to Christmas! Sing the first line of a carol.',
+        '3 days to Christmas! Help wrap a gift at home.',
+        '2 days to Christmas! Almost there — be extra kind.',
+        '1 day to Christmas! Tomorrow is the big day!'
+      ],
+      newyear: [
+        'Happy New Year! A fresh page begins.',
+        'This year, try one new thing every month.',
+        'New year, same wonderful you.',
+        'Make a wish and work a little each day.',
+        'Read one more book this year.',
+        'Be kind first — it always comes back.',
+        'Learn a song, a game, or a trick this year.',
+        'Keep your promises, even small ones.',
+        'Ask bigger questions this year.',
+        'Help at home without being asked.',
+        'Write down one good thing every week.',
+        'Dream big, start small, keep going.',
+        'Make a new friend this year.',
+        'Practice makes progress — keep at it.',
+        'Take care of your body and your mind.',
+        'Share what you learn with others.',
+        'Every day is a chance to begin again.',
+        'We are proud of who you are becoming.'
+      ]
+    },
+    zh: {
+      encourage: [
+        '你比自己想的更勇敢，今天加油！',
+        '一步一步来，你正在进步！',
+        '犯错说明小脑瓜在长大，继续试！',
+        '善良、好奇、做自己。',
+        '你每天都让全家笑。',
+        '尽力就好，这就够了。',
+        '新的一天，新的闪光机会。',
+        '爱你，比星星还多。',
+        '多提问，聪明的孩子都这样。',
+        '今天把微笑分给一个人。',
+        '难的事练一练就容易了。',
+        '有你这样的朋友真好。',
+        '相信自己，我们一直相信你。',
+        '喝口水，深呼吸一下。',
+        '你的想法很重要，今天大声说！',
+        '坚持到底，我们为你骄傲。',
+        '今天对自己耐心一点。',
+        '今天会是美好的一天。'
+      ],
+      jokes: [
+        '什么动物最容易摔倒？狐狸，因为它很狡猾（脚滑）！',
+        '什么门永远关不上？球门！',
+        '什么东西越洗越脏？水！',
+        '什么瓜不能吃？傻瓜！',
+        '什么书在书店买不到？秘书！',
+        '什么车寸步难行？风车！',
+        '什么蛋打不烂？脸蛋！',
+        '什么布剪不断？瀑布！',
+        '什么池不能游泳？电池！',
+        '什么伞不能挡雨？降落伞！',
+        '什么桥不能走？天桥下的……算了，是鼻梁！',
+        '什么山不能爬？人山人海！',
+        '什么河不能游泳？银河！',
+        '什么花不能摘？火花！',
+        '什么球不能踢？地球！',
+        '什么字人人都会念错？错字！',
+        '什么东西有头无脚？砖头！',
+        '什么东西越热越爱出来？汗！'
+      ],
+      christmas: [
+        '离圣诞还有12天！今天找一样红色的东西。',
+        '离圣诞还有11天！哼一首圣诞歌。',
+        '离圣诞还有10天！画一个小雪人。',
+        '离圣诞还有9天！对老师说声谢谢。',
+        '离圣诞还有8天！数一数你看到的灯。',
+        '离圣诞还有7天！给朋友做张卡片。',
+        '离圣诞还有6天！对一个人说句好话。',
+        '离圣诞还有5天！找一个星星形状。',
+        '离圣诞还有4天！唱一句圣诞歌。',
+        '离圣诞还有3天！回家帮忙包礼物。',
+        '离圣诞还有2天！快到了，今天格外友善。',
+        '离圣诞还有1天！明天就是大日子！'
+      ],
+      newyear: [
+        '新年快乐！新的一页开始了。',
+        '今年每个月试一件新事。',
+        '新的一年，还是棒棒的你。',
+        '许个愿，每天努力一点点。',
+        '今年多读一本书。',
+        '先善良，好运会回来。',
+        '今年学一首歌或一个小本领。',
+        '答应的事要做到，小事也算。',
+        '今年问更大的问题。',
+        '不用提醒，主动帮忙做家务。',
+        '每周记下一件开心的事。',
+        '梦想大一点，开始小一点，坚持久一点。',
+        '今年交一个新朋友。',
+        '练习就会进步，继续加油。',
+        '照顾好身体，也照顾好心情。',
+        '把学到的分享给别人。',
+        '每一天都可以重新开始。',
+        '我们为正在长大的你骄傲。'
+      ]
+    }
+  };
+
+  var I18N = {
+    en: { h1:'Lunchbox Notes Generator',
+      lede:'A little card in the lunchbox makes the whole day brighter. Pick a theme and age, add your child\u2019s name, and print 12 unique notes to cut out — one for each school day. No sign-up, no watermark.',
+      theme:'Theme', age:'Age', name:"Child's name (optional)", from:'From (optional)',
+      custom:'Your own notes (optional, one per line — they replace the first cards)',
+      generate:'Shuffle new notes', print:'Print / Save as PDF',
+      'pack-h':'Want a whole holiday activity book?',
+      'pack-p':'The Nuonuo & Ali Christmas Activity Pack includes 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.',
+      'pack-btn':'Get the 54-page pack — $7.99',
+      'play-p':'Prefer playing on screen? Try the free online word search game at play.msntyz.com.',
+      themes:{encourage:'💛 Encouragement',jokes:'😄 Jokes & riddles',christmas:'🎄 Christmas countdown',newyear:'🎆 New Year wishes'},
+      ages:{young:'Ages 4–6',mid:'Ages 7–9',older:'Ages 10+'},
+      to:function(name){return name?'For '+name:'For you';},
+      fromLine:function(f){return f?'— '+f:'— with love';},
+      status:'12 unique notes ready — print and cut along the dashed lines.'
+    },
+    zh: { h1:'午餐盒小纸条生成器',
+      lede:'饭盒里一张小卡片，一整天都亮起来。选主题和年龄，填孩子名字，打印 12 张不重复小纸条剪下来，一天塞一张。免注册、无水印。',
+      theme:'主题', age:'年龄段', name:'孩子名字（可选）', from:'落款（可选）',
+      custom:'自己写的话（可选，一行一条，替换前几张）',
+      generate:'换一批', print:'打印 / 存为 PDF',
+      'pack-h':'想要整本节日活动册？',
+      'pack-p':'《糯糯和阿栗圣诞亲子活动包》54 页可打印：迷宫、找词、找不同、涂色，适合 4–8 岁孩子。',
+      'pack-btn':'活动包 $7.99',
+      'play-p':'想在线玩？试试 play.msntyz.com 的免费找词游戏。',
+      themes:{encourage:'💛 鼓励的话',jokes:'😄 笑话谜语',christmas:'🎄 圣诞倒数',newyear:'🎆 新年寄语'},
+      ages:{young:'4–6 岁',mid:'7–9 岁',older:'10 岁以上'},
+      to:function(name){return name?'给 '+name:'给你的';},
+      fromLine:function(f){return f?'— '+f:'— 爱你的人';},
+      status:'12 张不重复小纸条好了，打印后沿虚线剪下。'
+    }
+  };
+
+  var lang = 'en';
+  var seed = 1;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function pick12(theme) {
+    var pool = NOTES[lang][theme].slice();
+    if (theme !== 'christmas') {
+      var age = $('age').value;
+      var limit = lang === 'zh' ? 22 : 58;
+      var fit = pool.filter(function (n) {
+        return age === 'young' ? n.length <= limit :
+               age === 'older' ? n.length > limit - 18 : true;
+      });
+      if (fit.length >= 12) pool = fit;
+    }
+    if (theme !== 'christmas') {
+      // deterministic shuffle by seed so re-renders stay stable
+      var s = seed * 2654435761 % 4294967296;
+      for (var i = pool.length - 1; i > 0; i--) {
+        s = (s * 1664525 + 1013904223) % 4294967296;
+        var j = Math.floor(s / 4294967296 * (i + 1));
+        var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+      }
+    }
+    return pool.slice(0, 12);
+  }
+
+  function generate() {
+    var t = I18N[lang];
+    var theme = $('theme').value;
+    var notes = pick12(theme);
+    var custom = $('custom').value.split('\n').map(function (x) { return x.trim(); })
+      .filter(function (x) { return x; }).slice(0, 12);
+    for (var i = 0; i < custom.length; i++) notes[i] = custom[i];
+    var name = $('name').value.trim();
+    var from = $('from').value.trim();
+    var html = '<div class="notes-grid">';
+    notes.forEach(function (n) {
+      html += '<div class="note-card theme-' + theme + '">' +
+        '<div class="emoji">' + EMOJI[theme] + '</div>' +
+        '<p class="to">' + esc(t.to(name)) + '</p>' +
+        '<p>' + esc(n) + '</p>' +
+        '<p class="from">' + esc(t.fromLine(from)) + '</p></div>';
+    });
+    html += '</div>';
+    $('notes').innerHTML = html;
+    $('status').textContent = t.status;
+  }
+
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    var sel = $('theme');
+    for (var i = 0; i < sel.options.length; i++) sel.options[i].textContent = t.themes[sel.options[i].value];
+    sel = $('age');
+    for (var j = 0; j < sel.options.length; j++) sel.options[j].textContent = t.ages[sel.options[j].value];
+    generate();
+  }
+
+  ['theme','age'].forEach(function (id) { $(id).addEventListener('change', generate); });
+  ['name','from','custom'].forEach(function (id) { $(id).addEventListener('input', generate); });
+  $('generate').addEventListener('click', function () { seed++; generate(); });
+  $('print').addEventListener('click', function () { window.print(); });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyLang();
+  });
+
+  generate();
+})();
+</script>
+</body>
+</html>
