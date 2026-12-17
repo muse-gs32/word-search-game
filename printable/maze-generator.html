@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maze Generator — Free Printable Mazes for Kids &amp; Classrooms</title>
+<meta name="description" content="Generate free printable mazes in four sizes, from gentle first mazes to tricky challenges. Solution path included, verified solvable, print-ready for A4 and Letter.">
+<link rel="canonical" href="https://play.msntyz.com/printable/maze-generator.html">
+<meta property="og:title" content="Maze Generator — Free Printable Mazes">
+<meta property="og:description" content="Free printable mazes with solution path, for kids, classrooms and quiet time. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/maze-generator.html">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <h1>Maze Generator</h1>
+  <p class="lede">A brand-new maze every click. Start at the top-left, finish at the
+  bottom-right. Each maze is checked with a path-finding solver, so there is always a way through.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="size">Maze size</label>
+        <select id="size">
+          <option value="8x10">Easy — 8 × 10</option>
+          <option value="12x14" selected>Medium — 12 × 14</option>
+          <option value="16x18">Hard — 16 × 18</option>
+          <option value="22x24">Expert — 22 × 24</option>
+        </select>
+      </div>
+      <div>
+        <label for="title">Puzzle title</label>
+        <input type="text" id="title" value="Maze">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="generate" type="button">Generate new maze</button>
+      <button class="btn secondary" id="toggle-answer" type="button">Show solution</button>
+      <button class="btn ghost" id="print" type="button">Print maze</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <h2 id="puzzle-title">Maze</h2>
+    <p class="note">Start at the top-left corner. Find your way to the star.</p>
+    <div id="maze"></div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="pack-card no-print">
+    <h2>Want mazes plus a whole activity book?</h2>
+    <p>The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> includes 54 printable pages —
+    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener">Get the 54-page pack — $7.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p>Prefer playing on screen? Try the free online word search game at
+    <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a>.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Open source (MIT) on <a href="https://github.com/muse-gs32/printable-puzzle-generator" rel="noopener">GitHub</a></p>
+</footer>
+<script src="js/puzzles.js"></script>
+<script>
+(function () {
+  var current = null, showSolution = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function render() {
+    if (!current) return;
+    $('puzzle-title').textContent = $('title').value || 'Maze';
+    var m = current, cell = 28, pad = 6;
+    var w = m.cols * cell + pad * 2, h = m.rows * cell + pad * 2;
+    var s = '<svg class="maze" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Maze">';
+    if (showSolution) {
+      var pts = m.path.map(function (p) {
+        return (pad + p[0] * cell + cell / 2) + ',' + (pad + p[1] * cell + cell / 2);
+      }).join(' ');
+      s += '<polyline points="' + pts + '" fill="none" stroke="#b3402a" stroke-width="5" ' +
+           'stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>';
+    }
+    s += '<g stroke="#2b2118" stroke-width="3" stroke-linecap="square">';
+    // outer border with entrance gap (top-left) and exit gap (bottom-right)
+    s += '<line x1="' + (pad + cell) + '" y1="' + pad + '" x2="' + (pad + m.cols * cell) + '" y2="' + pad + '"/>';
+    s += '<line x1="' + pad + '" y1="' + (pad + m.rows * cell) + '" x2="' + (pad + (m.cols - 1) * cell) + '" y2="' + (pad + m.rows * cell) + '"/>';
+    s += '<line x1="' + pad + '" y1="' + pad + '" x2="' + pad + '" y2="' + (pad + m.rows * cell) + '"/>';
+    s += '<line x1="' + (pad + m.cols * cell) + '" y1="' + pad + '" x2="' + (pad + m.cols * cell) + '" y2="' + (pad + m.rows * cell) + '"/>';
+    for (var x = 0; x < m.cols; x++) for (var y = 0; y < m.rows; y++) {
+      if (m.right[x][y] && x < m.cols - 1) {
+        s += '<line x1="' + (pad + (x + 1) * cell) + '" y1="' + (pad + y * cell) +
+             '" x2="' + (pad + (x + 1) * cell) + '" y2="' + (pad + (y + 1) * cell) + '"/>';
+      }
+      if (m.down[x][y] && y < m.rows - 1) {
+        s += '<line x1="' + (pad + x * cell) + '" y1="' + (pad + (y + 1) * cell) +
+             '" x2="' + (pad + (x + 1) * cell) + '" y2="' + (pad + (y + 1) * cell) + '"/>';
+      }
+    }
+    s += '</g>';
+    s += '<text x="' + (pad + cell / 2) + '" y="' + (pad + cell / 2 + 6) +
+         '" text-anchor="middle" font-size="17" fill="#2e6b4f" font-weight="bold">S</text>';
+    s += '<text x="' + (pad + (m.cols - 0.5) * cell) + '" y="' + (pad + (m.rows - 0.5) * cell + 7) +
+         '" text-anchor="middle" font-size="19" fill="#b3402a">&#9733;</text>';
+    s += '</svg>';
+    $('maze').innerHTML = s;
+    $('toggle-answer').textContent = showSolution ? 'Hide solution' : 'Show solution';
+    $('status').textContent = 'Solution verified: ' + m.path.length + ' steps from start to star.';
+  }
+
+  function generate() {
+    var parts = $('size').value.split('x');
+    current = Puzzles.generateMaze(parseInt(parts[0], 10), parseInt(parts[1], 10),
+      Date.now() + Math.random());
+    showSolution = false;
+    render();
+  }
+
+  $('generate').addEventListener('click', generate);
+  $('toggle-answer').addEventListener('click', function () { showSolution = !showSolution; render(); });
+  $('print').addEventListener('click', function () { window.print(); });
+  $('title').addEventListener('input', render);
+  generate();
+})();
+</script>
+</body>
+</html>

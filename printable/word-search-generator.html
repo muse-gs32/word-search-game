@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Search Generator — Free Printable Word Search Maker</title>
+<meta name="description" content="Create a printable word search from your own word list. Choose grid size and difficulty, show the answer key, and print. Free, no sign-up, every word verified in the grid.">
+<link rel="canonical" href="https://play.msntyz.com/printable/word-search-generator.html">
+<meta property="og:title" content="Word Search Generator — Free Printable Word Search Maker">
+<meta property="og:description" content="Your words, your grid. Free printable word search maker for teachers and parents, with answer key.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/word-search-generator.html">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <h1>Word Search Generator</h1>
+  <p class="lede">Paste a spelling list, vocabulary words or party theme words — one per line —
+  and get a print-ready word search. Every word is verified to be hidden in the grid.</p>
+
+  <div class="controls no-print">
+    <label for="title">Puzzle title</label>
+    <input type="text" id="title" value="Word Search">
+    <label for="words">Words (one per line, letters only)</label>
+    <textarea id="words" rows="8">APPLE
+BANANA
+ORANGE
+GRAPE
+PEACH
+MELON
+LEMON
+CHERRY</textarea>
+    <div class="row">
+      <div>
+        <label for="size">Grid size</label>
+        <select id="size">
+          <option value="10">10 × 10 (small)</option>
+          <option value="12" selected>12 × 12</option>
+          <option value="15">15 × 15</option>
+          <option value="18">18 × 18 (large)</option>
+        </select>
+      </div>
+      <div>
+        <label for="level">Difficulty (word directions)</label>
+        <select id="level">
+          <option value="easy" selected>Easy — across, down, diagonal</option>
+          <option value="medium">Medium — adds upward diagonals</option>
+          <option value="hard">Hard — all directions, including backwards</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="generate" type="button">Generate</button>
+      <button class="btn secondary" id="toggle-answer" type="button">Show answers</button>
+      <button class="btn ghost" id="print" type="button">Print puzzle</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <h2 id="puzzle-title">Word Search</h2>
+    <p class="note">Find each word in the grid. Words can go across, down or diagonal.</p>
+    <div id="grid"></div>
+    <ul class="wordlist" id="wordlist"></ul>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="pack-card no-print">
+    <h2>Need ready-made activity pages too?</h2>
+    <p>The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> has 54 printable pages —
+    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener">Get the 54-page pack — $7.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p>Want to play online instead of printing? Try the free word search game at
+    <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a>.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Open source (MIT) on <a href="https://github.com/muse-gs32/printable-puzzle-generator" rel="noopener">GitHub</a></p>
+</footer>
+<script src="js/puzzles.js"></script>
+<script>
+(function () {
+  var current = null, showAnswers = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function render() {
+    if (!current) return;
+    $('puzzle-title').textContent = $('title').value || 'Word Search';
+    var answerCells = {};
+    if (showAnswers) current.placed.forEach(function (p) {
+      p.cells.forEach(function (c) { answerCells[c[0] + ',' + c[1]] = 1; });
+    });
+    var html = '<table class="ws" aria-label="Word search grid">';
+    current.grid.forEach(function (row, r) {
+      html += '<tr>' + row.map(function (ch, c) {
+        return '<td' + (answerCells[r + ',' + c] ? ' class="answer"' : '') + '>' + ch + '</td>';
+      }).join('') + '</tr>';
+    });
+    $('grid').innerHTML = html + '</table>';
+    $('wordlist').innerHTML = current.placed.map(function (p) {
+      return '<li>' + p.word + '</li>';
+    }).join('');
+    $('toggle-answer').textContent = showAnswers ? 'Hide answers' : 'Show answers';
+  }
+
+  function generate() {
+    var words = $('words').value.split(/[\n,]+/);
+    var size = parseInt($('size').value, 10);
+    current = Puzzles.generateWordSearch(words, size, $('level').value, Date.now() + Math.random());
+    showAnswers = false;
+    var msg = current.placed.length + ' words hidden and verified.';
+    if (current.skipped.length) {
+      msg += ' Could not fit: ' + current.skipped.join(', ') +
+        ' (try a bigger grid or fewer words).';
+      $('status').className = 'warn';
+    } else {
+      $('status').className = 'note';
+    }
+    $('status').textContent = msg;
+    render();
+  }
+
+  $('generate').addEventListener('click', generate);
+  $('toggle-answer').addEventListener('click', function () { showAnswers = !showAnswers; render(); });
+  $('print').addEventListener('click', function () { window.print(); });
+  $('title').addEventListener('input', render);
+  generate();
+})();
+</script>
+</body>
+</html>

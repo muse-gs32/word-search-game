@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Printables — Free Christmas Word Search &amp; Mazes</title>
+<meta name="description" content="Free Christmas printables for kids and classrooms: a one-click Christmas word search with fresh words every time, printable mazes, and a 54-page Christmas activity pack.">
+<link rel="canonical" href="https://play.msntyz.com/printable/christmas-printables.html">
+<meta property="og:title" content="Christmas Printables — Free Christmas Word Search &amp; Mazes">
+<meta property="og:description" content="One-click Christmas word search for kids and classrooms, plus printable mazes. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/christmas-printables.html">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <h1>Christmas Printables</h1>
+  <p class="lede">Need a calm activity for the last week of term, a family gathering or a
+  Christmas Eve table? Generate a fresh Christmas word search below — new words every click,
+  ready to print.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="level">Difficulty</label>
+        <select id="level">
+          <option value="easy" selected>Easy — younger kids</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard — older kids &amp; adults</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="generate" type="button">New Christmas word search</button>
+      <button class="btn secondary" id="toggle-answer" type="button">Show answers</button>
+      <button class="btn ghost" id="print" type="button">Print puzzle</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <h2>Christmas Word Search</h2>
+    <p class="note">Find each Christmas word hidden in the grid.</p>
+    <div id="grid"></div>
+    <ul class="wordlist" id="wordlist"></ul>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <h2 class="no-print">More Christmas activities</h2>
+  <div class="cards no-print">
+    <div class="card">
+      <h3>Christmas maze</h3>
+      <p>Generate a printable maze and let kids find the way to the star on the tree.</p>
+      <a class="btn" href="maze-generator.html">Make a maze</a>
+    </div>
+    <div class="card">
+      <h3>Your own word list</h3>
+      <p>Class names, family names, gift hints — turn any list into a word search.</p>
+      <a class="btn" href="word-search-generator.html">Make your own</a>
+    </div>
+  </div>
+
+  <div class="pack-card no-print">
+    <h2>The full Christmas activity pack</h2>
+    <p><strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> — 54 printable pages of mazes,
+    word searches, spot-the-difference and coloring pages for kids ages 4–8. Print the whole
+    pack for a holiday activity binder, or a few pages at a time.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener">Get the 54-page pack — $7.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p>Want to play online instead? The free Christmas word search game lives at
+    <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a>.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Open source (MIT) on <a href="https://github.com/muse-gs32/printable-puzzle-generator" rel="noopener">GitHub</a></p>
+</footer>
+<script src="js/puzzles.js"></script>
+<script>
+(function () {
+  var POOL = ('SANTA REINDEER SLEIGH STOCKING MISTLETOE HOLLY WREATH ORNAMENT TINSEL GARLAND ' +
+    'SNOWFLAKE SNOWMAN GINGERBREAD CANDYCANE PEPPERMINT HOTCOCOA FIREPLACE CHIMNEY PRESENTS ' +
+    'RIBBON CAROLS JINGLE BELLS NOEL MERRY EVERGREEN NUTCRACKER ELF WORKSHOP FROSTY ICICLE ' +
+    'CANDLE STAR ANGEL COOKIES WINTER WONDERLAND DECORATIONS').split(' ');
+  var current = null, showAnswers = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function render() {
+    if (!current) return;
+    var answerCells = {};
+    if (showAnswers) current.placed.forEach(function (p) {
+      p.cells.forEach(function (c) { answerCells[c[0] + ',' + c[1]] = 1; });
+    });
+    var html = '<table class="ws" aria-label="Christmas word search grid">';
+    current.grid.forEach(function (row, r) {
+      html += '<tr>' + row.map(function (ch, c) {
+        return '<td' + (answerCells[r + ',' + c] ? ' class="answer"' : '') + '>' + ch + '</td>';
+      }).join('') + '</tr>';
+    });
+    $('grid').innerHTML = html + '</table>';
+    $('wordlist').innerHTML = current.placed.map(function (p) {
+      return '<li>' + p.word + '</li>';
+    }).join('');
+    $('toggle-answer').textContent = showAnswers ? 'Hide answers' : 'Show answers';
+    $('status').textContent = current.placed.length + ' Christmas words hidden and verified.';
+  }
+
+  function generate() {
+    var level = $('level').value;
+    var size = level === 'easy' ? 12 : 15;
+    var count = level === 'easy' ? 10 : 14;
+    var pool = POOL.filter(function (w) { return w.length <= size; }).slice();
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)); var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    current = Puzzles.generateWordSearch(pool.slice(0, count), size, level, Date.now() + Math.random());
+    showAnswers = false;
+    render();
+  }
+
+  $('generate').addEventListener('click', generate);
+  $('toggle-answer').addEventListener('click', function () { showAnswers = !showAnswers; render(); });
+  $('print').addEventListener('click', function () { window.print(); });
+  generate();
+})();
+</script>
+</body>
+</html>
