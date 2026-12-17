@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party Invitation Generator — Free Printable Kids Party Invites</title>
+<meta name="description" content="Make free printable kids party invitations in minutes: Christmas, birthday, New Year and classroom party themes. Print 4 cards per page with cut lines, or one big card as PDF. No sign-up.">
+<link rel="canonical" href="https://play.msntyz.com/printable/party-invitation-generator.html">
+<meta property="og:title" content="Party Invitation Generator — Free Printable Kids Party Invites">
+<meta property="og:description" content="Free printable party invitations for kids: Christmas, birthday, New Year and classroom themes, 4 per page or one big card.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/party-invitation-generator.html">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.lang-toggle{float:right}
+.invite-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.invite-card{border:2px dashed var(--accent2);border-radius:14px;padding:20px 16px;background:#fff;text-align:center;page-break-inside:avoid}
+.invite-card .emoji{font-size:2rem;line-height:1.2}
+.invite-card h3{margin:.2em 0;font-size:1.35rem;color:var(--accent)}
+.invite-card .host{font-size:1.15rem;font-weight:bold;margin:.3em 0}
+.invite-card p{margin:.25em 0}
+.invite-card .rsvp{color:var(--muted);font-size:.92rem;margin-top:.6em}
+.invite-big{max-width:620px;margin:16px auto;padding:38px 30px}
+.invite-big .emoji{font-size:3.2rem}
+.invite-big h3{font-size:2rem}
+.invite-big .host{font-size:1.5rem}
+.invite-big p{font-size:1.15rem}
+.theme-christmas{background:linear-gradient(160deg,#fdf3e0,#fbe9e4)}
+.theme-birthday{background:linear-gradient(160deg,#fff7e0,#ffe9f3)}
+.theme-newyear{background:linear-gradient(160deg,#eef3ff,#fdf3e0)}
+.theme-classroom{background:linear-gradient(160deg,#eef7f0,#fdf6ec)}
+@media print{.invite-grid{gap:10px}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="word-scramble-generator.html">Word Scramble</a>
+    <a href="scavenger-hunt-generator.html">Treasure Hunt</a>
+    <a href="party-invitation-generator.html">Invitations</a>
+    <a href="calendar/">Calendar</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button">中文</button>
+  <h1 data-i18n="h1">Party Invitation Generator</h1>
+  <p class="lede" data-i18n="lede">Pick a theme, fill in the name, date and place, and print
+  invitations ready to hand out: four cards per page with dashed cut lines, or one big card
+  to save as PDF and send. No sign-up, no watermark.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="theme" data-i18n="theme">Theme</label>
+        <select id="theme">
+          <option value="christmas" selected>🎄 Christmas party</option>
+          <option value="birthday">🎂 Birthday party</option>
+          <option value="newyear">🎆 New Year party</option>
+          <option value="classroom">🎉 Classroom party</option>
+        </select>
+      </div>
+      <div>
+        <label for="layout" data-i18n="layout">Layout</label>
+        <select id="layout">
+          <option value="four" selected>4 cards per page (cut out)</option>
+          <option value="big">1 big card (PDF / send)</option>
+        </select>
+      </div>
+      <div>
+        <label for="host" data-i18n="host">Child's name</label>
+        <input type="text" id="host" value="">
+      </div>
+      <div>
+        <label for="age" data-i18n="age">Turning age (birthday, optional)</label>
+        <input type="text" id="age" value="" inputmode="numeric">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="date" data-i18n="date">Date</label>
+        <input type="text" id="date" value="">
+      </div>
+      <div>
+        <label for="time" data-i18n="time">Time</label>
+        <input type="text" id="time" value="">
+      </div>
+      <div>
+        <label for="place" data-i18n="place">Place</label>
+        <input type="text" id="place" value="">
+      </div>
+      <div>
+        <label for="rsvp" data-i18n="rsvp">RSVP (name / phone, optional)</label>
+        <input type="text" id="rsvp" value="">
+      </div>
+    </div>
+    <div>
+      <label for="note" data-i18n="note">Extra note (optional)</label>
+      <input type="text" id="note" value="">
+    </div>
+    <div class="actions">
+      <button class="btn" id="generate" type="button" data-i18n="generate">Make invitations</button>
+      <button class="btn ghost" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <div id="invites"></div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Need party activities too?</h2>
+    <p data-i18n="pack-p">The Nuonuo &amp; Ali Christmas Activity Pack includes 54 printable pages —
+    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p data-i18n="play-p">Prefer playing on screen? Try the free online word search game at play.msntyz.com.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a> ·
+  Open source (MIT) on <a href="https://github.com/muse-gs32/printable-puzzle-generator" rel="noopener">GitHub</a></p>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  var THEMES = {
+    christmas: { emoji: '🎄🎅⭐' },
+    birthday:  { emoji: '🎂🎈🎉' },
+    newyear:   { emoji: '🎆✨🥳' },
+    classroom: { emoji: '🎉📚🌈' }
+  };
+
+  var I18N = {
+    en: { h1:'Party Invitation Generator',
+      lede:'Pick a theme, fill in the name, date and place, and print invitations ready to hand out: four cards per page with dashed cut lines, or one big card to save as PDF and send. No sign-up, no watermark.',
+      theme:'Theme', layout:'Layout', host:"Child's name", age:'Turning age (birthday, optional)',
+      date:'Date', time:'Time', place:'Place', rsvp:'RSVP (name / phone, optional)',
+      note:'Extra note (optional)', generate:'Make invitations', print:'Print / Save as PDF',
+      'pack-h':'Need party activities too?',
+      'pack-p':'The Nuonuo & Ali Christmas Activity Pack includes 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.',
+      'pack-btn':'Get the 54-page pack — $7.99',
+      'play-p':'Prefer playing on screen? Try the free online word search game at play.msntyz.com.',
+      themes:{christmas:'🎄 Christmas party',birthday:'🎂 Birthday party',newyear:'🎆 New Year party',classroom:'🎉 Classroom party'},
+      layouts:{four:'4 cards per page (cut out)',big:'1 big card (PDF / send)'},
+      titles:{christmas:"You're Invited to a Christmas Party!",birthday:"You're Invited to a Birthday Party!",newyear:"You're Invited to a New Year Party!",classroom:"You're Invited to a Classroom Party!"},
+      hostLine:function(name,theme,age){
+        if(!name) return 'Join us for a party!';
+        if(theme==='birthday'&&age) return name+' is turning '+age+'!';
+        return 'Hosted by '+name;
+      },
+      when:function(date,time){return '📅 '+(date||'Date to be announced')+(time?' · '+time:'');},
+      where:function(place){return '📍 '+(place||'Place to be announced');},
+      rsvpLine:function(rsvp){return rsvp?'Please RSVP: '+rsvp:'Hope you can make it!';},
+      statusFour:'4 invitations ready — print and cut along the dashed lines.',
+      statusBig:'Big card ready — print it, or save as PDF to send.'
+    },
+    zh: { h1:'儿童派对邀请卡生成器',
+      lede:'选主题，填名字、日期、地点，打印就能发：一页 4 张带虚线裁切线，或单张大卡存 PDF 发送。免注册、无水印。',
+      theme:'主题', layout:'版式', host:'孩子名字', age:'满几岁（生日用，可选）',
+      date:'日期', time:'时间', place:'地点', rsvp:'回复联系人/电话（可选）',
+      note:'备注（可选）', generate:'生成邀请卡', print:'打印 / 存为 PDF',
+      'pack-h':'派对活动也要备好？',
+      'pack-p':'《糯糯和阿栗圣诞亲子活动包》54 页可打印：迷宫、找词、找不同、涂色，适合 4–8 岁孩子。',
+      'pack-btn':'活动包 $7.99',
+      'play-p':'想在线玩？试试 play.msntyz.com 的免费找词游戏。',
+      themes:{christmas:'🎄 圣诞派对',birthday:'🎂 生日派对',newyear:'🎆 新年派对',classroom:'🎉 班级派对'},
+      layouts:{four:'一页 4 张（剪下来发）',big:'单张大卡（存 PDF 发送）'},
+      titles:{christmas:'邀请你来圣诞派对！',birthday:'邀请你来生日派对！',newyear:'邀请你来新年派对！',classroom:'邀请你来班级派对！'},
+      hostLine:function(name,theme,age){
+        if(!name) return '一起来玩吧！';
+        if(theme==='birthday'&&age) return name+' 满 '+age+' 岁啦！';
+        return '主人：'+name;
+      },
+      when:function(date,time){return '📅 '+(date||'日期待定')+(time?' · '+time:'');},
+      where:function(place){return '📍 '+(place||'地点待定');},
+      rsvpLine:function(rsvp){return rsvp?'请回复：'+rsvp:'期待你来！';},
+      statusFour:'4 张邀请卡好了，打印后沿虚线剪下。',
+      statusBig:'大卡好了，打印或存 PDF 发送。'
+    }
+  };
+
+  var lang = 'en';
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function card(theme, big) {
+    var t = I18N[lang];
+    var host = $('host').value.trim();
+    var age = $('age').value.trim();
+    var note = $('note').value.trim();
+    return '<div class="invite-card theme-' + theme + (big ? ' invite-big' : '') + '">' +
+      '<div class="emoji">' + THEMES[theme].emoji + '</div>' +
+      '<h3>' + esc(t.titles[theme]) + '</h3>' +
+      '<p class="host">' + esc(t.hostLine(host, theme, age)) + '</p>' +
+      '<p>' + esc(t.when($('date').value.trim(), $('time').value.trim())) + '</p>' +
+      '<p>' + esc(t.where($('place').value.trim())) + '</p>' +
+      (note ? '<p>' + esc(note) + '</p>' : '') +
+      '<p class="rsvp">' + esc(t.rsvpLine($('rsvp').value.trim())) + '</p>' +
+      '</div>';
+  }
+
+  function generate() {
+    var t = I18N[lang];
+    var theme = $('theme').value;
+    if ($('layout').value === 'big') {
+      $('invites').innerHTML = card(theme, true);
+      $('status').textContent = t.statusBig;
+    } else {
+      var one = card(theme, false);
+      $('invites').innerHTML = '<div class="invite-grid">' + one + one + one + one + '</div>';
+      $('status').textContent = t.statusFour;
+    }
+  }
+
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    var sel = $('theme');
+    for (var i = 0; i < sel.options.length; i++) {
+      sel.options[i].textContent = t.themes[sel.options[i].value];
+    }
+    sel = $('layout');
+    for (var j = 0; j < sel.options.length; j++) {
+      sel.options[j].textContent = t.layouts[sel.options[j].value];
+    }
+    generate();
+  }
+
+  ['theme','layout'].forEach(function (id) {
+    $(id).addEventListener('change', generate);
+  });
+  ['host','age','date','time','place','rsvp','note'].forEach(function (id) {
+    $(id).addEventListener('input', generate);
+  });
+  $('generate').addEventListener('click', generate);
+  $('print').addEventListener('click', function () { window.print(); });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyLang();
+  });
+
+  generate();
+})();
+</script>
+</body>
+</html>
