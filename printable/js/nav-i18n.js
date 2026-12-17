@@ -13,6 +13,7 @@
     'party-invitation-generator.html': ['Invitations', '邀请卡'],
     'color-by-number-generator.html': ['Color by Number', '按数字涂色'],
     'lunchbox-notes-generator.html': ['Lunchbox Notes', '午餐盒纸条'],
+    'spot-difference-generator.html': ['Spot the Difference', '找不同'],
     'calendar': ['Calendar', '日历'],
     'christmas-printables.html': ['Christmas', '圣诞']
   };

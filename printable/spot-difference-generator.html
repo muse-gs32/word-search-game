@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the Difference Generator — Free Printable Picture Puzzles for Kids</title>
+<meta name="description" content="Free printable spot-the-difference puzzles: Christmas room, garden, beach and farm scenes. Pick 3, 5 or 7 differences, print both pictures with an answer key. New puzzle every time, no sign-up.">
+<link rel="canonical" href="https://play.msntyz.com/printable/spot-difference-generator.html">
+<meta property="og:title" content="Spot the Difference Generator — Free Printable Picture Puzzles">
+<meta property="og:description" content="Christmas, garden, beach and farm spot-the-difference printables with answer key, in easy, medium and hard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/spot-difference-generator.html">
+<link rel="stylesheet" href="css/style.css?v=20261217c">
+<style>
+.lang-toggle{float:right}
+.spot-wrap{max-width:760px;margin:16px auto;text-align:center}
+.spot-pic{position:relative;margin:10px auto;border:2px solid #333;border-radius:8px;overflow:hidden;line-height:0;background:#fff}
+.spot-pic img{width:100%;height:auto;display:block}
+.spot-obj{position:absolute;transform:translate(-50%,-50%);line-height:1;
+  filter:drop-shadow(0 0 3px #fff) drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.spot-ring{position:absolute;transform:translate(-50%,-50%);border:3px solid #e63946;
+  border-radius:50%;line-height:1;pointer-events:none}
+.spot-label{font-weight:bold;margin:14px 0 2px}
+.answer-page{page-break-before:always}
+.answer-list{text-align:left;max-width:520px;margin:10px auto;line-height:1.7}
+@media print{.spot-pic,.spot-obj,.spot-ring{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="word-scramble-generator.html">Word Scramble</a>
+    <a href="scavenger-hunt-generator.html">Treasure Hunt</a>
+    <a href="party-invitation-generator.html">Invitations</a>
+    <a href="color-by-number-generator.html">Color by Number</a>
+    <a href="lunchbox-notes-generator.html">Lunchbox Notes</a>
+    <a href="spot-difference-generator.html">Spot the Difference</a>
+    <a href="calendar/">Calendar</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
+  <h1 data-i18n="h1">Spot the Difference Generator</h1>
+  <p class="lede" data-i18n="lede">Pick a scene — Christmas room, garden, beach or farm —
+  choose how many differences to hide, and print the two pictures. Things vanish or
+  change in the second picture; can you find them all? Answer key included. No sign-up.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="scene" data-i18n="scene">Scene</label>
+        <select id="scene">
+          <option value="christmas" selected>🎄 Christmas room</option>
+          <option value="garden">🌻 Garden</option>
+          <option value="beach">🏖️ Beach</option>
+          <option value="farm">🚜 Farm</option>
+        </select>
+      </div>
+      <div>
+        <label for="difficulty" data-i18n="difficulty">Differences</label>
+        <select id="difficulty">
+          <option value="3">Easy — 3 differences</option>
+          <option value="5" selected>Medium — 5 differences</option>
+          <option value="7">Hard — 7 differences</option>
+        </select>
+      </div>
+      <div>
+        <label for="show-answer" data-i18n="answer">Answer key</label>
+        <select id="show-answer">
+          <option value="print" selected>Print on second page</option>
+          <option value="hide">Hide</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="generate" type="button" data-i18n="generate">Make a new puzzle</button>
+      <button class="btn ghost" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <div id="sheet"></div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want more picture puzzles?</h2>
+    <p data-i18n="pack-p">The Nuonuo &amp; Ali Christmas Activity Pack includes 54 printable pages —
+    mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p data-i18n="play-p">Prefer playing on screen? Try the free online word search game at play.msntyz.com.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a> ·
+  Open source (MIT) on <a href="https://github.com/muse-gs32/printable-puzzle-generator" rel="noopener">GitHub</a></p>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Each slot: x/y in % of the picture, the object shown in picture 1,
+  // and what it can turn into in picture 2 (or it simply vanishes).
+  var SCENES = {
+    christmas: { img: 'img/spot/christmas.jpg', slots: [
+      { x:50, y:87, a:'🧸', b:'🐰', en:['teddy bear','bunny'], zh:['小熊','小兔子'] },
+      { x:63, y:56, a:'🐱', b:'🐶', en:['cat on the sofa','dog on the sofa'], zh:['沙发上的小猫','沙发上的小狗'] },
+      { x:20, y:16, a:'⭐', b:'🌙', en:['star by the pictures','moon by the pictures'], zh:['画框旁的星星','画框旁的月亮'] },
+      { x:90, y:44, a:'🔔', b:'🎀', en:['bell on the tree','bow on the tree'], zh:['树上的铃铛','树上的蝴蝶结'] },
+      { x:50, y:20, a:'❄️', b:'☀️', en:['snowflake in the window','sun in the window'], zh:['窗外的雪花','窗外的太阳'] },
+      { x:25, y:90, a:'🎈', b:'🪀', en:['balloon on the rug','yo-yo on the rug'], zh:['地毯上的气球','地毯上的悠悠球'] },
+      { x:76, y:18, a:'🧦', b:'🧤', en:['sock on the shelf','mitten on the shelf'], zh:['架子上的袜子','架子上的手套'] },
+      { x:8,  y:72, a:'🕯️', b:'🏮', en:['candle by the fireplace','lantern by the fireplace'], zh:['壁炉旁的蜡烛','壁炉旁的灯笼'] },
+      { x:82, y:76, a:'🎁', b:'🧁', en:['gift by the tree','cupcake by the tree'], zh:['树下的礼物','树下的纸杯蛋糕'] },
+      { x:36, y:60, a:'🍪', b:'🍎', en:['cookie by the lamp','apple by the lamp'], zh:['台灯旁的饼干','台灯旁的苹果'] }
+    ]},
+    garden: { img: 'img/spot/garden.jpg', slots: [
+      { x:70, y:14, a:'🦋', b:'🐝', en:['butterfly in the sky','bee in the sky'], zh:['天上的蝴蝶','天上的蜜蜂'] },
+      { x:27, y:54, a:'🐱', b:'🐶', en:['cat on the bench','dog on the bench'], zh:['长椅上的小猫','长椅上的小狗'] },
+      { x:38, y:82, a:'🐰', b:'🦊', en:['bunny on the path','fox on the path'], zh:['小路上的小兔子','小路上的狐狸'] },
+      { x:80, y:62, a:'🦆', b:'🐸', en:['duck in the pond','frog in the pond'], zh:['池塘里的鸭子','池塘里的青蛙'] },
+      { x:68, y:86, a:'🌻', b:'🌷', en:['sunflower on the lawn','tulip on the lawn'], zh:['草地上的向日葵','草地上的郁金香'] },
+      { x:18, y:16, a:'🐦', b:'🦉', en:['bird in the tree','owl in the tree'], zh:['树上的小鸟','树上的猫头鹰'] },
+      { x:88, y:20, a:'🎈', b:'🪁', en:['balloon in the sky','kite in the sky'], zh:['天上的气球','天上的风筝'] },
+      { x:10, y:86, a:'🍄', b:'🌼', en:['mushroom in the grass','daisy in the grass'], zh:['草地里的蘑菇','草地里的雏菊'] },
+      { x:62, y:68, a:'🐢', b:'🦢', en:['turtle by the pond','swan by the pond'], zh:['池塘边的乌龟','池塘边的天鹅'] },
+      { x:52, y:40, a:'🐞', b:'🐌', en:['ladybug by the fence','snail by the fence'], zh:['篱笆旁的瓢虫','篱笆旁的蜗牛'] }
+    ]},
+    beach: { img: 'img/spot/beach.jpg', slots: [
+      { x:72, y:16, a:'🐦', b:'🦋', en:['seagull in the sky','butterfly in the sky'], zh:['天上的海鸥','天上的蝴蝶'] },
+      { x:38, y:56, a:'🐬', b:'🐳', en:['dolphin in the sea','whale in the sea'], zh:['海里的海豚','海里的鲸鱼'] },
+      { x:68, y:82, a:'🦀', b:'🐙', en:['crab on the sand','octopus on the sand'], zh:['沙滩上的螃蟹','沙滩上的章鱼'] },
+      { x:20, y:70, a:'🍦', b:'🧃', en:['ice cream by the towel','juice box by the towel'], zh:['毛巾旁的冰淇淋','毛巾旁的果汁'] },
+      { x:17, y:36, a:'🦜', b:'🐵', en:['parrot in the palm tree','monkey in the palm tree'], zh:['棕榈树上的鹦鹉','棕榈树上的猴子'] },
+      { x:50, y:14, a:'🎈', b:'🪁', en:['balloon in the sky','kite in the sky'], zh:['天上的气球','天上的风筝'] },
+      { x:88, y:68, a:'🏖️', b:'⛱️', en:['beach umbrella','parasol'], zh:['沙滩伞','遮阳伞'] },
+      { x:80, y:58, a:'🐠', b:'🦈', en:['fish jumping from the sea','shark fin in the sea'], zh:['跃出海面的小鱼','海里的鲨鱼'] },
+      { x:8,  y:88, a:'🐚', b:'⭐', en:['shell on the sand','starfish on the sand'], zh:['沙滩上的贝壳','沙滩上的海星'] },
+      { x:47, y:86, a:'🪣', b:'⚽', en:['bucket by the sandcastle','ball by the sandcastle'], zh:['沙堡旁的小桶','沙堡旁的球'] }
+    ]},
+    farm: { img: 'img/spot/farm.jpg', slots: [
+      { x:45, y:14, a:'🦋', b:'🐝', en:['butterfly in the sky','bee in the sky'], zh:['天上的蝴蝶','天上的蜜蜂'] },
+      { x:42, y:60, a:'🐔', b:'🐤', en:['hen by the gate','chick by the gate'], zh:['栅栏门旁的母鸡','栅栏门旁的小鸡'] },
+      { x:12, y:82, a:'🐰', b:'🦊', en:['bunny in the grass','fox in the grass'], zh:['草地里的小兔子','草地里的狐狸'] },
+      { x:50, y:90, a:'🐢', b:'🦔', en:['turtle on the path','hedgehog on the path'], zh:['小路上的乌龟','小路上的刺猬'] },
+      { x:82, y:28, a:'🐦', b:'🦉', en:['bird in the apple tree','owl in the apple tree'], zh:['苹果树上的小鸟','苹果树上的猫头鹰'] },
+      { x:20, y:47, a:'🐷', b:'🐮', en:['pig in the barn doorway','cow in the barn doorway'], zh:['谷仓门口的小猪','谷仓门口的奶牛'] },
+      { x:65, y:70, a:'🍅', b:'🍓', en:['tomato in the vegetable patch','strawberry in the vegetable patch'], zh:['菜地里的番茄','菜地里的草莓'] },
+      { x:38, y:46, a:'🐱', b:'🐶', en:['cat on the hay','dog on the hay'], zh:['干草上的小猫','干草上的小狗'] },
+      { x:65, y:20, a:'🎈', b:'🪁', en:['balloon in the sky','kite in the sky'], zh:['天上的气球','天上的风筝'] },
+      { x:90, y:88, a:'🌻', b:'🌷', en:['sunflower by the barrel','tulip by the barrel'], zh:['木桶旁的向日葵','木桶旁的郁金香'] }
+    ]}
+  };
+
+  var I18N = {
+    en: { h1:'Spot the Difference Generator',
+      lede:'Pick a scene — Christmas room, garden, beach or farm — choose how many differences to hide, and print the two pictures. Things vanish or change in the second picture; can you find them all? Answer key included. No sign-up.',
+      scene:'Scene', difficulty:'Differences', answer:'Answer key',
+      generate:'Make a new puzzle', print:'Print / Save as PDF',
+      'pack-h':'Want more picture puzzles?',
+      'pack-p':'The Nuonuo & Ali Christmas Activity Pack includes 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.',
+      'pack-btn':'Get the 54-page pack — $7.99',
+      'play-p':'Prefer playing on screen? Try the free online word search game at play.msntyz.com.',
+      scenes:{christmas:'🎄 Christmas room',garden:'🌻 Garden',beach:'🏖️ Beach',farm:'🚜 Farm'},
+      diffs:{'3':'Easy — 3 differences','5':'Medium — 5 differences','7':'Hard — 7 differences'},
+      answers:{print:'Print on second page',hide:'Hide'},
+      title:function(n,s){return 'Spot the '+n+' differences: '+s;},
+      pic1:'Picture 1', pic2:'Picture 2 — what changed?',
+      answerTitle:'Answer key',
+      gone:function(name){return 'The '+name+' is gone.';},
+      became:function(a,b){return 'The '+a+' became a '+b+'.';},
+      status:function(n){return 'Ready — '+n+' differences hidden in picture 2. Print and circle them all.';}
+    },
+    zh: { h1:'找不同生成器',
+      lede:'选场景（圣诞小屋、花园、海滩、农场），选要藏几处不同，打印两张图。第二张图里东西会消失或变样，你能全找出来吗？含答案页，免注册。',
+      scene:'场景', difficulty:'不同处数', answer:'答案页',
+      generate:'生成新题', print:'打印 / 存为 PDF',
+      'pack-h':'想要更多看图游戏？',
+      'pack-p':'《糯糯和阿栗圣诞亲子活动包》54 页可打印：迷宫、找词、找不同、涂色，适合 4–8 岁孩子。',
+      'pack-btn':'活动包 $7.99',
+      'play-p':'想在线玩？试试 play.msntyz.com 的免费找词游戏。',
+      scenes:{christmas:'🎄 圣诞小屋',garden:'🌻 花园',beach:'🏖️ 海滩',farm:'🚜 农场'},
+      diffs:{'3':'简单 — 3 处不同','5':'中等 — 5 处不同','7':'困难 — 7 处不同'},
+      answers:{print:'打印在第二页',hide:'不打印'},
+      title:function(n,s){return '找不同：'+s+'，共 '+n+' 处';},
+      pic1:'图一', pic2:'图二 — 哪里变了？',
+      answerTitle:'答案页',
+      gone:function(name){return name+'不见了。';},
+      became:function(a,b){return a+'变成了'+b+'。';},
+      status:function(n){return '好了 — 图二藏了 '+n+' 处不同，打印出来圈出全部。';}
+    }
+  };
+
+  var lang = 'en';
+  var current = null; // {scene, diffs:[{slot, type:'gone'|'swap'}]}
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function newPuzzle() {
+    var sceneKey = $('scene').value;
+    var n = parseInt($('difficulty').value, 10);
+    var slots = SCENES[sceneKey].slots;
+    var picked = shuffle(slots.map(function (_, i) { return i; })).slice(0, n);
+    current = {
+      scene: sceneKey,
+      diffs: picked.map(function (i) {
+        return { slot: i, type: Math.random() < 0.5 ? 'gone' : 'swap' };
+      })
+    };
+    render();
+  }
+
+  function pictureHtml(sceneKey, second, rings) {
+    var scene = SCENES[sceneKey];
+    var diffBySlot = {};
+    current.diffs.forEach(function (d) { diffBySlot[d.slot] = d; });
+    var html = '<div class="spot-pic"><img src="' + scene.img + '" alt="">';
+    scene.slots.forEach(function (s, i) {
+      var d = diffBySlot[i];
+      if (second && d && d.type === 'gone') {
+        // object vanishes in picture 2
+      } else {
+        var obj = (second && d && d.type === 'swap') ? s.b : s.a;
+        html += '<span class="spot-obj" style="left:' + s.x + '%;top:' + s.y +
+          '%;font-size:clamp(22px,6vw,44px)">' + obj + '</span>';
+      }
+      if (rings && d) {
+        html += '<span class="spot-ring" style="left:' + s.x + '%;top:' + s.y +
+          '%;width:11%;padding-top:11%"></span>';
+      }
+    });
+    return html + '</div>';
+  }
+
+  function render() {
+    if (!current) return;
+    var t = I18N[lang];
+    var sceneKey = current.scene;
+    var n = current.diffs.length;
+    var name = t.scenes[sceneKey].replace(/^\S+\s/, '');
+    var html = '<div class="spot-wrap"><h2>' + t.title(n, name) + '</h2>' +
+      '<p class="spot-label">' + t.pic1 + '</p>' + pictureHtml(sceneKey, false, false) +
+      '<p class="spot-label">' + t.pic2 + '</p>' + pictureHtml(sceneKey, true, false) +
+      '</div>';
+    if ($('show-answer').value === 'print') {
+      var items = current.diffs.map(function (d) {
+        var s = SCENES[sceneKey].slots[d.slot];
+        return '<li>' + (d.type === 'gone' ? t.gone(s[lang][0]) : t.became(s[lang][0], s[lang][1])) + '</li>';
+      }).join('');
+      html += '<div class="spot-wrap answer-page"><h2>' + t.answerTitle + '</h2>' +
+        pictureHtml(sceneKey, true, true) +
+        '<ol class="answer-list">' + items + '</ol></div>';
+    }
+    $('sheet').innerHTML = html;
+    $('status').textContent = t.status(n);
+  }
+
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    [['scene', t.scenes], ['difficulty', t.diffs], ['show-answer', t.answers]]
+      .forEach(function (pair) {
+        var sel = $(pair[0]);
+        for (var i = 0; i < sel.options.length; i++) {
+          sel.options[i].textContent = pair[1][sel.options[i].value];
+        }
+      });
+    render();
+  }
+
+  ['scene','difficulty'].forEach(function (id) {
+    $(id).addEventListener('change', newPuzzle);
+  });
+  $('show-answer').addEventListener('change', render);
+  $('generate').addEventListener('click', newPuzzle);
+  $('print').addEventListener('click', function () { window.print(); });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyLang();
+  });
+
+  newPuzzle();
+})();
+</script>
+<script src="js/print-texture.js?v=20261217c"></script>
+<script src="js/nav-i18n.js?v=20261217c"></script>
+</body>
+</html>
