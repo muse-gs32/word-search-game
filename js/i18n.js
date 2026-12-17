@@ -84,7 +84,7 @@
     var m = /[?&]lang=(zh|en)/.exec(location.search);
     if (m) return m[1];
     try {
-      var saved = localStorage.getItem('ws-lang');
+      var saved = (localStorage.getItem('play-lang')||localStorage.getItem('ws-lang'));
       if (saved === 'zh' || saved === 'en') return saved;
     } catch (e) {}
     return /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
@@ -214,7 +214,7 @@
   }
   function setLang(next) {
     lang = next;
-    try { localStorage.setItem('ws-lang', next); } catch (e) {}
+    try { localStorage.setItem('play-lang', next); } catch (e) {}
     applyStatic();
   }
   btnZh.addEventListener('click', function () { setLang('zh'); });

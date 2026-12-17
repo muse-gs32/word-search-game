@@ -19,6 +19,8 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
 <body>
+<style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}h1,h2{font-family:Georgia,'Times New Roman',serif}
+</style><nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="../games/">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="../about.html">About</a></nav>
 <header class="site"><div class="wrap">
   <a class="brand" href="./" data-i18n="brand">Puzzle Games</a>
   <nav>
@@ -33,7 +35,7 @@
   </nav>
 </div></header>
 <main>
-  <button class="btn ghost lang-toggle" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
+  <button class="btn ghost lang-toggle" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
   <h1 data-i18n="h1">Maze Challenge</h1>
   <p class="lede" data-i18n="lede">Guide the green dot from the top-left entrance to the star. Use arrow keys or WASD, swipe on the maze, or tap the direction pad. Every maze is verified solvable.</p>
   <div class="streak-bar" id="streak" aria-live="polite"></div>

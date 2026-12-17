@@ -5,10 +5,10 @@
 // the choice in localStorage, exposes window.t(key) for dynamic strings
 // and fires a 'langchange' event so pages can re-render.
 (function () {
-  var KEY = 'printable-lang';
+  var KEY = 'play-lang';
   var dict = window.I18N || { en: {}, zh: {} };
   var lang = 'en';
-  try { if (localStorage.getItem(KEY) === 'zh') lang = 'zh'; } catch (e) {}
+  try { if ((localStorage.getItem(KEY)||localStorage.getItem('printable-lang')) === 'zh') lang = 'zh'; } catch (e) {}
 
   window.t = function (key) {
     return (dict[lang] && dict[lang][key]) || (dict.en && dict.en[key]) || key;

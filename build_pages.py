@@ -52,7 +52,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 *{{box-sizing:border-box;-webkit-tap-highlight-color:transparent}}
-body{{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(180deg,#0b3d24,#14532d 40%,#f7f3e8 40.2%,#f7f3e8);color:#1f2937;min-height:100vh}}
+body{{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gradient(180deg,#0b3d24,#14532d 40%,#f7f3e8 40.2%,#f7f3e8);color:#1f2937;min-height:100vh}}
 .snow{{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}}
 .snow i{{position:absolute;top:-10px;background:#fff;border-radius:50%;opacity:.85;animation:fall linear infinite}}
 @keyframes fall{{to{{transform:translateY(105vh) translateX(4vw)}}}}
@@ -105,9 +105,11 @@ footer a{{color:#b91c1c;font-weight:bold;text-decoration:none}}
 canvas#confetti{{position:fixed;inset:0;pointer-events:none;z-index:5}}
 button:focus-visible,a:focus-visible{{outline:3px solid #f59e0b;outline-offset:2px}}
 @media (prefers-reduced-motion:reduce){{.snow{{display:none}}.cell.hint,.cell.pop,.cell.wrong,#words li.justfound{{animation:none}}.cell.sel{{transform:none}}}}
+h1,h2{{font-family:Georgia,'Times New Roman',serif}}
 </style>
 </head>
 <body>
+<style>.topnav{{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}}.topnav a{{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}}.topnav a:hover{{background:rgba(255,255,255,.14)}}@media print{{.topnav{{display:none!important}}}}</style><nav class="topnav" aria-label="Site"><a href="">🔎 Word Search</a><a href="games/">🎮 Games</a><a href="printable/">🖨️ Printables</a><a href="about.html">About</a></nav>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <canvas id="confetti"></canvas>
 <header>
@@ -158,7 +160,7 @@ button:focus-visible,a:focus-visible{{outline:3px solid #f59e0b;outline-offset:2
 <a href="https://payhip.com/b/F6XL5" rel="noopener">Nuonuo &amp; Ali Christmas Activity Pack</a>
 — 54 pages of mazes, word searches and spot-the-difference, ready to print at home.</p>
 <p>Made with care &middot; Free to play, no sign-up</p>
-<p>🎮 <a href="games/">Mini Games Hall</a> · 🖨️ <a href="printable/">Printable Puzzle Generator</a> · <a href="printable/christmas-printables.html">Christmas Printables</a> · <a href="printable/calendar/">2027 Printable Calendar</a> · 💸 <a href="deals/">Free AI API Credits &amp; Deals</a> — free worksheets to print · 打印版谜题与日历生成器</p>
+<p>🎮 <a href="games/">Mini Games Hall</a> · 🖨️ <a href="printable/">Printable Puzzle Generator</a> · <a href="printable/christmas-printables.html">Christmas Printables</a> · <a href="printable/calendar/">2027 Printable Calendar</a> — free worksheets to print · 打印版谜题与日历生成器</p>
 </footer>
 <script src="js/puzzle.js"></script>
 <script>

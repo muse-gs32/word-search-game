@@ -19,7 +19,7 @@ header.site .wrap{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;gap
 .brand{font-size:1.3rem;font-weight:800;color:#fff;text-decoration:none}header nav a{color:#cfe8dd;text-decoration:none;margin-right:16px}
 main{max-width:1040px;margin:0 auto;padding:28px 20px 10px}h1{font-size:2.1rem;line-height:1.15;margin:.2em 0 .35em}
 .lede{font-size:1.08rem;color:var(--muted);max-width:46em}.meta{color:var(--muted);font-size:.92rem}
-.lang-toggle{position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:7px 18px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.lang-toggle{position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .controls{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .controls input[type=search]{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:1rem}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
@@ -37,6 +37,7 @@ main{max-width:1040px;margin:0 auto;padding:28px 20px 10px}h1{font-size:2.1rem;l
 .panel form{display:flex;flex-wrap:wrap;gap:10px}.panel input[type=email]{flex:1 1 240px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:1rem}
 .slot{border:1.5px dashed #b9c8be;border-radius:14px;padding:18px;margin:18px 0;color:var(--muted);background:#fbfdfb}
 footer.site{max-width:1040px;margin:26px auto 0;padding:20px;border-top:2px solid var(--line);color:var(--muted);font-size:.93rem}
+h1,h2{font-family:Georgia,'Times New Roman',serif}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Free AI API Credits & AI Tool Deals","url":"https://play.msntyz.com/deals/","inLanguage":["en","zh-CN"]}</script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -44,6 +45,7 @@ footer.site{max-width:1040px;margin:26px auto 0;padding:20px;border-top:2px soli
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
 <body>
+<style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}</style><nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="../games/">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="../about.html">About</a></nav>
 <header class="site"><div class="wrap">
 <a class="brand" href="./" data-en="💸 DeepDiver Deals" data-zh="💸 免费额度情报站">💸 DeepDiver Deals</a>
 <nav>
@@ -154,7 +156,7 @@ var DEALS=[
  en:"Expressive TTS in 80+ languages, monthly free credits plus a free model that needs no credits.",
  zh:"80+ 语言表现力 TTS，每月免费额度，另有免 credits 的免费模型。",tags:["TTS"]}
 ];
-var lang=localStorage.getItem("deals-lang")||"en",cat="all";
+var lang=(localStorage.getItem("play-lang")||localStorage.getItem("deals-lang"))||"en",cat="all";
 function t(en,zh){return lang==="zh"?zh:en}
 function render(){
  document.documentElement.lang=lang==="zh"?"zh-CN":"en";
@@ -174,7 +176,7 @@ function render(){
  document.getElementById("empty").hidden=list.length>0;
  document.getElementById("count").textContent=t(list.length+" deals listed",list.length+" 条优惠");
 }
-document.getElementById("lang-toggle").onclick=function(){lang=lang==="zh"?"en":"zh";localStorage.setItem("deals-lang",lang);render()};
+document.getElementById("lang-toggle").onclick=function(){lang=lang==="zh"?"en":"zh";localStorage.setItem("play-lang",lang);render()};
 document.querySelectorAll(".chip").forEach(function(c){c.onclick=function(){
  document.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});c.classList.add("on");cat=c.dataset.cat;render()}});
 document.getElementById("q").oninput=render;document.getElementById("nocard").onchange=render;

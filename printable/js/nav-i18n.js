@@ -19,7 +19,7 @@
     'christmas-printables.html': ['Christmas', '圣诞']
   };
   var BRAND = ['Printable Puzzle Generator', '可打印谜题生成器'];
-  var KEY = 'printable-lang';
+  var KEY = 'play-lang';
 
   function isZh() {
     return (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0;
@@ -53,7 +53,7 @@
     // Restore the visitor's language on pages that have a toggle.
     var toggle = document.getElementById('lang-toggle');
     var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    try { saved = (localStorage.getItem(KEY)||localStorage.getItem('printable-lang')); } catch (e) {}
     if (toggle && saved === 'zh' && !isZh()) toggle.click();
   }
 

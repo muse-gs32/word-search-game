@@ -48,7 +48,7 @@
   function lang() {
     try {
       if (window.pageLang) return window.pageLang();
-      if (localStorage.getItem('printable-lang') === 'zh') return 'zh';
+      if ((localStorage.getItem('play-lang')||localStorage.getItem('printable-lang')) === 'zh') return 'zh';
     } catch (e) {}
     return document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
   }

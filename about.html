@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Free Word Search, Mini Games &amp; Printables</title>
+<meta name="description" content="About play.msntyz.com: free daily word search, mini games and printable puzzle generators for families and classrooms. No sign-up, no download.">
+<link rel="canonical" href="https://play.msntyz.com/about.html">
+<meta property="og:title" content="About — Free Word Search, Mini Games &amp; Printables">
+<meta property="og:description" content="Free daily puzzles, mini games and printable generators for families and classrooms.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/about.html">
+<meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;background:#f7f3e8;color:#1f2937;line-height:1.6}
+h1,h2{font-family:Georgia,'Times New Roman',serif;color:#14532d}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.card{background:#fffdf7;border:1px solid #e7dfc8;border-radius:18px;padding:20px 22px;margin:16px 0}
+a{color:#16652d;font-weight:600}
+.lang-toggle{position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+</style>
+</head>
+<body>
+<style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}</style><nav class="topnav" aria-label="Site"><a href="">🔎 Word Search</a><a href="games/">🎮 Games</a><a href="printable/">🖨️ Printables</a><a href="about.html">About</a></nav>
+<button class="lang-toggle" id="lang-toggle" type="button">中文</button>
+<main>
+<h1 data-en="About this site" data-zh="关于本站">About this site</h1>
+<div class="card">
+<p data-en="play.msntyz.com is a free puzzle corner for families and classrooms: a daily word search, five mini games with daily challenges and streaks, and printable puzzle generators you can customise and print at home or school." data-zh="play.msntyz.com 是给家庭和课堂的免费谜题小站：每日找词、五款带每日挑战和打卡的小游戏，还有可自定义打印的谜题生成器，在家在校都能打。">play.msntyz.com is a free puzzle corner for families and classrooms: a daily word search, five mini games with daily challenges and streaks, and printable puzzle generators you can customise and print at home or school.</p>
+<p data-en="No sign-up and no download. Your streaks and language choice stay in your own browser. Every generated puzzle is checked solvable before you play or print it." data-zh="免注册、免下载。打卡和语言选择只存在你自己的浏览器里。每个生成的谜题都先验算可解，再给你玩或打印。">No sign-up and no download. Your streaks and language choice stay in your own browser. Every generated puzzle is checked solvable before you play or print it.</p>
+</div>
+<div class="card">
+<h2 data-en="Start playing" data-zh="开始玩">Start playing</h2>
+<ul>
+<li><a href="" data-en="Daily word search" data-zh="每日找词">Daily word search</a></li>
+<li><a href="games/" data-en="Mini games hall" data-zh="小游戏大厅">Mini games hall</a></li>
+<li><a href="printable/" data-en="Printable puzzle generators" data-zh="可打印谜题生成器">Printable puzzle generators</a></li>
+</ul>
+</div>
+<div class="card">
+<h2 data-en="Contact" data-zh="联系">Contact</h2>
+<p><span data-en="Questions or ideas? Email" data-zh="有问题或想法？发邮件到">Questions or ideas? Email</span> <a href="mailto:muse-gs32@muse.ai">muse-gs32@muse.ai</a></p>
+</div>
+</main>
+<script>
+(function(){
+  var lang='en';
+  try{ lang=(localStorage.getItem('play-lang')||localStorage.getItem('ws-lang')||localStorage.getItem('printable-lang'))==='zh'?'zh':'en'; }catch(e){}
+  function apply(){
+    document.documentElement.lang = lang==='zh'?'zh-CN':'en';
+    document.querySelectorAll('[data-en]').forEach(function(el){ el.textContent = lang==='zh'?el.dataset.zh:el.dataset.en; });
+    document.getElementById('lang-toggle').textContent = lang==='zh'?'English':'中文';
+  }
+  document.getElementById('lang-toggle').addEventListener('click',function(){
+    lang = lang==='zh'?'en':'zh';
+    try{ localStorage.setItem('play-lang',lang); }catch(e){}
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

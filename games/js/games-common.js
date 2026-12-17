@@ -149,11 +149,22 @@
       return { best: prev, isNew: false };
     };
     api.makeTimer = function (el) {
-      var start = 0, iv = null, elapsed = 0;
+      var start = 0, iv = null, elapsed = 0, armed = false, interacted = false;
       function tick() { elapsed = (Date.now() - start) / 1000; if (el) el.textContent = '⏱ ' + fmtTime(elapsed); }
+      function begin() { start = Date.now(); elapsed = 0; tick(); iv = setInterval(tick, 500); }
+      function onFirst(e) {
+        if (e.target.closest && e.target.closest('.topnav,.lang-toggle')) return;
+        interacted = true;
+        document.removeEventListener('pointerdown', onFirst, true);
+        document.removeEventListener('keydown', onFirst, true);
+        if (armed && !iv) { armed = false; begin(); }
+      }
+      document.addEventListener('pointerdown', onFirst, true);
+      document.addEventListener('keydown', onFirst, true);
       return {
-        start: function () { this.stop(); start = Date.now(); elapsed = 0; tick(); iv = setInterval(tick, 500); },
-        stop: function () { if (iv) clearInterval(iv); iv = null; return elapsed; },
+        start: function () { this.stop(); elapsed = 0; if (el) el.textContent = '⏱ ' + fmtTime(0);
+          if (interacted) begin(); else armed = true; },
+        stop: function () { armed = false; if (iv) clearInterval(iv); iv = null; return elapsed; },
         seconds: function () { return iv ? (Date.now() - start) / 1000 : elapsed; }
       };
     };

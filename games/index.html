@@ -19,6 +19,9 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
 <body>
+<style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}h1,h2{font-family:Georgia,'Times New Roman',serif}
+.card-meta{color:#92400e;font-weight:700;margin:2px 0 6px}
+</style><nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="../games/">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="../about.html">About</a></nav>
 <header class="site"><div class="wrap">
   <a class="brand" href="./" data-i18n="brand">Puzzle Games</a>
   <nav>
@@ -33,7 +36,7 @@
   </nav>
 </div></header>
 <main>
-  <button class="btn ghost lang-toggle" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
+  <button class="btn ghost lang-toggle" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
   <h1 data-i18n="h1">Free mini games</h1>
   <p class="lede" data-i18n="lede">Five cozy puzzle games to play right in your browser. Every game has a daily challenge — the same puzzle for everyone that day — and finishing it keeps your streak alive. No sign-up, no download.</p>
   <div class="streak-bar" id="streak" aria-live="polite"></div>
@@ -43,6 +46,11 @@
       <div class="icon">🔢</div>
       <h3 data-i18n="g-sudoku-h">Daily Sudoku</h3>
       <p data-i18n="g-sudoku-p">Fill the grid so every row, column and box holds 1–9. Notes mode, mistake counter and a guaranteed single solution.</p>
+      <p class="card-meta" data-i18n="meta-sudoku">Ages 7+ · 5–10 min</p>
+      <p class="card-meta" data-i18n="meta-maze">Ages 4+ · 2–5 min</p>
+      <p class="card-meta" data-i18n="meta-spot">Ages 4+ · 3–6 min</p>
+      <p class="card-meta" data-i18n="meta-color">Ages 3+ · 5–15 min</p>
+      <p class="card-meta" data-i18n="meta-scramble">Ages 6+ · 3–5 min</p>
       <p class="today todo" data-today="sudoku"></p>
       <a class="btn" href="sudoku.html" data-i18n="play">Play</a>
     </div>
@@ -78,6 +86,7 @@
       <div class="icon">🔎</div>
       <h3 data-i18n="g-ws-h">Word Search</h3>
       <p data-i18n="g-ws-p">Our original daily word search — drag to find the hidden holiday words, three difficulties, family leaderboard by screenshot.</p>
+      <p class="card-meta" data-i18n="meta-ws">Ages 5+ · 3–8 min</p>
       <p class="today todo" data-i18n="g-ws-today">Daily puzzle on the home page</p>
       <a class="btn" href="../" data-i18n="play">Play</a>
     </div>
@@ -106,7 +115,7 @@ window.I18N = Games.mergeI18N({
   en: {
     h1: 'Free mini games',
     lede: 'Five cozy puzzle games to play right in your browser. Every game has a daily challenge — the same puzzle for everyone that day — and finishing it keeps your streak alive. No sign-up, no download.',
-    play: 'Play', 'today-done': '✓ Daily done today', 'today-todo': '📅 Daily challenge waiting',
+    play: 'Play', 'meta-sudoku': 'Ages 7+ · 5–10 min', 'meta-maze': 'Ages 4+ · 2–5 min', 'meta-spot': 'Ages 4+ · 3–6 min', 'meta-color': 'Ages 3+ · 5–15 min', 'meta-scramble': 'Ages 6+ · 3–5 min', 'meta-ws': 'Ages 5+ · 3–8 min', 'today-done': '✓ Daily done today', 'today-todo': '📅 Daily challenge waiting',
     'g-sudoku-h': 'Daily Sudoku',
     'g-sudoku-p': 'Fill the grid so every row, column and box holds 1–9. Notes mode, mistake counter and a guaranteed single solution.',
     'g-maze-h': 'Maze Challenge',
@@ -126,7 +135,7 @@ window.I18N = Games.mergeI18N({
   zh: {
     h1: '免费小游戏',
     lede: '五个温馨益智小游戏，浏览器里直接玩。每个游戏都有每日挑战——当天全世界同一道题——做完续上打卡。免注册、免下载。',
-    play: '开始玩', 'today-done': '✓ 今日挑战已完成', 'today-todo': '📅 今日挑战等你来',
+    play: '开始玩', 'meta-sudoku': '7岁+ · 5–10分钟', 'meta-maze': '4岁+ · 2–5分钟', 'meta-spot': '4岁+ · 3–6分钟', 'meta-color': '3岁+ · 5–15分钟', 'meta-scramble': '6岁+ · 3–5分钟', 'meta-ws': '5岁+ · 3–8分钟', 'today-done': '✓ 今日挑战已完成', 'today-todo': '📅 今日挑战等你来',
     'g-sudoku-h': '每日数独',
     'g-sudoku-p': '每行、每列、每个宫格都填入 1–9。带笔记模式、错误计数，保证唯一解。',
     'g-maze-h': '迷宫闯关',
