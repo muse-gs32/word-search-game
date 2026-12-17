@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#14532d"/>
+  <rect x="9" y="9" width="46" height="46" rx="8" fill="#fff8e7"/>
+  <path d="M24.3 9v46M39.7 9v46M9 24.3h46M9 39.7h46" stroke="#d8c9a3" stroke-width="2"/>
+  <clipPath id="g"><rect x="9" y="9" width="46" height="46" rx="8"/></clipPath><g clip-path="url(#g)"><rect x="2" y="26" width="60" height="12" rx="6" fill="#b91c1c" opacity="0.94" transform="rotate(45 32 32)"/></g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="16.7" y="21.5" fill="#ffffff">P</text>
+    <text x="32" y="21.5" fill="#374151">L</text>
+    <text x="47.3" y="21.5" fill="#374151">A</text>
+    <text x="16.7" y="36.8" fill="#374151">W</text>
+    <text x="32" y="36.8" fill="#ffffff">L</text>
+    <text x="47.3" y="36.8" fill="#374151">O</text>
+    <text x="16.7" y="52.1" fill="#374151">R</text>
+    <text x="32" y="52.1" fill="#374151">D</text>
+    <text x="47.3" y="52.1" fill="#ffffff">Y</text>
+  </g>
+</svg>

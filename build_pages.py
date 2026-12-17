@@ -43,7 +43,9 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#14532d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 85,55 65,55 90,90 10,90 35,55 15,55' fill='%2316652d'/%3E%3Crect x='45' y='90' width='10' height='10' fill='%237c4a21'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 *{{box-sizing:border-box;-webkit-tap-highlight-color:transparent}}
 body{{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(180deg,#0b3d24,#14532d 40%,#f7f3e8 40.2%,#f7f3e8);color:#1f2937;min-height:100vh}}
