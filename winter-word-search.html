@@ -74,7 +74,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2p
 h1,h2{font-family:Georgia,'Times New Roman',serif}
 </style>
 </head>
-<body>
+<body data-sound-mood="winter">
 <style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}</style><nav class="topnav" aria-label="Site"><a href="">🔎 Word Search</a><a href="games/">🎮 Games</a><a href="printable/">🖨️ Printables</a><a href="about.html">About</a></nav>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <canvas id="confetti"></canvas>
@@ -104,7 +104,7 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
 <button class="act" id="newBtn">New puzzle</button>
 <button class="act" id="dailyBtn">Daily puzzle</button>
 <button class="act" id="hintBtn">Hint</button>
-<button class="act" id="soundBtn" aria-label="Toggle sound">🔊 Sound</button>
+<button class="act" id="soundBtn" aria-label="Toggle sound" style="display:none">🔊 Sound</button>
 </div>
 </section>
 <div class="ad-slot"><!-- AD SLOT placeholder --></div>
@@ -118,6 +118,15 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
 <a href="new-year-word-search.html">New Year</a>
 <a href="winter-word-search.html">Winter</a>
 <a href="cozy-word-search.html">Cozy Memories</a>
+</nav>
+<h2>Free mini games</h2>
+<nav class="themes">
+<a href="games/sudoku.html">Daily Sudoku</a>
+<a href="games/maze.html">Maze Challenge</a>
+<a href="games/spot-difference.html">Spot the Difference</a>
+<a href="games/color-by-number.html">Color by Number</a>
+<a href="games/word-scramble.html">Word Scramble</a>
+<a href="printable/spot-difference-2-generator.html">Spot the Difference 2 · 11 levels · 30 scenes</a>
 </nav>
 </section>
 </main>
@@ -138,10 +147,11 @@ var isDaily = false, dailyKey = '', lastWinTime = '';
 var gridEl = document.getElementById('grid'), wordsEl = document.getElementById('words');
 var timerEl = document.getElementById('timer'), progressEl = document.getElementById('progress'), modeEl = document.getElementById('mode');
 var COLORS = ['#bbf7d0','#bfdbfe','#fbcfe8','#fde68a','#ddd6fe','#99f6e4','#fed7aa','#fecaca'];
-var muted=false; try{ muted=localStorage.getItem('ws-muted')==='1'; }catch(e){}
+var muted=false; try{ muted=localStorage.getItem('play-sound')==='off'||localStorage.getItem('ws-muted')==='1'; }catch(e){}
+function isMuted(){ return window.SiteSound ? !SiteSound.isOn() : muted; }
 var audioCtx=null;
 function beep(freq,dur,delay){
- if(muted) return;
+ if(isMuted()) return;
  try{
   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
   if(audioCtx.state==='suspended') audioCtx.resume();
@@ -152,7 +162,7 @@ function beep(freq,dur,delay){
  }catch(e){}
 }
 function buzz(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
-function soundBtnLabel(){ document.getElementById('soundBtn').textContent=muted?'🔇 Muted':'🔊 Sound'; }
+function soundBtnLabel(){ document.getElementById('soundBtn').textContent=isMuted()?'🔇 Muted':'🔊 Sound'; }
 function bestKey(){ return 'ws-best-'+theme+'-'+level; }
 function renderBest(){
  var b=null; try{ b=+localStorage.getItem(bestKey())||null; }catch(e){}
@@ -258,6 +268,7 @@ function trySubmit(){
        e.classList.remove('pop'); void e.offsetWidth; e.style.animationDelay=(idx*35)+'ms'; e.classList.add('pop'); });
      var li=document.getElementById('w-'+p.word); li.classList.add('done','justfound');
      beep(660,.12); beep(880,.16,.09); buzz(30);
+     if(theme==='christmas' && window.SiteSound) SiteSound.speak(p.word);
      updateProgress();
      if(Object.keys(found).length===puzzle.words.length) win();
      return true;
@@ -329,7 +340,9 @@ function confetti(){
 }
 
 document.getElementById('themes').addEventListener('click',function(e){
- if(e.target.dataset.theme){ theme=e.target.dataset.theme; isDaily=false; newGame(theme+level+Date.now()); } });
+ if(e.target.dataset.theme){ theme=e.target.dataset.theme; isDaily=false;
+  if(window.SiteSound) SiteSound.setMood(theme);
+  newGame(theme+level+Date.now()); } });
 document.getElementById('levels').addEventListener('click',function(e){
  if(e.target.dataset.level){ level=e.target.dataset.level; isDaily=false; newGame(theme+level+Date.now()); } });
 document.getElementById('newBtn').addEventListener('click',function(){ isDaily=false; newGame(theme+level+Date.now()+Math.random()); });
@@ -359,14 +372,17 @@ document.getElementById('hintBtn').addEventListener('click',function(){
 });
 
 document.getElementById('soundBtn').addEventListener('click',function(){
- muted=!muted; try{ localStorage.setItem('ws-muted',muted?'1':'0'); }catch(e){}
- soundBtnLabel(); if(!muted) beep(880,.1);
+ if(window.SiteSound){ SiteSound.toggle(); }
+ else{ muted=!muted; try{ localStorage.setItem('ws-muted',muted?'1':'0'); }catch(e){} }
+ soundBtnLabel(); if(!isMuted()) beep(880,.1);
 });
+document.addEventListener('sitesoundchange',soundBtnLabel);
 soundBtnLabel();
 renderStreak();
 startDaily();
 })();
 </script>
 <script src="js/i18n.js"></script>
+<script src="js/site-sound.js?v=20261218a"></script>
 </body>
 </html>

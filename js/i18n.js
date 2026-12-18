@@ -61,6 +61,11 @@
     'Play another': '再来一局', 'You found them all!': '全部找到了！', 'Share result': '分享成绩', 'Copied!': '已复制！',
     'How to play': '玩法',
     'More free word search puzzles': '更多免费找词游戏',
+    'Free mini games': '免费小游戏',
+    'Daily Sudoku': '每日数独', 'Maze Challenge': '迷宫闯关',
+    'Spot the Difference': '找不同', 'Color by Number': '按数字涂色',
+    'Word Scramble': '单词乱序闯关',
+    'Spot the Difference 2 · 11 levels · 30 scenes': '找不同2 · 11档难度 · 30场景',
     'Cozy Memories': '温馨回忆'
   };
 
@@ -195,7 +200,8 @@
 
   /* toggle UI */
   var bar = document.createElement('div');
-  bar.style.cssText = 'position:fixed;top:10px;right:10px;z-index:10;display:flex;gap:2px;' +
+  bar.id = 'lang-pill';
+  bar.style.cssText = 'position:fixed;top:10px;right:10px;z-index:999;display:flex;gap:2px;' +
     'background:rgba(255,253,247,.92);border-radius:999px;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.25)';
   var btnZh = document.createElement('button');
   var btnEn = document.createElement('button');
@@ -204,6 +210,9 @@
     b.style.cssText = 'font-size:14px;padding:5px 12px;min-height:44px;min-width:44px;border-radius:999px;border:0;cursor:pointer;background:transparent;color:#374151';
   });
   bar.appendChild(btnZh); bar.appendChild(btnEn);
+  var printStyle = document.createElement('style');
+  printStyle.textContent = '@media print{#lang-pill{display:none!important}}';
+  document.head.appendChild(printStyle);
   document.body.appendChild(bar);
 
   function markToggle() {

@@ -29,6 +29,7 @@
     <a href="sudoku.html" data-i18n="nav-sudoku">Sudoku</a>
     <a href="maze.html" data-i18n="nav-maze">Maze</a>
     <a href="spot-difference.html" data-i18n="nav-spot">Spot the Difference</a>
+    <a href="../printable/spot-difference-2-generator.html" data-i18n="nav-spot2">Spot the Difference 2</a>
     <a href="color-by-number.html" data-i18n="nav-color">Color by Number</a>
     <a href="word-scramble.html" data-i18n="nav-scramble">Word Scramble</a>
     <a href="../" data-i18n="nav-wordsearch">Word Search</a>
@@ -38,7 +39,7 @@
 <main>
   <button class="btn ghost lang-toggle" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
   <h1 data-i18n="h1">Free mini games</h1>
-  <p class="lede" data-i18n="lede">Five cozy puzzle games to play right in your browser. Every game has a daily challenge — the same puzzle for everyone that day — and finishing it keeps your streak alive. No sign-up, no download.</p>
+  <p class="lede" data-i18n="lede">Five cozy puzzle games to play right in your browser, each with a daily challenge — the same puzzle for everyone that day — plus Spot the Difference 2 with 30 scenes and 11 difficulty levels to print and play. No sign-up, no download.</p>
   <div class="streak-bar" id="streak" aria-live="polite"></div>
 
   <div class="cards">
@@ -47,10 +48,6 @@
       <h3 data-i18n="g-sudoku-h">Daily Sudoku</h3>
       <p data-i18n="g-sudoku-p">Fill the grid so every row, column and box holds 1–9. Notes mode, mistake counter and a guaranteed single solution.</p>
       <p class="card-meta" data-i18n="meta-sudoku">Ages 7+ · 5–10 min</p>
-      <p class="card-meta" data-i18n="meta-maze">Ages 4+ · 2–5 min</p>
-      <p class="card-meta" data-i18n="meta-spot">Ages 4+ · 3–6 min</p>
-      <p class="card-meta" data-i18n="meta-color">Ages 3+ · 5–15 min</p>
-      <p class="card-meta" data-i18n="meta-scramble">Ages 6+ · 3–5 min</p>
       <p class="today todo" data-today="sudoku"></p>
       <a class="btn" href="sudoku.html" data-i18n="play">Play</a>
     </div>
@@ -58,6 +55,7 @@
       <div class="icon">🌀</div>
       <h3 data-i18n="g-maze-h">Maze Challenge</h3>
       <p data-i18n="g-maze-p">Guide the dot from the entrance to the star. Arrow keys, swipe or tap the pad — every maze is verified solvable.</p>
+      <p class="card-meta" data-i18n="meta-maze">Ages 4+ · 2–5 min</p>
       <p class="today todo" data-today="maze"></p>
       <a class="btn" href="maze.html" data-i18n="play">Play</a>
     </div>
@@ -65,6 +63,7 @@
       <div class="icon">👀</div>
       <h3 data-i18n="g-spot-h">Spot the Difference</h3>
       <p data-i18n="g-spot-p">Two pictures, a few sneaky changes. Tap every difference you can find in the Christmas room, garden, beach or farm.</p>
+      <p class="card-meta" data-i18n="meta-spot">Ages 4+ · 3–6 min</p>
       <p class="today todo" data-today="spot"></p>
       <a class="btn" href="spot-difference.html" data-i18n="play">Play</a>
     </div>
@@ -72,6 +71,7 @@
       <div class="icon">🎨</div>
       <h3 data-i18n="g-color-h">Color by Number</h3>
       <p data-i18n="g-color-p">Tap a color, tap the matching numbers, and watch the picture appear — Christmas tree, snowman, panda and more.</p>
+      <p class="card-meta" data-i18n="meta-color">Ages 3+ · 5–15 min</p>
       <p class="today todo" data-today="color"></p>
       <a class="btn" href="color-by-number.html" data-i18n="play">Play</a>
     </div>
@@ -79,6 +79,7 @@
       <div class="icon">🔤</div>
       <h3 data-i18n="g-scramble-h">Word Scramble</h3>
       <p data-i18n="g-scramble-p">Ten scrambled words per round. Tap the letters in order to unscramble them — hints included, clock ticking.</p>
+      <p class="card-meta" data-i18n="meta-scramble">Ages 6+ · 3–5 min</p>
       <p class="today todo" data-today="scramble"></p>
       <a class="btn" href="word-scramble.html" data-i18n="play">Play</a>
     </div>
@@ -89,6 +90,14 @@
       <p class="card-meta" data-i18n="meta-ws">Ages 5+ · 3–8 min</p>
       <p class="today todo" data-i18n="g-ws-today">Daily puzzle on the home page</p>
       <a class="btn" href="../" data-i18n="play">Play</a>
+    </div>
+    <div class="card hall-card">
+      <div class="icon">🕵️</div>
+      <h3 data-i18n="g-spot2-h">Spot the Difference 2</h3>
+      <p data-i18n="g-spot2-p">30 scenes and 11 difficulty levels — from 3 big differences for toddlers to the ultra-hard Tianzhouyue special with 18 subtle changes. Print and play, answer key included.</p>
+      <p class="card-meta" data-i18n="meta-spot2">Ages 3+ · 11 levels · 30 scenes</p>
+      <p class="today" data-i18n="g-spot2-today">🖨️ Printable · new puzzle every time</p>
+      <a class="btn" href="../printable/spot-difference-2-generator.html" data-i18n="play">Play</a>
     </div>
   </div>
 
@@ -114,7 +123,7 @@
 window.I18N = Games.mergeI18N({
   en: {
     h1: 'Free mini games',
-    lede: 'Five cozy puzzle games to play right in your browser. Every game has a daily challenge — the same puzzle for everyone that day — and finishing it keeps your streak alive. No sign-up, no download.',
+    lede: 'Five cozy puzzle games to play right in your browser, each with a daily challenge — the same puzzle for everyone that day — plus Spot the Difference 2 with 30 scenes and 11 difficulty levels to print and play. No sign-up, no download.',
     play: 'Play', 'meta-sudoku': 'Ages 7+ · 5–10 min', 'meta-maze': 'Ages 4+ · 2–5 min', 'meta-spot': 'Ages 4+ · 3–6 min', 'meta-color': 'Ages 3+ · 5–15 min', 'meta-scramble': 'Ages 6+ · 3–5 min', 'meta-ws': 'Ages 5+ · 3–8 min', 'today-done': '✓ Daily done today', 'today-todo': '📅 Daily challenge waiting',
     'g-sudoku-h': 'Daily Sudoku',
     'g-sudoku-p': 'Fill the grid so every row, column and box holds 1–9. Notes mode, mistake counter and a guaranteed single solution.',
@@ -129,12 +138,17 @@ window.I18N = Games.mergeI18N({
     'g-ws-h': 'Word Search',
     'g-ws-p': 'Our original daily word search — drag to find the hidden holiday words, three difficulties, family leaderboard by screenshot.',
     'g-ws-today': 'Daily puzzle on the home page',
+    'g-spot2-h': 'Spot the Difference 2',
+    'g-spot2-p': '30 scenes and 11 difficulty levels — from 3 big differences for toddlers to the ultra-hard Tianzhouyue special with 18 subtle changes. Print and play, answer key included.',
+    'meta-spot2': 'Ages 3+ · 11 levels · 30 scenes',
+    'g-spot2-today': '🖨️ Printable · new puzzle every time',
+    'nav-spot2': 'Spot the Difference 2',
     'print-h': 'Prefer paper?',
     'print-p': 'Every game here also has a <a href="../printable/">printable version</a> — make worksheets for the classroom, the fridge door or a quiet afternoon, free.'
   },
   zh: {
     h1: '免费小游戏',
-    lede: '五个温馨益智小游戏，浏览器里直接玩。每个游戏都有每日挑战——当天全世界同一道题——做完续上打卡。免注册、免下载。',
+    lede: '五个温馨益智小游戏，浏览器里直接玩，每个都有每日挑战——当天全世界同一道题；另有找不同2，30个场景、11档难度，打印出来玩。免注册、免下载。',
     play: '开始玩', 'meta-sudoku': '7岁+ · 5–10分钟', 'meta-maze': '4岁+ · 2–5分钟', 'meta-spot': '4岁+ · 3–6分钟', 'meta-color': '3岁+ · 5–15分钟', 'meta-scramble': '6岁+ · 3–5分钟', 'meta-ws': '5岁+ · 3–8分钟', 'today-done': '✓ 今日挑战已完成', 'today-todo': '📅 今日挑战等你来',
     'g-sudoku-h': '每日数独',
     'g-sudoku-p': '每行、每列、每个宫格都填入 1–9。带笔记模式、错误计数，保证唯一解。',
@@ -149,6 +163,11 @@ window.I18N = Games.mergeI18N({
     'g-ws-h': '找词游戏',
     'g-ws-p': '我们的招牌每日找词——拖动找出藏起来的节日单词，三档难度，截图和家人比成绩。',
     'g-ws-today': '每日一题在首页',
+    'g-spot2-h': '找不同2',
+    'g-spot2-p': '30个场景、11档难度——1级3处大不同幼儿能玩，田周月专供18处超细微不同。打印出来玩，含答案页。',
+    'meta-spot2': '3岁+ · 11档难度 · 30场景',
+    'g-spot2-today': '🖨️ 可打印 · 每次都是新题',
+    'nav-spot2': '找不同2',
     'print-h': '喜欢纸质版？',
     'print-p': '这里每个游戏都有<a href="../printable/">打印版</a>——免费做练习纸，给课堂、冰箱门或安静的下午。'
   }
@@ -165,5 +184,6 @@ document.addEventListener('langchange', renderHall);
 </script>
 <script src="../printable/js/i18n.js?v=20261217d"></script>
 <script>renderHall();</script>
+<script src="../js/site-sound.js?v=20261218a"></script>
 </body>
 </html>
