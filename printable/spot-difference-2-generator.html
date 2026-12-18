@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the Difference 2 — 11 Difficulty Levels, Free Printable Puzzles</title>
+<meta name="description" content="Free printable spot-the-difference puzzles with 11 difficulty levels, from 3 big differences for toddlers to the ultra-hard Tianzhouyue special with 18 subtle changes. 30 scenes from market and library to space station and candy house, answer key included.">
+<link rel="canonical" href="https://play.msntyz.com/printable/spot-difference-2-generator.html">
+<meta property="og:title" content="Spot the Difference 2 — 11 Difficulty Levels">
+<meta property="og:description" content="From toddler-easy to the ultra-hard Tianzhouyue special: 11 levels of printable spot-the-difference, answer key included.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/spot-difference-2-generator.html">
+<link rel="stylesheet" href="css/style.css?v=20261217e">
+<style>
+.spot-wrap{max-width:780px;margin:16px auto;text-align:center}
+.spot-pic{margin:10px auto;border:2px solid #333;border-radius:8px;overflow:hidden;line-height:0;background:#fff}
+.spot-pic canvas{width:100%;height:auto;display:block}
+.spot-label{font-weight:bold;margin:14px 0 2px}
+.answer-page{page-break-before:always}
+.answer-list{text-align:left;max-width:640px;margin:10px auto;line-height:1.55;columns:2;column-gap:34px;font-size:.95rem;padding-left:1.6em}
+.answer-list li{break-inside:avoid;margin:2px 0}
+.level-note{font-weight:bold;color:var(--accent)}
+@media print{
+  .spot-wrap{max-width:68%}
+  .answer-page{max-width:62%}
+  .answer-list{font-size:.85rem;line-height:1.45}
+  .spot-pic,.spot-pic canvas{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+h1,h2{font-family:Georgia,'Times New Roman',serif}
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}</style><nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="../games/">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="../about.html">About</a></nav>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="word-scramble-generator.html">Word Scramble</a>
+    <a href="scavenger-hunt-generator.html">Treasure Hunt</a>
+    <a href="party-invitation-generator.html">Invitations</a>
+    <a href="color-by-number-generator.html">Color by Number</a>
+    <a href="lunchbox-notes-generator.html">Lunchbox Notes</a>
+    <a href="spot-difference-generator.html">Spot the Difference</a>
+    <a href="spot-difference-2-generator.html">Spot the Difference 2</a>
+    <a href="math-worksheet-generator.html">Math Worksheets</a>
+    <a href="multiplication-chart-generator.html">Times Table</a>
+    <a href="clock-worksheet-generator.html">Telling Time</a>
+    <a href="pinyin-practice-generator.html">Pinyin Practice</a>
+    <a href="scissor-skills-generator.html">Scissor Skills</a>
+    <a href="routine-chart-generator.html">Routine Chart</a>
+    <a href="birthday-decorations-generator.html">Birthday Decor</a>
+    <a href="travel-activity-pack-generator.html">Travel Pack</a>
+    <a href="chore-chart-generator.html">Chore Chart</a>
+    <a href="name-tracing-generator.html">Name Tracing</a>
+    <a href="calendar/">Calendar</a>
+    <a href="../games/">🎮 Games</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button">中文</button>
+  <h1 class="no-print" data-i18n="h1">Spot the Difference 2</h1>
+  <p class="lede no-print" data-i18n="lede">Eleven difficulty levels: level 1 hides 3 big changes for
+  little kids, each level adds more, smaller and sneakier differences, and the final
+  Tianzhouyue special hides 18 subtle changes in a packed scene. Pick one of 30 scenes and a level,
+  print both pictures, and find them all. Answer key included, no sign-up.</p>
+
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="scene" data-i18n="scene">Scene</label>
+        <select id="scene"></select>
+      </div>
+      <div>
+        <label for="level" data-i18n="level">Difficulty level</label>
+        <select id="level"></select>
+      </div>
+      <div>
+        <label for="show-answer" data-i18n="answer">Answer key</label>
+        <select id="show-answer">
+          <option value="print" selected>Print on second page</option>
+          <option value="hide">Hide</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="generate" type="button" data-i18n="generate">Make a new puzzle</button>
+      <button class="btn ghost" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+    </div>
+    <p class="note" id="status"></p>
+  </div>
+
+  <section class="print-area" id="print-area">
+    <div id="sheet"></div>
+  </section>
+
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want the gentle version?</h2>
+    <p data-i18n="pack-p">Spot the Difference 1 keeps it simple: 3, 5 or 7 big differences
+    for ages 4–8. Or grab the Nuonuo &amp; Ali Christmas Activity Pack, 54 printable pages.</p>
+    <a class="btn" href="spot-difference-generator.html" data-i18n="pack-btn1">Spot the Difference 1</a>
+    <a class="btn ghost" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
+  </div>
+  <div class="play-card no-print">
+    <p data-i18n="play-p">Prefer playing on screen? Try the free online word search game at play.msntyz.com.</p>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a></p>
+</footer>
+<script src="js/spot2.js?v=20261218a"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var LEVEL_LABELS = {
+    en: ['Level 1 — 3 big differences (toddlers)', 'Level 2 — 4 differences',
+      'Level 3 — 5 differences', 'Level 4 — 6 differences', 'Level 5 — 7 differences',
+      'Level 6 — 8 differences', 'Level 7 — 9 sneaky differences',
+      'Level 8 — 10 sneaky differences', 'Level 9 — 12 subtle differences',
+      'Level 10 — 14 subtle differences (adults)',
+      '🔥 Tianzhouyue special — 18 ultra-subtle differences'],
+    zh: ['1级 — 3处大不同（幼儿）', '2级 — 4处不同', '3级 — 5处不同', '4级 — 6处不同',
+      '5级 — 7处不同', '6级 — 8处不同', '7级 — 9处隐蔽不同', '8级 — 10处隐蔽不同',
+      '9级 — 12处细微不同', '10级 — 14处细微不同（成人）',
+      '🔥 田周月专供 — 18处超细微不同']
+  };
+  var TYPE_TEXT = {
+    en: { gone: 'vanished', swap: 'turned into something else', color: 'changed colour',
+      nearcolor: 'changed shade slightly', size: 'changed size', microSize: 'changed size slightly',
+      flip: 'flipped left-to-right', rotate: 'tilted', microRotate: 'tilted slightly',
+      dots: 'gained or lost a dot', stripes: 'gained or lost a stripe', shift: 'moved slightly' },
+    zh: { gone: '不见了', swap: '变成了别的东西', color: '换了颜色',
+      nearcolor: '颜色微微变了', size: '大小变了', microSize: '大小微微变了',
+      flip: '左右翻转了', rotate: '歪了', microRotate: '微微歪了',
+      dots: '圆点多了一个或少了一个', stripes: '条纹多了一条或少了一条', shift: '位置微微挪了' }
+  };
+  var ZONES = {
+    en: ['top-left', 'top', 'top-right', 'left', 'centre', 'right', 'bottom-left', 'bottom', 'bottom-right'],
+    zh: ['左上', '上方', '右上', '左边', '中间', '右边', '左下', '下方', '右下']
+  };
+  var I18N = {
+    en: { h1: 'Spot the Difference 2',
+      lede: 'Eleven difficulty levels: level 1 hides 3 big changes for little kids, each level adds more, smaller and sneakier differences, and the final Tianzhouyue special hides 18 subtle changes in a packed scene. Pick one of 30 scenes and a level, print both pictures, and find them all. Answer key included, no sign-up.',
+      scene: 'Scene', level: 'Difficulty level', answer: 'Answer key',
+      generate: 'Make a new puzzle', print: 'Print / Save as PDF',
+      'pack-h': 'Want the gentle version?',
+      'pack-p': 'Spot the Difference 1 keeps it simple: 3, 5 or 7 big differences for ages 4–8. Or grab the Nuonuo & Ali Christmas Activity Pack, 54 printable pages.',
+      'pack-btn1': 'Spot the Difference 1', 'pack-btn': 'Get the 54-page pack — $7.99',
+      'play-p': 'Prefer playing on screen? Try the free online word search game at play.msntyz.com.',
+      scenes: { market: '🏪 Market street', library: '📚 Library', christmas: '🎄 Christmas room',
+        garden: '🌻 Garden', beach: '🏖️ Beach', farm: '🚜 Farm' },
+      answers: { print: 'Print on second page', hide: 'Hide' },
+      title: function (n, s, lv) { return 'Spot the ' + n + ' differences: ' + s + ' (' + lv + ')'; },
+      pic1: 'Picture 1', pic2: 'Picture 2 — what changed?', answerTitle: 'Answer key',
+      status: function (n, lv) { return 'Ready — ' + lv + ', ' + n + ' differences hidden in picture 2. Print and circle them all.'; }
+    },
+    zh: { h1: '找不同2',
+      lede: '一共11个难度：1级藏3处大不同，幼儿能玩；每升一级，不同处更多、更小、更隐蔽；最后的田周月专供档在密集场景里藏18处超细微不同。从30个场景里选一个、选难度，打印两张图，全部找出来。含答案页，免注册。',
+      scene: '场景', level: '难度等级', answer: '答案页',
+      generate: '生成新题', print: '打印 / 存为 PDF',
+      'pack-h': '想要简单版？',
+      'pack-p': '找不同1只有3、5、7处大不同，适合4–8岁。或者看看《糯糯和阿栗圣诞亲子活动包》，54页可打印。',
+      'pack-btn1': '去找不同1', 'pack-btn': '活动包 $7.99',
+      'play-p': '想在线玩？试试 play.msntyz.com 的免费找词游戏。',
+      scenes: { market: '🏪 集市街道', library: '📚 图书馆', christmas: '🎄 圣诞小屋',
+        garden: '🌻 花园', beach: '🏖️ 海滩', farm: '🚜 农场' },
+      answers: { print: '打印在第二页', hide: '不打印' },
+      title: function (n, s, lv) { return '找不同2：' + s + '，共' + n + '处（' + lv + '）'; },
+      pic1: '图一', pic2: '图二 — 哪里变了？', answerTitle: '答案页',
+      status: function (n, lv) { return '好了 — ' + lv + '，图二藏了' + n + '处不同，打印出来圈出全部。'; }
+    }
+  };
+
+  var lang = 'en';
+  try { if (localStorage.getItem('play-lang') === 'zh') lang = 'zh'; } catch (e) {}
+  var puzzle = null, img = null, imgKey = null, preferredScene = 'market';
+
+  function levelShort(lv) {
+    return lv === 11 ? (lang === 'zh' ? '田周月专供' : 'Tianzhouyue special')
+      : (lang === 'zh' ? lv + '级' : 'Level ' + lv);
+  }
+  function zone(o) {
+    var col = o.x < 36 ? 0 : (o.x > 64 ? 2 : 1);
+    var row = o.y < 36 ? 0 : (o.y > 64 ? 2 : 1);
+    return ZONES[lang][row * 3 + col];
+  }
+
+  function newPuzzle() {
+    var lv = parseInt($('level').value, 10);
+    var scene = $('scene').value;
+    puzzle = Spot2.buildPuzzle(lv, scene, Math.floor(Math.random() * 1e9));
+    if (imgKey !== scene) {
+      imgKey = scene; img = null;
+      var im = new Image();
+      im.onload = function () { img = im; render(); };
+      im.src = Spot2.SCENES[scene].img;
+    }
+    render();
+  }
+
+  function render() {
+    if (!puzzle) return;
+    var t = I18N[lang];
+    var name = Spot2.SCENES[puzzle.scene].name[lang === 'zh' ? 2 : 1];
+    var html = '<div class="spot-wrap"><h2>' +
+      t.title(puzzle.diffs.length, name, levelShort(puzzle.level)) + '</h2>' +
+      '<p class="spot-label">' + t.pic1 + '</p>' +
+      '<div class="spot-pic"><canvas id="pic1" width="1000" height="750"></canvas></div>' +
+      '<p class="spot-label">' + t.pic2 + '</p>' +
+      '<div class="spot-pic"><canvas id="pic2" width="1000" height="750"></canvas></div></div>';
+    if ($('show-answer').value === 'print') {
+      var items = puzzle.diffs.map(function (d) {
+        var shapeName = Spot2.SHAPE_NAMES[d.before.shape][lang === 'zh' ? 1 : 0];
+        return '<li>' + zone(d.before) + (lang === 'zh' ? '的' : ' — the ') + shapeName +
+          (lang === 'zh' ? '' : ' ') + TYPE_TEXT[lang][d.type] + (lang === 'zh' ? '。' : '.') + '</li>';
+      }).join('');
+      html += '<div class="spot-wrap answer-page"><h2>' + t.answerTitle + '</h2>' +
+        '<div class="spot-pic"><canvas id="picA" width="1000" height="750"></canvas></div>' +
+        '<ol class="answer-list">' + items + '</ol></div>';
+    }
+    $('sheet').innerHTML = html;
+    Spot2.drawPicture($('pic1'), img, puzzle, false, false);
+    Spot2.drawPicture($('pic2'), img, puzzle, true, false);
+    if ($('picA')) Spot2.drawPicture($('picA'), img, puzzle, true, true);
+    $('status').textContent = t.status(puzzle.diffs.length, levelShort(puzzle.level));
+  }
+
+  function buildLevelOptions() {
+    var sel = $('level'), cur = sel.value || '5';
+    sel.innerHTML = '';
+    for (var lv = 1; lv <= 11; lv++) {
+      var o = document.createElement('option');
+      o.value = lv; o.textContent = LEVEL_LABELS[lang][lv - 1];
+      sel.appendChild(o);
+    }
+    sel.value = cur;
+  }
+
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    try { localStorage.setItem('play-lang', lang); } catch (e) {}
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    [['show-answer', t.answers]].forEach(function (pair) {
+      var sel = $(pair[0]);
+      for (var i = 0; i < sel.options.length; i++) {
+        sel.options[i].textContent = pair[1][sel.options[i].value];
+      }
+    });
+    var ssel = $('scene'), scur = ssel.value || preferredScene;
+    ssel.innerHTML = '';
+    Object.keys(Spot2.SCENES).forEach(function (k) {
+      var o = document.createElement('option');
+      var nm = Spot2.SCENES[k].name;
+      o.value = k; o.textContent = nm[0] + ' ' + nm[lang === 'zh' ? 2 : 1];
+      ssel.appendChild(o);
+    });
+    ssel.value = Spot2.SCENES[scur] ? scur : 'market';
+    buildLevelOptions();
+    render();
+  }
+
+  ['scene', 'level'].forEach(function (id) { $(id).addEventListener('change', newPuzzle); });
+  $('show-answer').addEventListener('change', render);
+  $('generate').addEventListener('click', newPuzzle);
+  $('print').addEventListener('click', function () { window.print(); });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh'; applyLang();
+  });
+
+  buildLevelOptions();
+  $('level').value = '5';
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('level')) $('level').value = q.get('level');
+    if (q.get('scene') && Spot2.SCENES[q.get('scene')]) preferredScene = q.get('scene');
+    if (q.get('lang') === 'zh' || q.get('lang') === 'en') lang = q.get('lang');
+  } catch (e) {}
+  applyLang();
+  newPuzzle();
+})();
+</script>
+<script src="js/print-texture.js?v=20261217d"></script>
+<script src="js/nav-i18n.js?v=20261218b"></script>
+<script src="js/convert.js?v=20261217e"></script>
+</body>
+</html>
