@@ -416,7 +416,7 @@ renderStreak();
 startDaily();
 }})();
 </script>
-<script src="js/i18n.js"></script>
+<script src="js/i18n.js?v=20261218a"></script>
 <script src="js/site-sound.js?v=20261218a"></script>
 </body>
 </html>
