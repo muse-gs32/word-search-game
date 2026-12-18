@@ -1,4 +1,4 @@
-/* Spot the Difference 2 — 11 difficulty levels.
+/* Spot the Difference 2 (online game) — 11 difficulty levels.
    Level 1-10 plus the ultra-hard "Tianzhouyue special" level.
    Base scenes are AI illustrations; every difference is a code-drawn
    sticker object whose parameters change in a recorded, verifiable way. */
@@ -23,36 +23,36 @@
 
   // 30 scenes. img + [emoji, English name, Chinese name]
   var SCENES = {
-    market:    { img: 'img/spot2/market.jpg',    name: ['🏪', 'Market street', '集市街道'] },
-    library:   { img: 'img/spot2/library.jpg',   name: ['📚', 'Library', '图书馆'] },
-    christmas: { img: 'img/spot/christmas.jpg',  name: ['🎄', 'Christmas room', '圣诞小屋'] },
-    garden:    { img: 'img/spot/garden.jpg',     name: ['🌻', 'Garden', '花园'] },
-    beach:     { img: 'img/spot/beach.jpg',      name: ['🏖️', 'Beach', '海滩'] },
-    farm:      { img: 'img/spot/farm.jpg',       name: ['🚜', 'Farm', '农场'] },
-    zoo:       { img: 'img/spot2/zoo.jpg',       name: ['🦁', 'Zoo', '动物园'] },
-    aquarium:  { img: 'img/spot2/aquarium.jpg',  name: ['🐠', 'Aquarium', '海洋馆'] },
-    space:     { img: 'img/spot2/space.jpg',     name: ['🚀', 'Space station', '太空站'] },
-    school:    { img: 'img/spot2/school.jpg',    name: ['🏫', 'Classroom', '教室'] },
-    kitchen:   { img: 'img/spot2/kitchen.jpg',   name: ['🍳', 'Kitchen', '厨房'] },
-    bakery:    { img: 'img/spot2/bakery.jpg',    name: ['🥐', 'Bakery', '面包房'] },
-    park:      { img: 'img/spot2/park.jpg',      name: ['🌳', 'Park', '公园'] },
-    forest:    { img: 'img/spot2/forest.jpg',    name: ['🦉', 'Forest', '森林'] },
-    snow:      { img: 'img/spot2/snow.jpg',      name: ['⛄', 'Snowy village', '雪山小镇'] },
-    desert:    { img: 'img/spot2/desert.jpg',    name: ['🐪', 'Desert oasis', '沙漠绿洲'] },
-    harbor:    { img: 'img/spot2/harbor.jpg',    name: ['⛵', 'Harbour', '港口'] },
-    train:     { img: 'img/spot2/train.jpg',     name: ['🚂', 'Train station', '火车站'] },
-    airport:   { img: 'img/spot2/airport.jpg',   name: ['✈️', 'Airport', '机场'] },
-    city:      { img: 'img/spot2/city.jpg',      name: ['🏙️', 'City street', '城市街道'] },
-    castle:    { img: 'img/spot2/castle.jpg',    name: ['🏰', 'Castle', '城堡'] },
-    circus:    { img: 'img/spot2/circus.jpg',    name: ['🎪', 'Circus', '马戏团'] },
-    playground:{ img: 'img/spot2/playground.jpg',name: ['🛝', 'Playground', '游乐场'] },
-    camping:   { img: 'img/spot2/camping.jpg',   name: ['🏕️', 'Campsite', '露营地'] },
-    birthday:  { img: 'img/spot2/birthday.jpg',  name: ['🎂', 'Birthday party', '生日派对'] },
-    halloween: { img: 'img/spot2/halloween.jpg', name: ['🎃', 'Halloween', '万圣节'] },
-    spring:    { img: 'img/spot2/spring.jpg',    name: ['🌸', 'Spring picnic', '春日野餐'] },
-    underwater:{ img: 'img/spot2/underwater.jpg',name: ['🐙', 'Under the sea', '海底世界'] },
-    candy:     { img: 'img/spot2/candy.jpg',     name: ['🍭', 'Candy house', '糖果屋'] },
-    workshop:  { img: 'img/spot2/workshop.jpg',  name: ['🧸', 'Toy workshop', '玩具工坊'] }
+    market:    { img: '../printable/img/spot2/market.jpg',    name: ['🏪', 'Market street', '集市街道'] },
+    library:   { img: '../printable/img/spot2/library.jpg',   name: ['📚', 'Library', '图书馆'] },
+    christmas: { img: '../printable/img/spot/christmas.jpg',  name: ['🎄', 'Christmas room', '圣诞小屋'] },
+    garden:    { img: '../printable/img/spot/garden.jpg',     name: ['🌻', 'Garden', '花园'] },
+    beach:     { img: '../printable/img/spot/beach.jpg',      name: ['🏖️', 'Beach', '海滩'] },
+    farm:      { img: '../printable/img/spot/farm.jpg',       name: ['🚜', 'Farm', '农场'] },
+    zoo:       { img: '../printable/img/spot2/zoo.jpg',       name: ['🦁', 'Zoo', '动物园'] },
+    aquarium:  { img: '../printable/img/spot2/aquarium.jpg',  name: ['🐠', 'Aquarium', '海洋馆'] },
+    space:     { img: '../printable/img/spot2/space.jpg',     name: ['🚀', 'Space station', '太空站'] },
+    school:    { img: '../printable/img/spot2/school.jpg',    name: ['🏫', 'Classroom', '教室'] },
+    kitchen:   { img: '../printable/img/spot2/kitchen.jpg',   name: ['🍳', 'Kitchen', '厨房'] },
+    bakery:    { img: '../printable/img/spot2/bakery.jpg',    name: ['🥐', 'Bakery', '面包房'] },
+    park:      { img: '../printable/img/spot2/park.jpg',      name: ['🌳', 'Park', '公园'] },
+    forest:    { img: '../printable/img/spot2/forest.jpg',    name: ['🦉', 'Forest', '森林'] },
+    snow:      { img: '../printable/img/spot2/snow.jpg',      name: ['⛄', 'Snowy village', '雪山小镇'] },
+    desert:    { img: '../printable/img/spot2/desert.jpg',    name: ['🐪', 'Desert oasis', '沙漠绿洲'] },
+    harbor:    { img: '../printable/img/spot2/harbor.jpg',    name: ['⛵', 'Harbour', '港口'] },
+    train:     { img: '../printable/img/spot2/train.jpg',     name: ['🚂', 'Train station', '火车站'] },
+    airport:   { img: '../printable/img/spot2/airport.jpg',   name: ['✈️', 'Airport', '机场'] },
+    city:      { img: '../printable/img/spot2/city.jpg',      name: ['🏙️', 'City street', '城市街道'] },
+    castle:    { img: '../printable/img/spot2/castle.jpg',    name: ['🏰', 'Castle', '城堡'] },
+    circus:    { img: '../printable/img/spot2/circus.jpg',    name: ['🎪', 'Circus', '马戏团'] },
+    playground:{ img: '../printable/img/spot2/playground.jpg',name: ['🛝', 'Playground', '游乐场'] },
+    camping:   { img: '../printable/img/spot2/camping.jpg',   name: ['🏕️', 'Campsite', '露营地'] },
+    birthday:  { img: '../printable/img/spot2/birthday.jpg',  name: ['🎂', 'Birthday party', '生日派对'] },
+    halloween: { img: '../printable/img/spot2/halloween.jpg', name: ['🎃', 'Halloween', '万圣节'] },
+    spring:    { img: '../printable/img/spot2/spring.jpg',    name: ['🌸', 'Spring picnic', '春日野餐'] },
+    underwater:{ img: '../printable/img/spot2/underwater.jpg',name: ['🐙', 'Under the sea', '海底世界'] },
+    candy:     { img: '../printable/img/spot2/candy.jpg',     name: ['🍭', 'Candy house', '糖果屋'] },
+    workshop:  { img: '../printable/img/spot2/workshop.jpg',  name: ['🧸', 'Toy workshop', '玩具工坊'] }
   };
 
   var SHAPES = ['balloon', 'star', 'flower', 'butterfly', 'ball', 'gift',
@@ -131,9 +131,14 @@
     var order = shuffle(rng, objects.map(function (_, i) { return i; }));
     var typeCycle = shuffle(rng, cfg.types);
     var diffs = [];
+    /* shapes that look identical flipped (until dot/stripe decoration
+       switches on at level 7, which breaks the symmetry) */
+    var SYMMETRIC = { star: 1, flower: 1, ball: 1, gift: 1, mushroom: 1,
+      heart: 1, kite: 1, cupcake: 1, sun: 1, butterfly: 1 };
     for (var k = 0; k < cfg.diffs; k++) {
       var idx = order[k];
       var type = typeCycle[k % typeCycle.length];
+      if (type === 'flip' && level < 7 && SYMMETRIC[objects[idx].shape]) type = 'rotate';
       var before = Object.assign({}, objects[idx]);
       var after = Object.assign({}, before);
       if (type === 'gone') after.gone = true;
@@ -323,6 +328,8 @@
     });
     if (rings) {
       puzzle.diffs.forEach(function (d) {
+        if (rings !== true && !(rings.indexOf ? rings.indexOf(d.index) !== -1
+            : rings.has && rings.has(d.index))) return;
         var o = d.after.gone ? d.before : d.after;
         var x = o.x / 100 * W, y = o.y / 100 * H, r = puzzle.size * 1.45;
         ctx.beginPath(); ctx.arc(x, y, r, 0, 7);

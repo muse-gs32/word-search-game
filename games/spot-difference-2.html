@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the Difference 2 Online — 11 Levels, 30 Scenes, Free Game</title>
+<meta name="description" content="Play Spot the Difference 2 online free: 30 scenes from market and library to space station and candy house, 11 difficulty levels from 3 big differences for toddlers to the ultra-hard Tianzhouyue special with 18 subtle changes. Tap each difference, no sign-up.">
+<link rel="canonical" href="https://play.msntyz.com/games/spot-difference-2.html">
+<meta property="og:title" content="Spot the Difference 2 Online — 11 Levels, 30 Scenes">
+<meta property="og:description" content="From toddler-easy to the ultra-hard Tianzhouyue special: 11 levels of spot-the-difference, played online.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/games/spot-difference-2.html">
+<meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../printable/css/style.css?v=20261217e">
+<link rel="stylesheet" href="css/games.css?v=20261217a">
+<style>
+.spot2-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media (max-width:640px){.spot2-pair{grid-template-columns:1fr}}
+.spot2-pic{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);
+  cursor:pointer;touch-action:manipulation;background:#f3e9d2;line-height:0}
+.spot2-pic canvas{display:block;width:100%;height:auto}
+.spot2-miss{position:absolute;transform:translate(-50%,-50%);color:#e63946;font-weight:bold;
+  font-size:24px;pointer-events:none;line-height:1;text-shadow:0 0 4px #fff}
+h1,h2{font-family:Georgia,'Times New Roman',serif}
+[hidden]{display:none!important}
+.status-line{position:sticky;top:8px;z-index:40;background:var(--paper);
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#lang-toggle,#site-sound-btn{transition:transform .25s ease}
+body.pics-in-view #lang-toggle,body.pics-in-view #site-sound-btn{transform:translateY(-84px)}
+@media (max-width:640px){.game-card{padding:12px 8px}}
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}
+</style><nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="../games/">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="../about.html">About</a></nav>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./" data-i18n="brand">Puzzle Games</a>
+  <nav>
+    <a href="./" data-i18n="nav-hall">Games Hall</a>
+    <a href="sudoku.html" data-i18n="nav-sudoku">Sudoku</a>
+    <a href="maze.html" data-i18n="nav-maze">Maze</a>
+    <a href="spot-difference.html" data-i18n="nav-spot">Spot the Difference</a>
+    <a href="spot-difference-2.html" data-i18n="nav-spot2">Spot the Difference 2</a>
+    <a href="color-by-number.html" data-i18n="nav-color">Color by Number</a>
+    <a href="word-scramble.html" data-i18n="nav-scramble">Word Scramble</a>
+    <a href="../" data-i18n="nav-wordsearch">Word Search</a>
+    <a href="../printable/" data-i18n="nav-printable">Printables</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
+  <h1 data-i18n="h1">Spot the Difference 2</h1>
+  <p class="lede" data-i18n="lede">Eleven difficulty levels and 30 scenes, played right here: level 1 hides 3 big changes for little kids, each level adds more, smaller and sneakier differences, and the final Tianzhouyue special (the hardest) hides 18 subtle changes. Tap each difference — on either picture — and find them all. Wrong taps count as misses!</p>
+  <div class="streak-bar" id="streak" aria-live="polite"></div>
+
+  <div class="game-controls">
+    <label for="scene" data-i18n="scene">Scene</label>
+    <select id="scene"></select>
+    <label for="level" data-i18n="level">Difficulty level</label>
+    <select id="level"></select>
+    <button class="btn" id="dailyBtn" type="button" data-i18n="daily">📅 Daily challenge</button>
+    <button class="btn secondary" id="newBtn" type="button" data-i18n="newgame">New game</button>
+  </div>
+  <p class="mode-line" id="modeLine"></p>
+
+  <section class="game-card">
+    <div class="status-line">
+      <span id="timer">⏱ 0:00</span>
+      <span><span data-i18n="found">Found</span>: <b id="found">0/0</b></span>
+      <span><span data-i18n="misses">Misses</span>: <b id="misses">0</b></span>
+      <button class="btn ghost" id="hintBtn" type="button" data-i18n="hint">💡 Hint</button>
+    </div>
+    <div class="spot2-pair" id="pair">
+      <div>
+        <p class="note" data-i18n="pic1">Picture 1</p>
+        <div class="spot2-pic" id="picWrap1"><canvas id="pic1" width="1000" height="750"></canvas></div>
+      </div>
+      <div>
+        <p class="note" data-i18n="pic2">Picture 2 — what changed?</p>
+        <div class="spot2-pic" id="picWrap2"><canvas id="pic2" width="1000" height="750"></canvas></div>
+      </div>
+    </div>
+    <p class="note" id="lastFound" aria-live="polite"></p>
+    <div class="win-box" id="winBox" hidden>
+      <h2 data-i18n="win">🎉 You did it!</h2>
+      <p id="winText"></p>
+      <button class="btn" id="nextBtn" type="button" data-i18n="next">Next level →</button>
+      <button class="btn secondary" id="againBtn" type="button" data-i18n="newgame">New game</button>
+      <button class="btn ghost" id="shareBtn" type="button" data-i18n="share">Share result</button>
+    </div>
+  </section>
+
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+  <div class="play-card">
+    <p data-i18n-html="gentle-p">Want the gentle version? <a href="spot-difference.html">Spot the Difference 1</a> keeps it simple: 3, 5 or 7 big differences for ages 4–8.</p>
+  </div>
+  <div class="pack-card">
+    <h2 data-i18n="pack-h">Activities for the kids, too</h2>
+    <p data-i18n-html="pack-p">The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> has 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $7.99</a>
+  </div>
+</main>
+<footer class="site">
+  <p><span data-i18n="footer-line">Free mini games · Printables at</span>
+  <a href="../printable/">play.msntyz.com/printable</a></p>
+</footer>
+<script src="js/games-common.js?v=20261218b"></script>
+<script src="js/spot2.js?v=20261218b"></script>
+<script>
+window.I18N = Games.mergeI18N({
+  en: {
+    h1: 'Spot the Difference 2',
+    lede: 'Eleven difficulty levels and 30 scenes, played right here: level 1 hides 3 big changes for little kids, each level adds more, smaller and sneakier differences, and the final Tianzhouyue special (the hardest) hides 18 subtle changes. Tap each difference — on either picture — and find them all. Wrong taps count as misses!',
+    scene: 'Scene', level: 'Difficulty level',
+    found: 'Found', misses: 'Misses', hint: '💡 Hint (counts as a miss)', next: 'Next level →',
+    pic1: 'Picture 1', pic2: 'Picture 2 — what changed?',
+    'gentle-p': 'Want the gentle version? <a href="spot-difference.html">Spot the Difference 1</a> keeps it simple: 3, 5 or 7 big differences for ages 4–8.',
+    'share-text': 'I found all {n} differences in Spot the Difference 2 ({level}) in {time}! Play online:'
+  },
+  zh: {
+    h1: '找不同2',
+    lede: '11档难度、30个场景，直接在线玩：1级藏3处大不同，幼儿能玩；每升一级，不同处更多、更小、更隐蔽；最后的田周月专供档藏18处超细微不同。点出每处不同——点哪张图都行——全部找出来。点错算一次失误！',
+    scene: '场景', level: '难度等级',
+    found: '已找到', misses: '失误', hint: '💡 提示（算一次失误）', next: '下一级 →',
+    pic1: '图一', pic2: '图二 — 哪里变了？',
+    'gentle-p': '想要简单版？<a href="spot-difference.html">找不同1</a>只有3、5、7处大不同，适合4–8岁。',
+    'share-text': '我找出了找不同2（{level}）全部 {n} 处不同，用时 {time}！在线玩：'
+  }
+});
+/* ?lang=zh / ?lang=en deep links (e.g. the Tianzhouyue special) */
+try {
+  var qLang = new URLSearchParams(location.search).get('lang');
+  if (qLang === 'zh' || qLang === 'en') localStorage.setItem('play-lang', qLang);
+} catch (e) {}
+</script>
+<script src="../printable/js/i18n.js?v=20261217d"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var LEVEL_LABELS = {
+    en: ['Level 1 — 3 big differences (toddlers)', 'Level 2 — 4 differences',
+      'Level 3 — 5 differences', 'Level 4 — 6 differences', 'Level 5 — 7 differences',
+      'Level 6 — 8 differences', 'Level 7 — 9 sneaky differences',
+      'Level 8 — 10 sneaky differences', 'Level 9 — 12 subtle differences',
+      'Level 10 — 14 subtle differences (adults)',
+      '🔥 Tianzhouyue special — 18 ultra-subtle differences'],
+    zh: ['1级 — 3处大不同（幼儿）', '2级 — 4处不同', '3级 — 5处不同', '4级 — 6处不同',
+      '5级 — 7处不同', '6级 — 8处不同', '7级 — 9处隐蔽不同', '8级 — 10处隐蔽不同',
+      '9级 — 12处细微不同', '10级 — 14处细微不同（成人）',
+      '🔥 田周月专供 — 18处超细微不同']
+  };
+  var TYPE_TEXT = {
+    en: { gone: 'vanished', swap: 'turned into something else', color: 'changed colour',
+      nearcolor: 'changed shade slightly', size: 'changed size', microSize: 'changed size slightly',
+      flip: 'flipped left-to-right', rotate: 'tilted', microRotate: 'tilted slightly',
+      dots: 'gained or lost a dot', stripes: 'gained or lost a stripe', shift: 'moved slightly' },
+    zh: { gone: '不见了', swap: '变成了别的东西', color: '换了颜色',
+      nearcolor: '颜色微微变了', size: '大小变了', microSize: '大小微微变了',
+      flip: '左右翻转了', rotate: '歪了', microRotate: '微微歪了',
+      dots: '圆点多了一个或少了一个', stripes: '条纹多了一条或少了一条', shift: '位置微微挪了' }
+  };
+  var ZONES = {
+    en: ['top-left', 'top', 'top-right', 'left', 'centre', 'right', 'bottom-left', 'bottom', 'bottom-right'],
+    zh: ['左上', '上方', '右上', '左边', '中间', '右边', '左下', '下方', '右下']
+  };
+  var SCENE_KEYS = Object.keys(Spot2.SCENES);
+  var puzzle = null, img = null, imgKey = null;
+  var found = {}, misses = 0, won = false, isDaily = false;
+  var timer = Games.makeTimer($('timer'));
+
+  function lang() { return pageLang() === 'zh' ? 'zh' : 'en'; }
+  function levelShort(lv) {
+    return lv === 11 ? (lang() === 'zh' ? '田周月专供' : 'Tianzhouyue special')
+      : (lang() === 'zh' ? lv + '级' : 'Level ' + lv);
+  }
+  function zone(o) {
+    var col = o.x < 36 ? 0 : (o.x > 64 ? 2 : 1);
+    var row = o.y < 36 ? 0 : (o.y > 64 ? 2 : 1);
+    return ZONES[lang()][row * 3 + col];
+  }
+  function describe(d) {
+    var shapeName = Spot2.SHAPE_NAMES[d.before.shape][lang() === 'zh' ? 1 : 0];
+    return lang() === 'zh'
+      ? zone(d.before) + '的' + shapeName + TYPE_TEXT.zh[d.type] + '。'
+      : 'The ' + shapeName + ' at the ' + zone(d.before) + ' ' + TYPE_TEXT.en[d.type] + '.';
+  }
+
+  /* soft ding on a find, silent when the site sound toggle is off */
+  var dingCtx = null;
+  function ding() {
+    if (window.SiteSound && !SiteSound.isOn()) return;
+    try {
+      dingCtx = dingCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (dingCtx.state === 'suspended') dingCtx.resume();
+      [880, 1318.5].forEach(function (f, i) {
+        var t0 = dingCtx.currentTime + i * 0.09;
+        var o = dingCtx.createOscillator(), g = dingCtx.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.12, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
+        o.connect(g); g.connect(dingCtx.destination);
+        o.start(t0); o.stop(t0 + 0.4);
+      });
+    } catch (e) {}
+  }
+
+  function buildOptions() {
+    var ssel = $('scene'), scur = ssel.value || 'market';
+    ssel.innerHTML = '';
+    SCENE_KEYS.forEach(function (k) {
+      var o = document.createElement('option');
+      var nm = Spot2.SCENES[k].name;
+      o.value = k; o.textContent = nm[0] + ' ' + nm[lang() === 'zh' ? 2 : 1];
+      ssel.appendChild(o);
+    });
+    ssel.value = Spot2.SCENES[scur] ? scur : 'market';
+    var lsel = $('level'), lcur = lsel.value || '5';
+    lsel.innerHTML = '';
+    for (var lv = 1; lv <= 11; lv++) {
+      var o2 = document.createElement('option');
+      o2.value = lv; o2.textContent = LEVEL_LABELS[lang()][lv - 1];
+      lsel.appendChild(o2);
+    }
+    lsel.value = lcur;
+  }
+
+  function renderMode() {
+    $('modeLine').textContent = isDaily
+      ? Games.fill(t('daily-mode'), { date: Games.dateKey(), level: levelShort(puzzle.level) })
+      : t('free-mode') + ' · ' + levelShort(puzzle.level) + ' · ' +
+        Spot2.SCENES[puzzle.scene].name[lang() === 'zh' ? 2 : 1];
+    Games.renderStreak($('streak'), 'spot2');
+  }
+  function render() {
+    if (!puzzle) return;
+    var rings = Object.keys(found).map(Number);
+    Spot2.drawPicture($('pic1'), img, puzzle, false, rings);
+    Spot2.drawPicture($('pic2'), img, puzzle, true, rings);
+    $('found').textContent = rings.length + '/' + puzzle.diffs.length;
+    $('misses').textContent = misses;
+  }
+
+  function start(seed, daily) {
+    var lv = parseInt($('level').value, 10) || 5;
+    var scene = $('scene').value || 'market';
+    puzzle = Spot2.buildPuzzle(lv, scene, seed >>> 0);
+    isDaily = !!daily; won = false; misses = 0; found = {};
+    $('winBox').hidden = true;
+    $('lastFound').textContent = '';
+    if (imgKey !== scene) {
+      imgKey = scene; img = null;
+      var im = new Image();
+      im.onload = function () { if (imgKey === scene) { img = im; render(); } };
+      im.src = Spot2.SCENES[scene].img;
+    }
+    renderMode(); render(); timer.start();
+  }
+  function newFree() {
+    try {
+      localStorage.setItem('spot2-level', $('level').value);
+      localStorage.setItem('spot2-scene', $('scene').value);
+    } catch (e) {}
+    start(Math.floor(Math.random() * 1e9), false);
+  }
+  /* keep the fixed language/sound buttons from covering the pictures */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      document.body.classList.toggle('pics-in-view', entries[0].isIntersecting);
+    }, { rootMargin: '-70px 0px 0px 0px' }).observe($('pair'));
+  }
+
+  function win() {
+    won = true;
+    var sec = Math.round(timer.stop());
+    var best = Games.bestTime('spot2', 'lv' + puzzle.level, sec);
+    if (isDaily) Games.recordDaily('spot2');
+    $('winText').textContent = Games.fill(t('win-time'), { time: Games.fmtTime(sec) }) +
+      (best.isNew ? t('new-best') : '');
+    $('nextBtn').hidden = puzzle.level >= 11;
+    $('winBox').hidden = false;
+    $('winBox').dataset.share = Games.fill(t('share-text'), {
+      level: levelShort(puzzle.level), time: Games.fmtTime(sec), n: puzzle.diffs.length
+    });
+    Games.celebrate(); renderMode();
+  }
+  function markFound(d, viaHint) {
+    found[d.index] = 1;
+    $('lastFound').textContent = (viaHint ? '💡 ' : '✓ ') + describe(d);
+    render();
+    if (Object.keys(found).length === puzzle.diffs.length) win();
+  }
+
+  function tap(e) {
+    if (won || !puzzle) return;
+    var wrap = e.currentTarget;
+    var rect = wrap.getBoundingClientRect();
+    var x = (e.clientX - rect.left) / rect.width * 100;
+    var y = (e.clientY - rect.top) / rect.height * 100;
+    /* hit radius ~1.6 object radii, in canvas px (1000x750) */
+    var radius = puzzle.size * 1.6;
+    var hit = null, bestDist = Infinity, refound = false;
+    puzzle.diffs.forEach(function (d) {
+      if (found[d.index]) {
+        var fo = d.after.gone ? d.before : d.after;
+        if (Math.hypot((x - fo.x) / 100 * 1000, (y - fo.y) / 100 * 750) < radius) refound = true;
+        return;
+      }
+      var o = d.after.gone ? d.before : d.after;
+      var dx = (x - o.x) / 100 * 1000, dy = (y - o.y) / 100 * 750;
+      var dist = Math.hypot(dx, dy);
+      if (dist < radius && dist < bestDist) { hit = d; bestDist = dist; }
+    });
+    if (hit) { ding(); markFound(hit, false); return; }
+    if (refound) return;  /* tapping an already-found ring is not a miss */
+    misses++; Games.buzz(50);
+    var miss = document.createElement('span');
+    miss.className = 'spot2-miss'; miss.textContent = '✗';
+    miss.style.left = x + '%'; miss.style.top = y + '%';
+    wrap.appendChild(miss);
+    wrap.classList.remove('shake'); void wrap.offsetWidth; wrap.classList.add('shake');
+    $('misses').textContent = misses;
+    setTimeout(function () { miss.remove(); }, 700);
+  }
+  $('picWrap1').addEventListener('click', tap);
+  $('picWrap2').addEventListener('click', tap);
+
+  $('hintBtn').addEventListener('click', function () {
+    if (won || !puzzle) return;
+    var left = puzzle.diffs.filter(function (d) { return !found[d.index]; });
+    if (!left.length) return;
+    misses++;
+    markFound(left[Math.floor(Math.random() * left.length)], true);
+  });
+  $('dailyBtn').addEventListener('click', function () {
+    var day = new Date().getDay();
+    var lv = (day === 1 || day === 2) ? 3 : (day === 3 || day === 4) ? 5 : 8;
+    var scene = SCENE_KEYS[Games.hashSeed(Games.dailySeed('spot2-scene')) % SCENE_KEYS.length];
+    $('level').value = String(lv);
+    $('scene').value = scene;
+    start(Games.hashSeed(Games.dailySeed('spot2')), true);
+  });
+  $('newBtn').addEventListener('click', newFree);
+  $('againBtn').addEventListener('click', newFree);
+  $('nextBtn').addEventListener('click', function () {
+    if (puzzle.level < 11) { $('level').value = String(puzzle.level + 1); newFree(); }
+  });
+  $('scene').addEventListener('change', newFree);
+  $('level').addEventListener('change', newFree);
+  $('shareBtn').addEventListener('click', function () {
+    Games.share($('winBox').dataset.share || '', function () { $('winText').textContent = t('copied'); });
+  });
+  document.addEventListener('langchange', function () {
+    buildOptions();
+    if (puzzle) { renderMode(); render(); }
+  });
+
+  /* small handle for automated QA */
+  window.Spot2Game = {
+    state: function () {
+      return { level: puzzle && puzzle.level, scene: puzzle && puzzle.scene,
+        total: puzzle ? puzzle.diffs.length : 0,
+        found: Object.keys(found).length, misses: misses, won: won,
+        diffs: puzzle ? puzzle.diffs.map(function (d) {
+          var o = d.after.gone ? d.before : d.after;
+          return { index: d.index, x: o.x, y: o.y, type: d.type };
+        }) : [] };
+    }
+  };
+
+  buildOptions();
+  $('level').value = '3';
+  try {
+    var savedLv = parseInt(localStorage.getItem('spot2-level'), 10);
+    if (savedLv >= 1 && savedLv <= 11) $('level').value = String(savedLv);
+    var savedScene = localStorage.getItem('spot2-scene');
+    if (savedScene && Spot2.SCENES[savedScene]) $('scene').value = savedScene;
+  } catch (e) {}
+  try {
+    var q = new URLSearchParams(location.search);
+    var qlv = parseInt(q.get('level'), 10);
+    if (qlv >= 1 && qlv <= 11) $('level').value = String(qlv);
+    if (q.get('scene') && Spot2.SCENES[q.get('scene')]) $('scene').value = q.get('scene');
+  } catch (e) {}
+  newFree();
+})();
+</script>
+<script src="../js/site-sound.js?v=20261218a"></script>
+</body>
+</html>

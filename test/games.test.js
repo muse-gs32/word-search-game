@@ -46,6 +46,7 @@ const pages = {
   'sudoku.html': '../printable/sudoku-generator.html',
   'maze.html': '../printable/maze-generator.html',
   'spot-difference.html': '../printable/spot-difference-generator.html',
+  'spot-difference-2.html': '../printable/',
   'color-by-number.html': '../printable/color-by-number-generator.html',
   'word-scramble.html': '../printable/word-scramble-generator.html'
 };

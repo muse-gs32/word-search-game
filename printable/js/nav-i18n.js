@@ -11,7 +11,7 @@
     'word-scramble-generator.html': ['Word Scramble', '单词乱序'],
     'scavenger-hunt-generator.html': ['Treasure Hunt', '寻宝'],
     'party-invitation-generator.html': ['Invitations', '邀请卡'],
-    'color-by-number-generator.html': ['Color by Number', '按数字涂色'],
+    'color-by-number-generator.html': ['Color by Sums', '按算式涂色'],
     'lunchbox-notes-generator.html': ['Lunchbox Notes', '午餐盒纸条'],
     'spot-difference-generator.html': ['Spot the Difference', '找不同'],
     'math-worksheet-generator.html': ['Math Worksheets', '四则运算'],
