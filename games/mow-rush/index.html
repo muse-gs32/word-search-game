@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Mow Rush — 30 Lawns + Hell Lawn</title><meta name="description" content="Drag the mower, clear 30 lawns, then survive the Hell Lawn. Free browser game."><meta property="og:title" content="Mow Rush"><meta property="og:image" content="img/mow-cover-20261219.jpg">
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100dvh;overflow:hidden;background:linear-gradient(rgba(10,40,24,.55),rgba(10,40,24,.78)),url(img/mow-bg-20261219.jpg) center/cover fixed,#1b4332;font-family:system-ui,sans-serif;color:#fff;touch-action:none;overscroll-behavior:none}
+#wrap{height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+@media (orientation:landscape){#wrap{max-width:min(520px,58dvh)}}
+header{padding:10px 14px 6px;display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:8px}
+#hud{display:flex;gap:8px;padding:0 12px 8px;font-size:14px;flex-wrap:wrap}
+.pill{background:rgba(10,40,24,.55);border:1px solid #ffffff33;border-radius:999px;padding:5px 10px}
+#bar{height:10px;background:#0006;border-radius:99px;margin:0 12px 8px;overflow:hidden}#fill{height:100%;width:100%;background:linear-gradient(90deg,#ffd60a,#80ed99);transition:width .2s}
+#game{flex:1;position:relative;margin:0 10px 10px;border-radius:18px;overflow:hidden;background:#40916c;box-shadow:0 8px 30px #0008}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.82) 75%),url(img/mow-bg-20261219.jpg) center/cover;text-align:center;padding:18px;gap:10px;overflow-y:auto}
+#overlay h1{margin:6px 0 0;font-size:32px}#overlay p{margin:0;line-height:1.55;color:#d8f3dc}
+button{background:linear-gradient(180deg,#ffe45e,#ffd60a);box-shadow:0 6px 18px #0007;color:#222;border:0;border-radius:999px;padding:12px 22px;font-size:17px;font-weight:800;cursor:pointer;min-height:44px}
+button.sec{background:#fff;font-size:15px;padding:10px 16px}
+button.hell{background:linear-gradient(180deg,#ff8a5c,#e63946);color:#fff}
+button:disabled{opacity:.45}
+.choices{display:flex;flex-direction:column;gap:9px;width:100%;max-width:340px}.choices button{background:#fff;font-size:15px}.choices button.primary{background:linear-gradient(180deg,#ffe45e,#ffd60a);font-size:17px}
+#hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#000c;padding:8px 16px;border-radius:999px;font-weight:800;z-index:3;white-space:nowrap;display:none}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;width:100%;max-width:360px}
+#grid button{padding:8px 2px;min-height:46px;font-size:14px;border-radius:12px;background:#ffffffdd}
+#grid button.lock{background:#ffffff55;color:#ddd}
+#grid button.hellb{background:linear-gradient(180deg,#ff8a5c,#e63946);color:#fff;grid-column:span 5}
+#toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#000c;padding:7px 14px;border-radius:999px;font-weight:800;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap;z-index:3}
+.small{font-size:13px;opacity:.9}
+</style></head><body><a href="../" style="position:fixed;left:10px;top:10px;z-index:9999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">← Games Hall 游戏大厅</a><div id="wrap">
+<header><span>🌿 Mow Rush</span><button id="home" aria-label="pause and menu" style="padding:10px 12px;font-size:15px;min-height:44px;background:#fff">🏠 Menu</button><button id="mute" aria-label="sound" style="padding:10px 12px;font-size:15px;min-height:44px;background:#fff">🔇</button><span id="level">Level 1</span></header>
+<div id="hud"><span class="pill">Mowed <b id="pct">0%</b></span><span class="pill">⭐ <b id="score">0</b></span><span class="pill">Combo <b id="combo">0</b></span><span class="pill">🪙 <b id="coins">0</b></span><span class="pill">🔋 <b id="batsec">60s</b></span></div>
+<div id="bar"><div id="fill"></div></div>
+<div id="game"><canvas id="c"></canvas><div id="toast"></div><div id="hint">👆 Drag to mow — avoid 🌸</div><div id="overlay"></div></div></div>
+<script>
+'use strict';
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),ov=document.getElementById('overlay'),toastEl=document.getElementById('toast');
+const SCENES=['Backyard','Park','Football Field','Rooftop Garden','Maze Lawn','Castle Estate'];
+const PRICES=[50,120,300,700,1500];
+const SHOP=[['wide','🔪 Wider blade (+width)'],['speed','🚀 Faster mower (+speed)'],['battery','🔋 Bigger battery (+4s)'],['bonus','✨ Better bonuses (+25%)']];
+// save v2 with migration from v1 keys
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let S;try{S=JSON.parse(lsGet('mowSave2')||'null')}catch(e){S=null}
+const DEF={v:2,coins:0,unlocked:1,stars:{},best:{},shop:{wide:0,speed:0,battery:0,bonus:0},fails:{},hellBest:0,hellClear:0};if(S){S=Object.assign({},DEF,S,{shop:Object.assign({},DEF.shop,S.shop||{})});['stars','best','fails'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});if(!(S.coins>=0))S.coins=0;if(!(S.unlocked>=1))S.unlocked=1}
+if(!S){S={v:2,coins:+(lsGet('mowCoins')||0),unlocked:Math.max(1,(+(lsGet('mowLevel')||0))+1),stars:{},best:{},shop:{wide:0,speed:0,battery:0,bonus:0},fails:{},hellBest:0,hellClear:0}}
+function save(){lsSet('mowSave2',JSON.stringify(S))}
+const qs=new URLSearchParams(location.search);
+const challenge=qs.get('challenge'),challengeScore=qs.get('score')===null?null:+qs.get('score'),challengeSeed=+(qs.get('seed')||1);
+let W,H,cols,rows,cell,grass,flowers,slowSet,golden,mole,mower,target,sprinklers=[];
+let uiState='home';let tallCool=new Map(),tallWait=new Set(),failCounted=false,tallToasted=false,paidGain=0;let playing=false,mode='level',level=0,score=0,combo=0,battery=60,maxBat=60,cut=0,total=1,lastCut=0,particles=[],audio,revived=false,hitFlower=false,touchedFlower=false,regrowT=0,hintStep=0,seedBase=1;
+function levelCfg(i){
+ const seg=Math.floor(i/5),inSeg=i%5;
+ return{scene:SCENES[seg],bat:[42,45,48,52,55,58][seg]+(i===29?22:0),target:i<5?.85+inSeg*.0125:(seg>=4?.92+(i===29?.03:0):.90),
+  flowers:2+seg+(inSeg>2?1:0),slow:seg>=1?4+(seg-1)*4+inSeg*2:0,tall:seg>=2?Math.min(.4,.15+(seg-2)*.06+inSeg*.02):0,regrow:seg>=3?Math.max(4,8-(seg-3)*1.2-inSeg*.3):0,sprink:seg>=4?(seg>=5||inSeg>2?2:1):0,
+  combo:i>=25};
+}
+function hellCfg(){return{scene:'🔥 Hell Lawn',bat:40,target:.95,flowers:10,slow:16,tall:.4,regrow:3.5,sprink:2,combo:true}}
+function resize(){const r=cv.parentElement.getBoundingClientRect();const dpr=Math.min(2,devicePixelRatio||1);W=cv.width=r.width*dpr;H=cv.height=r.height*dpr;cell=Math.floor(Math.min(W/14,H/20));cols=Math.floor(W/cell);rows=Math.floor(H/cell)}
+addEventListener('resize',()=>{if(grass&&uiState==='home'){setup();draw();showHome()}});
+function toast(t){toastEl.textContent=t;toastEl.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.style.opacity=0,1300)}
+let muted=lsGet('mowMute')==='1';function paintMute(){document.getElementById('mute').textContent=muted?'🔇 Sound':'🔊 Sound'}
+function beep(f,d=.07,type='sine',g=.05){if(muted)return;try{audio=audio||new(window.AudioContext||webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),v=audio.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,audio.currentTime);v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(v).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+let lastRustle=0;function rustle(){if(muted||performance.now()-lastRustle<90)return;lastRustle=performance.now();try{audio=audio||new(window.AudioContext||webkitAudioContext)();const len=audio.sampleRate*.08,buf=audio.createBuffer(1,len,audio.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=1800;g.gain.value=.05;src.connect(f).connect(g).connect(audio.destination);src.start()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&audio)audio.suspend();else if(audio&&!muted)audio.resume()});
+function setup(){
+ resize();const cfg=mode==='hell'?hellCfg():levelCfg(level);
+ grass=new Uint8Array(cols*rows).fill(1);flowers=new Set();slowSet=new Set();cut=0;score=0;combo=0;particles=[];revived=false;paidGain=0;tallCool=new Map();tallWait=new Set();tallToasted=false;touchedFlower=false;hitFlower=false;regrowT=0;hintStep=0;
+ maxBat=battery=cfg.bat+S.shop.battery*4;lastCut=performance.now();
+ let seed=(mode==='hell'?99991:level*97+13)+seedBase*7919;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ const cx=Math.floor(cols/2),cy=rows-2;
+ for(let i=0;i<cfg.flowers;i++){const fx=1+Math.floor(rnd()*(cols-4)),fy=1+Math.floor(rnd()*(rows-5)),fw=2+(rnd()<.4?1:0),fh=2;
+  for(let y=fy;y<Math.min(rows-1,fy+fh);y++)for(let x=fx;x<Math.min(cols-1,fx+fw);x++)if(Math.abs(x-cx)+Math.abs(y-cy)>3)flowers.add(y*cols+x)}
+ flowers.forEach(i=>grass[i]=0);
+ let guard=0;while(slowSet.size<cfg.slow&&guard++<500){const i=Math.floor(rnd()*cols*rows);if(grass[i])slowSet.add(i)}
+ if(cfg.tall>0){for(let i=0;i<grass.length;i++)if(grass[i]&&rnd()<cfg.tall)grass[i]=2}
+ total=0;for(let i=0;i<grass.length;i++)if(grass[i])total++;
+ sprinklers=[];for(let i=0;i<cfg.sprink;i++)sprinklers.push({x:cell*(2+rnd()*(cols-4)),y:cell*(2+rnd()*(rows-6)),ph:rnd()*6.28,cool:0});
+ mower={x:W/2,y:H-cell*1.5,ang:-Math.PI/2};target={x:mower.x,y:mower.y};
+ spawnGolden();spawnMole();updateHud();
+ document.getElementById('level').textContent=mode==='hell'?'🔥 Hell Lawn':`Level ${level+1} · ${cfg.scene}`;
+ return cfg;
+}
+function spawnGolden(){let i,g=0;do{i=Math.floor(Math.random()*cols*rows)}while((!grass[i]||flowers.has(i))&&g++<200);golden={i,until:performance.now()+6000}}
+function spawnMole(){mole={x:cell+Math.random()*(W-2*cell),y:cell+Math.random()*(H-2*cell),until:performance.now()+5000}}
+function updateHud(){document.getElementById('pct').textContent=Math.floor(cut/total*100)+'%';document.getElementById('score').textContent=score;document.getElementById('combo').textContent=combo;document.getElementById('coins').textContent=S.coins;document.getElementById('fill').style.width=Math.max(0,battery/maxBat*100)+'%';document.getElementById('fill').style.background=battery<10?'#e63946':'linear-gradient(90deg,#ffd60a,#80ed99)';const bs=document.getElementById('batsec');if(bs)bs.textContent=Math.ceil(Math.max(0,battery))+'s'}
+function draw(){
+ if(!grass)return;ctx.clearRect(0,0,W,H);
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=y*cols+x;
+  if(flowers.has(i)){ctx.fillStyle='#7f4f24';ctx.fillRect(x*cell,y*cell,cell,cell);ctx.font=cell*.72+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(['🌸','🌼','🌷'][i%3],x*cell+cell/2,y*cell+cell/2)}
+  else if(grass[i]){const tall=grass[i]===2;const TINT=[['#2d6a4f','#40916c'],['#1e6091','#2a9d8f'],['#386641','#6a994e'],['#5a189a','#7b2cbf'],['#9d4edd','#c77dff'],['#606c38','#dda15e']];const tint=mode==='hell'?['#6a040f','#9d0208']:TINT[Math.floor(level/5)];ctx.fillStyle=tall?'#1b4332':((x+y)%2?tint[0]:tint[1]);ctx.fillRect(x*cell,y*cell,cell,cell);
+   if(slowSet.has(i)){ctx.fillStyle='rgba(120,180,255,.45)';ctx.beginPath();ctx.arc(x*cell+cell/2,y*cell+cell/2,cell*.34,0,7);ctx.fill()}
+   ctx.strokeStyle=tall?'rgba(255,230,120,.9)':'rgba(149,213,178,.75)';ctx.lineWidth=Math.max(1,cell*.045);ctx.beginPath();
+   for(let b=0;b<4;b++){const bx=x*cell+cell*(.18+.2*b)+((i*7+b*13)%5),by=y*cell+cell*.86;ctx.moveTo(bx,by);ctx.lineTo(bx+((i+b)%3-1)*cell*.07,by-cell*(tall?.62:.42))}ctx.stroke();
+   if(golden&&golden.i===i){ctx.fillStyle='#ffd60a';ctx.beginPath();ctx.arc(x*cell+cell/2,y*cell+cell/2,cell*.38,0,7);ctx.fill();ctx.font=cell*.55+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✨',x*cell+cell/2,y*cell+cell/2)}}
+  else{ctx.fillStyle=x%2?'#a8dcb8':'#c9efcf';ctx.fillRect(x*cell,y*cell,cell,cell);ctx.fillStyle='rgba(255,255,255,.16)';ctx.fillRect(x*cell,y*cell+cell*.72,cell,cell*.1)}}
+ sprinklers.forEach(s=>{ctx.strokeStyle='rgba(80,170,255,.85)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(s.x,s.y,cell*1.6,0,7);ctx.stroke();ctx.font=cell*.9+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('💦',s.x,s.y)});
+ if(mole&&performance.now()<mole.until){ctx.font=cell*1.05+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🐹',mole.x,mole.y)}
+ particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.life--;ctx.fillStyle='#95d5b2';ctx.fillRect(p.x,p.y,4,4)});
+ ctx.save();ctx.translate(mower.x,mower.y);ctx.rotate(mower.ang+Math.PI/2);
+ const s=cell*(1.15+S.shop.wide*.12);ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,s*.34,s*.58,s*.2,0,0,7);ctx.fill();
+ ctx.fillStyle=mode==='hell'?'#9d0208':'#e63946';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-s/2,-s/2,s,s*.85,s*.25);else ctx.rect(-s/2,-s/2,s,s*.85);ctx.fill();
+ ctx.fillStyle='#222';[[-s/2,-s/3],[s/2,-s/3],[-s/2,s/4],[s/2,s/4]].forEach(p=>{ctx.beginPath();ctx.arc(p[0],p[1],s*.16,0,7);ctx.fill()});
+ ctx.strokeStyle='#ddd';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-s*.3,s*.4);ctx.lineTo(-s*.3,s*.85);ctx.moveTo(s*.3,s*.4);ctx.lineTo(s*.3,s*.85);ctx.moveTo(-s*.3,s*.85);ctx.lineTo(s*.3,s*.85);ctx.stroke();
+ ctx.font=s*.5+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🚜',0,-s*.05);ctx.restore();
+}
+let last=0;
+function loop(t){if(!playing)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;const cfg=mode==='hell'?hellCfg():levelCfg(level);
+ battery-=dt;if(battery<=0){battery=0;updateHud();return end(false)}
+ const gx0=Math.floor(mower.x/cell),gy0=Math.floor(mower.y/cell),inSlow=slowSet.has(gy0*cols+gx0)&&grass[gy0*cols+gx0];
+ const dx=target.x-mower.x,dy=target.y-mower.y,d=Math.hypot(dx,dy);
+ const speed=(270+S.shop.speed*35)*(inSlow?.45:1)*(W/360);
+ if(d>4){mower.ang=Math.atan2(dy,dx);const v=Math.min(d,speed*dt);mower.x+=dx/d*v;mower.y+=dy/d*v}
+ mower.x=Math.max(cell/2,Math.min(W-cell/2,mower.x));mower.y=Math.max(cell/2,Math.min(H-cell/2,mower.y));
+ sprinklers.forEach(s=>{s.ph+=dt*.7;s.x+=Math.cos(s.ph)*cell*dt*.55;s.y+=Math.sin(s.ph*1.3)*cell*dt*.55;
+  s.x=Math.max(cell,Math.min(W-cell,s.x));s.y=Math.max(cell,Math.min(H-cell,s.y));s.cool-=dt;
+  if(s.cool<=0&&Math.hypot(s.x-mower.x,s.y-mower.y)<cell*1.6){s.cool=2.5;battery=Math.max(0,battery-3);toast('💦 Sprinkler! -3s battery');beep(300,.15,'sine',.06);navigator.vibrate&&navigator.vibrate(50)}});
+ if(cfg.regrow>0){regrowT+=dt;if(regrowT>=cfg.regrow){regrowT=0;
+   const cand=[];for(let i=0;i<grass.length;i++){if(grass[i]||flowers.has(i))continue;const x=i%cols,y=(i/cols)|0;
+    if((x>0&&grass[i-1])||(x<cols-1&&grass[i+1])||(y>0&&grass[i-cols])||(y<rows-1&&grass[i+cols]))cand.push(i)}
+   if(cand.length){const i=cand[Math.floor(Math.random()*cand.length)];grass[i]=1;cut=Math.max(0,cut-1);toast('🌱 Grass regrew!')}}}
+ const rad=cell*(.68+S.shop.wide*.13);let cutNow=0;
+ const gx=Math.floor(mower.x/cell),gy=Math.floor(mower.y/cell);
+ for(let y=gy-1;y<=gy+1;y++)for(let x=gx-1;x<=gx+1;x++){if(x<0||y<0||x>=cols||y>=rows)continue;const i=y*cols+x,cx=x*cell+cell/2,cy=y*cell+cell/2;
+  if(Math.hypot(cx-mower.x,cy-mower.y)>rad)continue;
+  if(flowers.has(i)&&!hitFlower){hitFlower=true;touchedFlower=true;setTimeout(()=>hitFlower=false,900);
+   score=Math.max(0,score-30);combo=0;battery=Math.max(0,battery-2);toast('🌸 Flower bed! -30');beep(140,.2,'sawtooth',.06);navigator.vibrate&&navigator.vibrate(70)}
+  if(grass[i]===2){grass[i]=1;tallWait.add(i);cutNow++;score+=5;if(!tallToasted){tallToasted=true;toast('🌾 Tall grass needs a second pass!')}}
+  else if(grass[i]===1&&!tallWait.has(i)){grass[i]=0;cut++;cutNow++;score+=10;
+   if(golden&&golden.i===i){const b=1+S.shop.bonus*.25;score+=Math.round(100*b);S.coins+=Math.round(5*b);battery=Math.min(maxBat,battery+2);toast('✨ Golden grass +'+Math.round(100*b)+', +2s');beep(990,.15);spawnGolden()}
+   for(let k=0;k<2;k++)particles.push({x:cx,y:cy,vx:(Math.random()-.5)*5,vy:-Math.random()*5,life:20})}}
+ tallWait.forEach(i=>{const cx=(i%cols)*cell+cell/2,cy=((i/cols)|0)*cell+cell/2;if(Math.hypot(cx-mower.x,cy-mower.y)>rad*1.6)tallWait.delete(i)});
+ if(cutNow){rustle();combo+=cutNow;lastCut=t;if(combo%20<cutNow)beep(520+Math.min(600,combo*4),.06,'triangle',.03);if(combo%50<cutNow&&combo>=50){battery=Math.min(maxBat,battery+2);toast('🔥 Combo '+combo+'! +2s battery')}}
+ else if(t-lastCut>1600)combo=0;
+ if(mode==='level'&&level===0){const pct=cut/total;
+  if(hintStep===0&&pct>.05){hintStep=1;toast('👆 Drag to steer. Avoid 🌸 flower beds!')}
+  else if(hintStep===1&&pct>.35){hintStep=2;toast('✨ Golden grass & 🐹 moles give battery!')}
+  else if(hintStep===2&&pct>.65){hintStep=3;toast('Almost there — reach 85%!')}}
+ if(golden&&t>golden.until)spawnGolden();
+ if(mole&&t<mole.until&&Math.hypot(mole.x-mower.x,mole.y-mower.y)<cell){battery=Math.min(maxBat,battery+4);score+=50;toast('🐹 Mole +4s battery!');beep(760,.15);navigator.vibrate&&navigator.vibrate(35);spawnMole()}
+ else if(mole&&t>mole.until)spawnMole();
+ updateHud();draw();
+ if(cut/total>=cfg.target)return end(true);
+ requestAnimationFrame(loop);
+}
+function coinReward(win){const base=mode==='hell'?250:45+level*9;return win?base+Math.floor(score/60):Math.floor((base+Math.floor(score/60))*.5)}
+function end(win){
+ playing=false;uiState='end';const cfg=mode==='hell'?hellCfg():levelCfg(level);
+ const pct=Math.floor(cut/total*100),targetPct=Math.round(cfg.target*100);
+ const fullGain=coinReward(win);const gain=Math.max(0,fullGain-paidGain);paidGain=Math.max(paidGain,fullGain);S.coins+=gain;
+ let stars=0;
+ if(win){stars=1+(battery/maxBat>=.20?1:0)+((battery/maxBat>=.35&&!touchedFlower)?1:0);
+  if(mode==='level'){S.stars[level]=Math.max(S.stars[level]||0,stars);S.unlocked=Math.max(S.unlocked,Math.min(30,level+2));S.fails[level]=0}
+  else S.hellClear=(S.hellClear||0)+1}
+ else if(mode==='level'&&!failCounted){failCounted=true;S.fails[level]=(S.fails[level]||0)+1}
+ const bestKey=mode==='hell'?'hell':level;
+ const prevBest=mode==='hell'?S.hellBest:(S.best[level]||0);
+ if(pct>prevBest){if(mode==='hell')S.hellBest=pct;else S.best[level]=pct}
+ save();beep(win?880:220,.3);navigator.vibrate&&navigator.vibrate(win?[60,40,60]:110);
+ const near=win?'':`<p>${targetPct-pct<=10?'So close':targetPct-pct<=30?'Getting there':'That lawn fought back'}: <b>${pct}%</b> mowed · best <b>${Math.max(prevBest,pct)}%</b> · needed <b>${targetPct}%</b> (${targetPct-pct}% short)</p>`;
+ const chal=challenge&&challengeScore!==null?`<p class="small">Challenge: beat ${challengeScore}% — ${pct>=challengeScore?'✅ you beat it!':'not yet, one more try!'}</p>`:'';
+ ov.style.display='flex';
+ ov.innerHTML=`<h1>${win?(mode==='hell'?'🔥 HELL LAWN CLEARED!':'🎉 Lawn done!'):'🔋 Out of battery'}</h1>
+ <p style="font-size:30px">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</p>
+ <p>Mowed ${pct}% · ${score} pts · 🪙 +${gain}${win?'':' (failure still pays half)'}</p>${near}${chal}
+ <div class="choices" id="ch"></div>`;
+ const ch=document.getElementById('ch');
+ const add=(label,fn,cls)=>{const b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;b.onclick=fn;ch.appendChild(b);return b};
+ if(!win&&!revived)add('⚡ Free revive +12s (once per run)',()=>{revived=true;battery=12;ov.style.display='none';playing=true;last=performance.now();requestAnimationFrame(loop)});
+ if(win&&mode==='level'&&level<29)add('▶ Next level',()=>{level++;start()},'primary');
+ if(win&&mode==='level'&&level===29)add('🔥 Try the Hell Lawn',()=>{mode='hell';start()},'hell');
+ add('🔁 '+(win?'Replay':'Retry now'),start,win?'':'primary');
+ if(!win&&mode==='level'&&(S.fails[level]||0)>=3&&level<29)add('⏭ Skip this level (3 fails)',()=>{S.unlocked=Math.max(S.unlocked,level+2);save();level++;start()});
+ add('🔗 Copy challenge link',async e=>{const url=location.origin+location.pathname+`?challenge=${mode}&level=${level}&seed=${seedBase}&score=${pct}`;
+   try{await navigator.clipboard.writeText(url);e.target.textContent='✅ Link copied — beat '+pct+'%!'}catch(err){prompt('Copy your challenge link:',url)}});
+ add('🗺 Levels & shop',showHome);
+ draw();
+}
+function start(){uiState='play';failCounted=false;seedBase=challenge?challengeSeed:1+Math.floor(Math.random()*999);setup();ov.style.display='none';playing=true;last=performance.now();draw();
+ const hn=document.getElementById('hint');if(hn)hn.style.display=(mode==='level'&&level===0)?'block':'none';
+ if(mode==='hell')toast('🔥 Hell Lawn: 95% or bust!');
+ const mech={5:'💧 Puddles slow you down!',10:'🌾 Tall grass needs two passes!',15:'🌱 Grass regrows — keep moving!',20:'💦 Sprinklers drain battery — dodge the rings!'};
+ if(mode==='level'&&mech[level])setTimeout(()=>toast(mech[level]),600);
+ requestAnimationFrame(loop)}
+function showHome(){
+ playing=false;uiState='home';const hn=document.getElementById('hint');if(hn)hn.style.display='none';ov.style.display='flex';
+ const totalStars=Object.values(S.stars).reduce((a,b)=>a+b,0);
+ ov.innerHTML=`<h1>🌿 Mow Rush</h1>
+ <p>Drag the mower. Clear <b>30 lawns</b>, then the <b>Hell Lawn</b>.<br>Level 1 is a warm-up. The Hell Lawn bites. 🔥</p>
+ ${challenge&&challengeScore!==null?`<p><b>⚔️ Challenge: beat ${challengeScore}% on the ${challenge==='hell'?'Hell Lawn':'Level '+(level+1)}!</b></p>`:''}
+ <p class="small">⭐ ${totalStars}/90 · 🪙 ${S.coins} · Hell best ${S.hellBest||0}%${S.hellClear?' · cleared ×'+S.hellClear:''}<br>
+ Avoid 🌸 · grab ✨ golden grass · bump 🐹 moles for battery<br><small>Art AI-generated, code AI-assisted · free to play, tips welcome</small></p>
+ <div id="chalTop"></div><button id="play" style="font-size:22px;padding:16px 44px">▶ Play Level ${Math.min(30,S.unlocked)}</button><div id="grid"></div><p class="small">🔥 Hell Lawn is brutal — clear a few lawns first. Locked levels unlock by clearing the one before.</p><div class="choices" id="ch"></div>`;
+ document.getElementById('play').onclick=()=>{mode='level';level=Math.min(29,S.unlocked-1);start()};
+ const grid=document.getElementById('grid');
+ for(let i=0;i<30;i++){const b=document.createElement('button');const st=S.stars[i]||0;
+  b.textContent=(i+1)+(st?' '+'⭐'.repeat(st):'');
+  if(i+1>S.unlocked){b.className='lock';b.textContent='🔒 '+(i+1);b.disabled=true}
+  else{b.onclick=()=>{mode='level';level=i;start()};if(i===Math.min(29,S.unlocked-1))b.style.outline='3px solid #ffd60a'}
+  grid.appendChild(b)}
+ const hb=document.createElement('button');hb.className='hellb';hb.textContent='🔥 HELL LAWN — 95%, regrowing grass, sprinklers';
+ hb.onclick=()=>{mode='hell';start()};grid.appendChild(hb);
+ const ch=document.getElementById('ch');
+ const shopTitle=document.createElement('p');shopTitle.innerHTML='<b>🛠 Upgrades</b> <span class="small">(optional — every lawn is beatable without them)</span>';ch.appendChild(shopTitle);
+ SHOP.forEach(([k,label])=>{const lv=S.shop[k],b=document.createElement('button');
+  b.textContent=lv>=5?`${label} Lv5 MAX`:`${label} Lv${lv} → ${lv+1} · 🪙${PRICES[lv]}`;
+  b.disabled=lv>=5||S.coins<PRICES[lv];
+  b.onclick=()=>{if(S.coins>=PRICES[lv]&&lv<5){S.coins-=PRICES[lv];S.shop[k]++;save();beep(880,.12);showHome()}};
+  ch.appendChild(b)});
+ if(challenge){const b=document.createElement('button');b.className='hell';b.style.fontSize='19px';b.textContent='⚔️ Accept challenge';b.onclick=()=>{mode=challenge==='hell'?'hell':'level';start()};document.getElementById('chalTop').appendChild(b)}
+ updateHud();
+}
+document.getElementById('home').onclick=()=>{if(uiState!=='play'){showHome();return}playing=false;uiState='pause';ov.style.display='flex';
+ ov.innerHTML='<h1>⏸ Paused</h1><div class="choices" id="ch"></div>';const ch=document.getElementById('ch');
+ const add=(t,fn,cls)=>{const b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.onclick=fn;ch.appendChild(b)};
+ add('▶ Resume',()=>{ov.style.display='none';uiState='play';playing=true;last=performance.now();requestAnimationFrame(loop)},'primary');
+ add('🔁 Restart',start);add('🏠 Quit to menu',showHome)};
+document.getElementById('mute').onclick=()=>{muted=!muted;lsSet('mowMute',muted?'1':'0');paintMute();if(!muted)beep(880,.12)};
+paintMute();
+function move(e){const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;const dpr=W/r.width;target.x=(t.clientX-r.left)*dpr;target.y=(t.clientY-r.top-(e.touches?64:0))*dpr;const hn=document.getElementById('hint');if(hn)hn.style.display='none'}
+cv.addEventListener('touchstart',e=>{e.preventDefault();move(e)},{passive:false});
+cv.addEventListener('touchmove',e=>{e.preventDefault();move(e)},{passive:false});
+cv.addEventListener('pointerdown',move);cv.addEventListener('pointermove',e=>{if(e.buttons)move(e)});
+document.addEventListener('touchmove',e=>{if(playing)e.preventDefault()},{passive:false});
+mode=challenge==='hell'?'hell':'level';level=qs.get('level')!==null?Math.min(29,Math.max(0,+qs.get('level')||0)):Math.min(29,Math.max(0,S.unlocked-1));if(challenge==='level'){S.unlocked=Math.max(S.unlocked,level+1);save()}
+setup();draw();showHome();
+</script></body></html>

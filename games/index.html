@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Mini Games — Sudoku, Maze, Spot the Difference &amp; More</title>
-<meta name="description" content="Play free mini games online: daily sudoku, maze challenge, spot the difference, color by sums and word scramble. A new daily challenge every day, no sign-up, works on phone and desktop.">
+<meta name="description" content="Play free mini games online: Mow Rush, Blockbound Heroes, daily sudoku, maze, spot the difference and more. no sign-up, works on phone and desktop.">
 <link rel="canonical" href="https://play.msntyz.com/games/">
 <meta property="og:title" content="Free Mini Games — Daily Sudoku, Maze, Spot the Difference">
-<meta property="og:description" content="Five free puzzle games with a daily challenge and streak. No sign-up.">
+<meta property="og:description" content="Nine free games including Mow Rush and Blockbound Heroes. No sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://play.msntyz.com/games/">
 <meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
@@ -39,10 +39,24 @@
 <main>
   <button class="btn ghost lang-toggle" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
   <h1 data-i18n="h1">Free mini games</h1>
-  <p class="lede" data-i18n="lede">Six cozy puzzle games to play right in your browser, each with a daily challenge — the same puzzle for everyone that day — including Spot the Difference 2 with 30 scenes and 11 difficulty levels. No sign-up, no download.</p>
+  <p class="lede" data-i18n="lede">Nine free games to play right in your browser — new: Mow Rush and Blockbound Heroes, plus daily puzzle challenges. No sign-up, no download.</p>
   <div class="streak-bar" id="streak" aria-live="polite"></div>
 
   <div class="cards">
+    <div class="card hall-card">
+      <div class="icon">🚜</div>
+      <h3 data-i18n="g-mow-h">Mow Rush 🆕</h3>
+      <p data-i18n="g-mow-p">Drag the mower and clear 30 lawns — or jump straight into the Hell Lawn. Level 1 is a warm-up; the Hell Lawn regrows.</p>
+      <p class="card-meta" data-i18n="meta-mow">Ages 6+ · 30 lawns + Hell Lawn</p>
+      <a class="btn" href="mow-rush/" data-i18n="play">Play</a>
+    </div>
+    <div class="card hall-card">
+      <div class="icon">🟧</div>
+      <h3 data-i18n="g-block-h">Blockbound Heroes 🆕</h3>
+      <p data-i18n="g-block-p">Your party fights on its own — you tap the blocks. Chain 2 or 3 matching blocks for much bigger skills across 10 stages and a boss.</p>
+      <p class="card-meta" data-i18n="meta-block">Ages 7+ · 10 stages + boss</p>
+      <a class="btn" href="blockbound/" data-i18n="play">Play</a>
+    </div>
     <div class="card hall-card">
       <div class="icon">🔢</div>
       <h3 data-i18n="g-sudoku-h">Daily Sudoku</h3>
@@ -123,7 +137,7 @@
 window.I18N = Games.mergeI18N({
   en: {
     h1: 'Free mini games',
-    lede: 'Six cozy puzzle games to play right in your browser, each with a daily challenge — the same puzzle for everyone that day — including Spot the Difference 2 with 30 scenes and 11 difficulty levels. No sign-up, no download.',
+    lede: 'Nine free games to play right in your browser — new: Mow Rush and Blockbound Heroes, plus daily puzzle challenges. No sign-up, no download.',
     play: 'Play', 'meta-sudoku': 'Ages 7+ · 5–10 min', 'meta-maze': 'Ages 4+ · 2–5 min', 'meta-spot': 'Ages 4+ · 3–6 min', 'meta-color': 'Ages 5+ · sums within 10–100', 'meta-scramble': 'Ages 6+ · 3–5 min', 'meta-ws': 'Ages 5+ · 3–8 min', 'today-done': '✓ Daily done today', 'today-todo': '📅 Daily challenge waiting',
     'g-sudoku-h': 'Daily Sudoku',
     'g-sudoku-p': 'Fill the grid so every row, column and box holds 1–9. Notes mode, mistake counter and a guaranteed single solution.',
@@ -140,6 +154,7 @@ window.I18N = Games.mergeI18N({
     'g-ws-today': 'Daily puzzle on the home page',
     'g-spot2-h': 'Spot the Difference 2',
     'g-spot2-p': '30 scenes and 11 difficulty levels — from 3 big differences for toddlers to the ultra-hard Tianzhouyue special with 18 subtle changes. Tap each difference online.',
+    'g-mow-h': 'Mow Rush', 'g-mow-p': 'Drag the mower and clear 30 lawns — or jump straight into the Hell Lawn. Level 1 is a warm-up; the Hell Lawn regrows.', 'meta-mow': 'Ages 6+ · 30 lawns + Hell Lawn', 'g-block-h': 'Blockbound Heroes', 'g-block-p': 'Your party fights on its own — you tap the blocks. Chain 2 or 3 matching blocks for much bigger skills across 10 stages and a boss.', 'meta-block': 'Ages 7+ · 10 stages + boss',
     'meta-spot2': 'Ages 3+ · 11 levels · 30 scenes',
     'g-spot2-today': '👆 Play online · new puzzle every time',
     'nav-spot2': 'Spot the Difference 2',
@@ -148,7 +163,7 @@ window.I18N = Games.mergeI18N({
   },
   zh: {
     h1: '免费小游戏',
-    lede: '六个温馨益智小游戏，浏览器里直接玩，每个都有每日挑战——当天全世界同一道题；找不同2有30个场景、11档难度。免注册、免下载。',
+    lede: '九个免费小游戏，浏览器里直接玩——新上割草冲冲冲和方块远征队，还有每日益智挑战。免注册、免下载。',
     play: '开始玩', 'meta-sudoku': '7岁+ · 5–10分钟', 'meta-maze': '4岁+ · 2–5分钟', 'meta-spot': '4岁+ · 3–6分钟', 'meta-color': '5岁+ · 10以内到100以内', 'meta-scramble': '6岁+ · 3–5分钟', 'meta-ws': '5岁+ · 3–8分钟', 'today-done': '✓ 今日挑战已完成', 'today-todo': '📅 今日挑战等你来',
     'g-sudoku-h': '每日数独',
     'g-sudoku-p': '每行、每列、每个宫格都填入 1–9。带笔记模式、错误计数，保证唯一解。',
@@ -165,6 +180,7 @@ window.I18N = Games.mergeI18N({
     'g-ws-today': '每日一题在首页',
     'g-spot2-h': '找不同2',
     'g-spot2-p': '30个场景、11档难度——1级3处大不同幼儿能玩，田周月专供18处超细微不同。在线点出每一处。',
+    'g-mow-h': '割草冲冲冲', 'g-mow-p': '拖着割草机清30块草坪，或直接挑战地狱草坪。第1关热身，地狱草坪的草会再生。', 'meta-mow': '6岁+ · 30关+地狱草坪', 'g-block-h': '方块远征队', 'g-block-p': '小队自动战斗，你只点方块。连2消3消技能大得多，10关加Boss。', 'meta-block': '7岁+ · 10关+Boss',
     'meta-spot2': '3岁+ · 11档难度 · 30场景',
     'g-spot2-today': '👆 在线玩 · 每次都是新题',
     'nav-spot2': '找不同2',

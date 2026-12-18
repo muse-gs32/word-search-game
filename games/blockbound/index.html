@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Blockbound Heroes / 方块远征队</title>
+<meta name="description" content="Tap matching blocks to unleash skills — longer chains hit harder. 点同色方块释放技能，连得越多越强。">
+<meta property="og:title" content="Blockbound Heroes / 方块远征队">
+<meta property="og:description" content="Tap matching blocks to unleash skills — longer chains hit harder. 点同色方块释放技能，连得越多越强。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#2b2118;--paper:#fff7e8;--accent:#ff8a3d;--accent2:#3da9fc;--good:#37c978;--bad:#ef476f;--gold:#ffc53d}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#1b1428;font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+button{font-family:inherit;cursor:pointer;border:3px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);font-weight:800;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+#app{position:relative;width:100vw;height:100dvh;max-width:calc(100dvh*16/9);margin:0 auto;background:#87ceeb;overflow:hidden}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+/* ---------- home / menus ---------- */
+#home{background:linear-gradient(180deg,#7ec8f7 0%,#bfe8ff 45%,#8fd07a 46%,#5da24e 100%)}
+#homeBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95}
+.homeInner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;height:100%;padding:2vh 3vw;gap:1.2vh}
+h1.title{margin:0;font-size:clamp(26px,6.2vw,58px);letter-spacing:.02em;color:#fff;text-shadow:3px 3px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink);text-align:center;line-height:1.05}
+.subtitle{font-weight:800;color:#fff;text-shadow:2px 2px 0 rgba(43,33,24,.75);font-size:clamp(12px,2vw,19px);text-align:center}
+.topBar{position:absolute;top:1.2vh;right:1.5vw;z-index:5;display:flex;gap:.6vw}
+.topBar button{padding:.45em .8em;font-size:clamp(13px,2vw,18px);border-radius:999px}
+.teamPreview{display:flex;gap:2vw;align-items:flex-end;flex:1;min-height:0}
+.teamPreview .pv{width:clamp(70px,15vw,150px);text-align:center;animation:bob 1.6s ease-in-out infinite}
+.teamPreview .pv:nth-child(2){animation-delay:.25s}.teamPreview .pv:nth-child(3){animation-delay:.5s}
+.teamPreview img{width:100%;height:auto;max-height:32vh;object-fit:contain;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
+.teamPreview .pvName{font-weight:900;color:#fff;text-shadow:2px 2px 0 rgba(43,33,24,.8);font-size:clamp(12px,2vw,18px)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.bigBtn{font-size:clamp(20px,3.6vw,34px);padding:.45em 1.6em;background:var(--accent);color:#fff;border-radius:999px;text-shadow:1px 1px 0 rgba(0,0,0,.35)}
+.menuRow{display:flex;gap:1vw;flex-wrap:wrap;justify-content:center}
+.menuRow button{padding:.55em 1.2em;font-size:clamp(14px,2.2vw,20px)}
+.aiNote{font-size:clamp(10px,1.5vw,13px);color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.6);font-weight:700;text-align:center}
+.panelScreen{background:linear-gradient(180deg,#2e2450,#4a3577 55%,#6b4f9e);color:#fff;padding:2vh 3vw;overflow-y:auto}
+.panelScreen h2{margin:.2em 0 .4em;font-size:clamp(20px,4vw,34px);text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.stageGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;width:100%}
+.stageBtn{padding:12px 6px;font-size:17px;line-height:1.35;background:var(--paper)}
+.stageBtn .stars{color:#f5a623;font-size:15px;letter-spacing:2px}
+.stageBtn.bossBtn{background:#ffd9d9}.stageBtn.endlessBtn{background:#d9f2ff}
+.slots{display:flex;gap:14px;justify-content:center;margin:8px 0 14px;flex-wrap:wrap}
+.slot{width:clamp(96px,20vw,160px);min-height:118px;border:3px dashed rgba(255,255,255,.75);border-radius:16px;background:rgba(255,255,255,.12);text-align:center;padding:6px;position:relative}
+.slot img{width:74px;height:74px;object-fit:contain}
+.slot .pos{font-weight:900;font-size:14px}
+.slot .nm{font-weight:900}
+.slot .mv{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.slot .mv button{padding:2px 10px;border-radius:8px}
+.heroGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;width:100%}
+.heroCard{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:10px;text-align:left;box-shadow:0 4px 0 var(--ink);position:relative}
+.heroCard img{width:84px;height:84px;object-fit:contain;display:block;margin:0 auto}
+.heroCard .hn{font-weight:900;font-size:18px;text-align:center}
+.heroCard .role{text-align:center;font-weight:800;color:#8a6d3b;font-size:13px}
+.heroCard .stats{font-size:13px;font-weight:700;margin:6px 0;line-height:1.5}
+.heroCard .skill{font-size:12.5px;line-height:1.45;color:#4a3b2a}
+.heroCard.selected{outline:4px solid var(--gold);background:#fff2cf}
+.heroCard.locked{filter:grayscale(.9);opacity:.75}
+.lockTag{position:absolute;top:8px;right:8px;background:var(--ink);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900}
+.backRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.backRow button{padding:.5em 1.1em;font-size:16px}
+.hint{font-weight:700;opacity:.95}
+/* ---------- battle ---------- */
+#battle{background:#87ceeb}
+#field{position:relative;flex:1;min-height:0;overflow:hidden}
+#bgImg{position:absolute;inset:0;width:115%;height:100%;object-fit:cover;left:0}
+#bgImg.walking{animation:bgScroll 2s linear}
+@keyframes bgScroll{from{transform:translateX(0)}to{transform:translateX(-9%)}}
+#tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.35}
+#weather{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rainDrop{position:absolute;width:2px;height:16px;background:rgba(200,230,255,.75);transform:rotate(14deg);animation:rainFall .55s linear infinite}
+@keyframes rainFall{from{top:-20px}to{top:105%}}
+.snowDot{position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.9);animation:snowFall 3.2s linear infinite}
+@keyframes snowFall{from{top:-10px}to{top:105%}}
+#hud{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:.7vw;padding:1vh 1.2vw;pointer-events:none}
+#hud>*{pointer-events:auto}
+.hudPill{background:rgba(43,33,24,.72);color:#fff;border-radius:999px;padding:.32em .9em;font-weight:900;font-size:clamp(12px,2vw,17px)}
+#hud .spacer{flex:1}
+.hudBtn{padding:.35em .8em;border-radius:999px;font-size:clamp(12px,2vw,16px)}
+#bossBarWrap{position:absolute;top:8.5vh;left:50%;transform:translateX(-50%);width:min(62%,640px);z-index:29;display:none;text-align:center}
+#bossBarWrap .bossName{font-weight:900;color:#fff;text-shadow:2px 2px 0 var(--ink);font-size:clamp(14px,2.4vw,20px)}
+#bossBarOuter{height:16px;border:3px solid var(--ink);border-radius:999px;background:rgba(0,0,0,.55);overflow:hidden}
+#bossBar{height:100%;width:100%;background:linear-gradient(90deg,#ef476f,#ff8a3d);transition:width .18s}
+#prompt{position:absolute;top:13vh;left:50%;transform:translateX(-50%);z-index:31;background:rgba(255,247,232,.96);border:3px solid var(--ink);border-radius:16px;padding:.55em 1.2em;font-weight:900;font-size:clamp(15px,2.8vw,24px);box-shadow:0 4px 0 var(--ink);display:none;text-align:center;max-width:92%}
+#banner{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) scale(.6);z-index:32;font-size:clamp(38px,9vw,92px);font-weight:1000;color:var(--gold);text-shadow:4px 4px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink);opacity:0;pointer-events:none;white-space:nowrap}
+#banner.pop{animation:bannerPop 1.1s ease-out}
+@keyframes bannerPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}32%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(1)}}
+.unit{position:absolute;z-index:10;text-align:center;will-change:left,transform;pointer-events:none}
+.unit .shadow{position:absolute;left:18%;right:18%;bottom:-4px;height:12px;background:rgba(0,0,0,.28);border-radius:50%}
+.unit .ring{position:absolute;left:8%;right:8%;bottom:-9px;height:20px;border:4px solid #3da9fc;border-radius:50%;background:rgba(61,169,252,.18);pointer-events:none}
+.unit.enemy .ring{border-color:#ef476f;background:rgba(239,71,111,.18)}
+.unit.eliteUnit .ring{border-color:#ffc53d;background:rgba(255,197,61,.25)}
+.unit img{width:100%;height:auto;display:block;object-fit:contain;position:relative}
+.unit .fallback{font-size:52px;line-height:1.15;display:none}
+.unit.noimg img{display:none}.unit.noimg .fallback{display:block}
+.unit .hpOuter{position:absolute;left:6%;right:6%;top:-13px;height:9px;border:2px solid var(--ink);border-radius:99px;background:rgba(0,0,0,.5);overflow:hidden}
+.unit .hpBar{height:100%;background:var(--good);transition:width .15s}
+.unit.enemy .hpBar{background:var(--bad)}
+.unit .shieldBar{position:absolute;left:6%;right:6%;top:-20px;height:5px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden}
+.unit .shieldBar>div{height:100%;background:#7ee8fa}
+.unit .uName{position:absolute;left:50%;transform:translateX(-50%);top:-34px;font-size:11px;font-weight:900;color:#fff;text-shadow:1px 1px 0 var(--ink);white-space:nowrap}
+.unit.flash img,.unit.flash .fallback{filter:brightness(3.2) saturate(.2)}
+.unit.dead{transition:all .55s ease-in;transform:rotate(82deg) translateY(16px)!important;opacity:0;filter:grayscale(1)}
+.unit.bossUnit{z-index:9}
+.unit .warnRing{position:absolute;left:-14%;right:-14%;bottom:-14px;height:30px;border:5px dashed #ffd166;border-radius:50%;display:none;animation:ringPulse .4s ease-in-out infinite alternate;background:rgba(255,209,102,.20)}
+@keyframes ringPulse{from{transform:scale(.86);opacity:.65}to{transform:scale(1.06);opacity:1}}
+.unit .stunStars{position:absolute;top:-46px;left:50%;transform:translateX(-50%);font-size:17px;display:none}
+.dmgNum{position:absolute;z-index:40;font-weight:1000;pointer-events:none;text-shadow:2px 2px 0 var(--ink);transform:translate(-50%,-50%);white-space:nowrap;animation:dmgFloat .85s ease-out forwards}
+@keyframes dmgFloat{0%{opacity:0;margin-top:6px}14%{opacity:1}100%{opacity:0;margin-top:-52px}}
+.particle{position:absolute;z-index:38;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}
+.proj{position:absolute;z-index:37;pointer-events:none;font-size:22px;transform:translate(-50%,-50%)}
+#blockBar{position:relative;z-index:20;background:linear-gradient(180deg,rgba(43,33,24,.88),rgba(43,33,24,.96));height:72px;max-height:72px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px}
+#queueLabel{color:#fff;font-weight:900;font-size:13px;writing-mode:vertical-rl;letter-spacing:.15em}
+#queue{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;height:100%;min-height:0}
+.qSlot{border:3px dashed rgba(255,255,255,.28);border-radius:12px}
+.block{border:3px solid var(--ink);border-radius:12px;position:relative;overflow:hidden;padding:1px 2px;box-shadow:0 3px 0 rgba(0,0,0,.55);animation:blockIn .22s ease-out;min-height:44px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes blockIn{from{transform:translateY(16px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+.block img{height:30px;max-height:30px;object-fit:contain;display:block;margin:0 auto;pointer-events:none}
+.block.noimg img{display:none}
+.block .bFallback{font-size:30px;text-align:center;display:none;line-height:1.2}
+.block.noimg .bFallback{display:block}
+.block .bName{font-weight:1000;font-size:12px;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.55);text-align:center;line-height:1.15;pointer-events:none;white-space:nowrap}
+.block.chain3{animation:chainGlow .55s ease-in-out infinite alternate}
+@keyframes chainGlow{from{box-shadow:0 0 4px 2px rgba(255,197,61,.5),0 4px 0 rgba(0,0,0,.55)}to{box-shadow:0 0 20px 7px rgba(255,197,61,.95),0 4px 0 rgba(0,0,0,.55);transform:scale(1.045)}}
+.block.tutGlow{outline:5px solid #fff;animation:chainGlow .45s ease-in-out infinite alternate}
+.block .finger{position:absolute;top:-4px;right:2px;font-size:clamp(20px,3.4vw,32px);animation:fingerTap .6s ease-in-out infinite;pointer-events:none}
+@keyframes fingerTap{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+#queue.fullFlash{animation:fullFlash .35s}
+#queue.notReady{animation:shakeIt .35s}
+@keyframes fullFlash{0%,100%{filter:none}50%{filter:brightness(1.9) hue-rotate(-30deg)}}
+.shake{animation:shakeIt .4s}
+@keyframes shakeIt{0%,100%{transform:none}20%{transform:translate(-7px,3px)}45%{transform:translate(6px,-4px)}70%{transform:translate(-4px,-2px)}}
+/* ---------- modals ---------- */
+.modalWrap{position:absolute;inset:0;z-index:60;background:rgba(20,12,34,.66);display:none;align-items:center;justify-content:center;padding:16px}
+.modalWrap.on{display:flex}
+.modal{background:var(--paper);border:4px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 var(--ink);max-width:min(680px,96vw);max-height:92dvh;overflow-y:auto;padding:20px 24px;text-align:center;width:100%}
+.modal h2{margin:.1em 0 .35em;font-size:clamp(24px,5vw,38px)}
+.modal p{font-weight:700;line-height:1.6;margin:.45em 0}
+.modal .btnCol{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.modal .btnCol button,.modal .btnRow button{padding:.65em 1.2em;font-size:clamp(15px,2.6vw,20px)}
+.modal .btnRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.primaryBtn{background:var(--accent)!important;color:#fff}
+.resultStars{font-size:42px;color:#f5a623;letter-spacing:8px;text-shadow:2px 2px 0 var(--ink)}
+.upgradeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.upgradeCard{padding:16px 10px;font-size:16px;line-height:1.5;background:#fff}
+.upgradeCard .uIcon{font-size:36px;display:block}
+.switchRow{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;margin-top:10px}
+.switchRow button{padding:.4em 1em;border-radius:999px}
+#rotateHint{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:rgba(43,33,24,.85);color:#fff;border-radius:999px;padding:5px 14px;font-weight:800;font-size:13px;text-align:center;display:none;pointer-events:none;white-space:nowrap}
+@media (orientation:portrait) and (max-width:760px){
+ #rotateHint{display:block;top:54px}
+ #app{max-width:100vw}
+ #hud{gap:4px;padding:6px}
+ .hudPill{font-size:11px;padding:.3em .55em;white-space:nowrap}
+ .hudBtn{font-size:11px;padding:.3em .55em;white-space:nowrap}
+ #hudTime{display:none}
+ #prompt{top:96px;font-size:15px}
+ #blockBar{height:auto;max-height:none}
+ #queue{grid-template-columns:repeat(4,1fr);grid-auto-rows:52px;height:auto}
+ #queueLabel{writing-mode:horizontal-tb}
+ .block{min-height:52px;height:52px}
+ .unit{width:78px!important}
+ .unit.enemy{width:66px!important}
+ .unit.bossUnit{width:140px!important}
+ .unit .uName{font-size:10px}
+ #units .unit.hero:nth-child(1){margin-left:30px}
+ #units .unit.hero:nth-child(3){margin-left:-30px}
+}
+@media (max-height:480px){.teamPreview img{max-height:24vh}h1.title{font-size:clamp(22px,7vh,40px)}}
+button{min-height:44px!important}</style>
+</head>
+<body><a href="../" style="position:fixed;left:10px;top:10px;z-index:9999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">← Games Hall 游戏大厅</a>
+<div id="app">
+  <!-- HOME -->
+  <section id="home" class="screen on">
+    <img id="homeBg" src="img/bg1.jpg" alt="" onerror="this.style.display='none'">
+    <div class="topBar">
+      <button id="langBtn" aria-label="Language">EN</button>
+      <button id="soundBtn" aria-label="Sound">🔊</button>
+      <button id="aboutBtn" aria-label="About">ⓘ</button>
+    </div>
+    <div class="homeInner">
+      <h1 class="title" id="gameTitle">方块远征队</h1>
+      <div class="subtitle" data-i18n="tagline">点同色方块释放技能，连得越多越强。</div>
+      <div class="teamPreview" id="teamPreview"></div>
+      <button class="bigBtn" id="startBtn">▶ 出发</button>
+      <div class="menuRow">
+        <button id="stageBtn" data-i18n="stages">🗺 关卡</button>
+        <button id="teamBtn" data-i18n="team">👥 阵容</button>
+        <button id="endlessBtn" data-i18n="endless">♾ 无尽</button>
+        <button id="howBtn" data-i18n="how">❓ 怎么玩</button>
+      </div>
+      <div class="aiNote" data-i18n="aiShort">美术由 AI 生成 · AI-generated art</div>
+    </div>
+  </section>
+
+  <!-- STAGES -->
+  <section id="stages" class="screen panelScreen">
+    <div class="backRow"><button class="backHome" data-i18n="back">← 返回</button><h2 data-i18n="chooseStage">选择关卡</h2></div>
+    <p class="hint" data-i18n="stageHint">关卡间满血、无限重试。通关解锁新英雄与功能。</p>
+    <div class="stageGrid" id="stageGrid"></div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="screen panelScreen">
+    <div class="backRow"><button class="backHome" data-i18n="back">← 返回</button><h2 data-i18n="chooseTeam">选 3 名英雄排位</h2>
+      <button id="teamStartBtn" class="primaryBtn" data-i18n="startBattle">▶ 开始战斗</button></div>
+    <p class="hint" data-i18n="teamHint">点英雄加入队伍；前排先挨打，后排更安全（但敌方刺客会切后排）。用 ←→ 调整站位。</p>
+    <div id="assistRow"></div>
+    <div class="slots" id="slots"></div>
+    <div class="heroGrid" id="heroGrid"></div>
+  </section>
+
+  <!-- BATTLE -->
+  <section id="battle" class="screen">
+    <div id="field">
+      <img id="bgImg" src="img/bg1.jpg" alt="" onerror="this.style.opacity=0">
+      <div id="tint"></div><div id="weather"></div>
+      <div id="hud">
+        <span class="hudPill" id="hudStage">Stage 1</span>
+        <span class="hudPill" id="hudWave">Wave 1/3</span>
+        <span class="hudPill" id="hudTime">0:00</span>
+        <span class="spacer"></span>
+        <button class="hudBtn" id="speedBtn">1×</button>
+        <button class="hudBtn" id="pauseBtn">⏸</button>
+        <button class="hudBtn" id="battleSoundBtn">🔊</button>
+        <button class="hudBtn" id="retreatBtn" data-i18n="retreat">撤退</button>
+      </div>
+      <div id="bossBarWrap"><div class="bossName" id="bossName"></div>
+        <div id="bossBarOuter"><div id="bossBar"></div></div></div>
+      <div id="prompt"></div>
+      <div id="banner"></div>
+      <div id="units"></div>
+      <div id="fx"></div>
+    </div>
+    <div id="blockBar">
+      <div id="queueLabel" data-i18n="blocks">方块</div>
+      <div id="queue"></div>
+    </div>
+  </section>
+
+  <!-- RESULT / generic modal -->
+  <div class="modalWrap" id="modalWrap"><div class="modal" id="modalBox"></div></div>
+</div>
+<div id="rotateHint">📱 横屏体验更佳 · Rotate for landscape</div>
+<script>
+'use strict';
+/*PURE_START*/
+/* ===== Data (per design doc 2026-12-19) ===== */
+const CHAIN_MULT=[0,1.00,3.40,6.50];           // 1/2/3-chain skill ratio vs 1-chain (per-block value rises with chain)
+const QUEUE_CELLS=8, BLOCK_INTERVAL=1.5, CLICK_CD=0.25;
+const HEROES={
+  knight:   {img:'img/knight.png',   emoji:'🛡️',color:'#e4572e',hp:1400,atk:55, spd:1.2,skillPct:[70,240,455], unlockStage:0},
+  archer:   {img:'img/archer.png',   emoji:'🏹',color:'#37c978',hp:700, atk:80, spd:0.8,skillPct:[140,470,910],unlockStage:0},
+  mage:     {img:'img/mage.png',     emoji:'🔮',color:'#7b5ea7',hp:650, atk:70, spd:1.1,skillPct:[85,290,560],unlockStage:0},
+  priest:   {img:'img/cleric.png',   emoji:'✨',color:'#f2b705',hp:750, atk:50, spd:1.0,skillPct:[70,235,170], unlockStage:1},
+  berserker:{img:'img/berserker.png',emoji:'🪓',color:'#c0392b',hp:950, atk:95, spd:1.0,skillPct:[140,470,910],unlockStage:4},
+  assassin: {img:'img/assassin.png', emoji:'🗡️',color:'#34495e',hp:800, atk:75, spd:0.9,skillPct:[155,530,975],unlockStage:5}
+};
+const HERO_ORDER=['knight','archer','mage','priest','berserker','assassin'];
+/* enemy type multipliers vs normal: archer hp.7/atk.9, heavy 2.4/1.8, assassin .8/1.6 (cuts back row), shaman .9/.6 heals ally 40/2s */
+const ENEMY_TYPES={
+  normal:  {hpMul:1,  atkMul:1,  spd:1.4,range:9, walk:5.2},
+  archer:  {hpMul:0.7,atkMul:0.9,spd:1.6,range:34,walk:4.6},
+  heavy:   {hpMul:2.4,atkMul:1.8,spd:1.9,range:10,walk:3.1},
+  assassin:{hpMul:0.8,atkMul:1.6,spd:1.1,range:8, walk:7.4},
+  shaman:  {hpMul:0.9,atkMul:0.6,spd:1.7,range:30,walk:4.2}
+};
+const ENEMY_IMG={slime:'img/slime.png',mushroom:'img/mushroom.png',goblin:'img/goblin-archer.png',
+  skeleton:'img/skeleton.png',shadowmage:'img/shadow-mage.png',boar:'img/boar.png',boss:'img/boss.png'};
+const ENEMY_EMOJI={slime:'🟢',mushroom:'🍄',goblin:'👺',skeleton:'💀',shadowmage:'🧙',boar:'🐗',boss:'👹'};
+/* stage: composition counts + base normal hp/atk from design table; 3 waves (stage1 scripted) */
+const STAGES=[
+ {n:1, comp:{normal:10},hp:770,atk:15,bg:'img/bg1.jpg',tint:'transparent',normalImg:'slime'},
+ {n:2, comp:{normal:9,archer:2},hp:800,atk:18,bg:'img/bg1.jpg',tint:'#ff9a3d',normalImg:'mushroom'},
+ {n:3, comp:{normal:9,archer:3},hp:820,atk:22,bg:'img/bg3.jpg',tint:'#bfe3ff',normalImg:'skeleton'},
+ {n:4, comp:{normal:8,archer:2,heavy:1},hp:850,atk:27,bg:'img/bg3.jpg',tint:'#1c2a6b',normalImg:'skeleton'},
+ {n:5, comp:{normal:8,archer:3,heavy:1},hp:880,atk:32,bg:'img/bg3.jpg',tint:'#243b6b',weather:'rain',normalImg:'mushroom',fast:true},
+ {n:6, comp:{normal:7,archer:3,heavy:1,assassin:2},hp:900,atk:38,bg:'img/bg2.jpg',tint:'transparent',normalImg:'skeleton'},
+ {n:7, comp:{normal:7,archer:3,heavy:2,shaman:1},hp:880,atk:47,bg:'img/bg2.jpg',tint:'#ff8a3d',normalImg:'mushroom',bomber:2},
+ {n:8, comp:{normal:6,archer:4,heavy:2,assassin:2},hp:920,atk:54,bg:'img/bg2.jpg',tint:'#cfe8ff',weather:'snow',normalImg:'boar'},
+ {n:9, comp:{normal:6,archer:3,heavy:2,assassin:2,shaman:1},hp:980,atk:60,bg:'img/bg3.jpg',tint:'#141c4d',normalImg:'skeleton'},
+ {n:10,comp:{normal:6,archer:4,heavy:3,assassin:2,shaman:1},hp:950,atk:64,bg:'img/bg2.jpg',tint:'#8a2b12',normalImg:'boar'},
+ {n:11,comp:{},hp:0,atk:0,bg:'img/bg2.jpg',tint:'#7a1d08',normalImg:'skeleton',boss:true}
+];
+/* Boss tuning: HP/ATK/enrage unchanged. Punish spending every block as a 1-chain:
+   slam 160->300, charge-shield blast 200->650, and an uninterrupted blast melts
+   shields so this boss's later slams pierce shields by half (interrupt with any
+   3-chain to avoid all of it; a saved Knight shield / Priest heal covers the slam). */
+const BOSS={hp:26000,atk:65,spd:1.6,slamEvery:18,slamDmg:300,blastDmg:650,summonAt:[0.70,0.40],enrageAt:180};
+/* ===== Pure queue logic (unit-tested) ===== */
+function queueUnits(q){return q.reduce((s,b)=>s+b.chain,0);}
+/* add one generated block: merges into last block if same hero & chain<3 (cap).
+   Returns 'merged'|'added'|'discarded' (queue full = 8 cells). */
+function addBlockToQueue(q,hero){
+  const last=q[q.length-1];
+  if(queueUnits(q)>=QUEUE_CELLS)return 'discarded';
+  if(last&&last.hero===hero&&last.chain<3){last.chain++;return 'merged';}
+  q.push({hero:hero,chain:1});return 'added';
+}
+/* pity: hero missing 7 straight generations is forced; after 4 straight of same hero, force a change */
+function pickNextHero(team,genState,rng){
+  rng=rng||Math.random;
+  let forced=null,worst=-1;
+  team.forEach(h=>{const miss=genState.since[h]||0;if(miss>=7&&miss>worst){worst=miss;forced=h;}});
+  let pick=forced;
+  if(!pick){
+    let pool=team.slice();
+    if(genState.streak>=4&&pool.length>1)pool=pool.filter(h=>h!==genState.last);
+    pick=pool[Math.floor(rng()*pool.length)];
+  }
+  team.forEach(h=>{genState.since[h]=(h===pick)?0:(genState.since[h]||0)+1;});
+  genState.streak=(genState.last===pick)?genState.streak+1:1;
+  genState.last=pick;
+  return pick;
+}
+/* after removing a block, scan neighbours: adjacent same-hero blocks merge (cap 3, leftover stays) */
+function mergeAdjacent(q){
+  let changed=true;
+  while(changed){changed=false;
+    for(let i=0;i<q.length-1;i++){
+      if(q[i].hero===q[i+1].hero&&q[i].chain<3){
+        const total=q[i].chain+q[i+1].chain;
+        q[i].chain=Math.min(3,total);
+        if(total>3)q[i+1].chain=total-3;else q.splice(i+1,1);
+        changed=true;break;
+      }
+    }
+  }
+  return q;
+}
+function splitWaves(comp,waveCount){
+  const list=[];
+  Object.keys(comp).forEach(t=>{for(let i=0;i<comp[t];i++)list.push(t);});
+  /* interleave types so later waves mix specials in */
+  const waves=Array.from({length:waveCount},()=>[]);
+  const normals=list.filter(t=>t==='normal'),specials=list.filter(t=>t!=='normal');
+  normals.forEach((t,i)=>waves[Math.min(waveCount-1,Math.floor(i*waveCount/Math.max(1,normals.length)))].push(t));
+  /* specials weighted to later waves (peak-valley-peak) */
+  specials.forEach((t,i)=>{const f=specials.length?i/specials.length:0;
+    waves[f<0.2?0:f<0.55?Math.min(1,waveCount-1):waveCount-1].push(t);});
+  return waves.filter(w=>w.length);
+}
+function enemyStats(stage,type,scale){
+  const t=ENEMY_TYPES[type];scale=scale||1;
+  return {hp:Math.round(stage.hp*t.hpMul*scale),atk:Math.round(stage.atk*t.atkMul*scale)};
+}
+/*PURE_END*/
+
+/* ===== i18n ===== */
+const STR={
+ zh:{tagline:'点同色方块释放技能，连得越多越强。',stages:'🗺 关卡',team:'👥 阵容',endless:'♾ 无尽',how:'❓ 怎么玩',
+  aiShort:'美术由 AI 生成 · AI-generated art',back:'← 返回',chooseStage:'选择关卡',
+  stageHint:'关卡间满血、无限重试。通关解锁新英雄与功能。',chooseTeam:'选 3 名英雄排位',startBattle:'▶ 开始战斗',
+  teamHint:'点英雄加入队伍；前排先挨打，后排更安全（但敌方刺客会切后排）。用 ←→ 调整站位。',
+  retreat:'撤退',blocks:'方块',start:'▶ 出发',continueStage:s=>'▶ 继续 · 第 '+s+' 关',
+  stageName:s=>s===11?'👹 Boss 战':'第 '+s+' 关',endlessName:'♾ 无尽模式',locked:'🔒 未解锁',
+  unlockAfter:s=>'通关第 '+s+' 关解锁',bestWave:w=>'最高纪录：第 '+w+' 波',wave:(a,b)=>'第 '+a+'/'+b+' 波',waveN:a=>'第 '+a+' 波',
+  front:'前排',mid:'中排',backPos:'后排',needThree:'需要选满 3 名英雄',remove:'移出',
+  victory:'🎉 胜利！',defeat:'💀 队伍倒下了',nextStage:'下一关 ▶',retry:'↻ 同阵容重试',changeTeam:'👥 换阵容',home:'🏠 主页',
+  timeUsed:s=>'⏱ 用时 '+s,unlockedNew:x=>'🔓 新解锁：'+x,
+  priestName:'牧师',berserkerName:'狂战士',assassinName:'刺客',speed2:'2 倍速',bossUnlock:'Boss 战',endlessUnlock:'无尽模式',
+  causeTitle:'死因：',gapTitle:'差多少：',tipTitle:'建议：',
+  causeBy:(src,who)=>src+' 把 '+who+' 打倒了（承受伤害最高）',causeSlam:'Boss 的全屏重击收割了残血队伍',
+  causeAssassin:'敌方刺客切后排，后排先倒下了',causeGeneric:'敌人火力太猛，队伍被逐个击破',
+  gapEnemies:(n,p)=>'还剩 '+n+' 只敌人（总血量约 '+p+'%）',gapBoss:p=>'Boss 还剩 '+p+'% 血量',
+  tipPriest:'带上牧师，攒 3 消治疗块救残血。',tipKnight:'让骑士站前排，3 消给全队护盾+嘲讽。',
+  tipSave3:'别乱点 1 消，攒 3 消（约 6.5 倍）打关键目标。',tipArcher:'带神射手/法师清后排弓手与萨满。',
+  tipBoss:'Boss 红圈预警时留骑士护盾或牧师治疗；蓄力护盾必须用 3 消打断，爆炸会熔毁护盾、让之后重击一半无视护盾。',
+  assistTitle:'🛟 助战模式',assistDesc:'连败后可开启：敌人攻击 -15%，无惩罚、无标记。',assistOn:'助战：开',assistOff:'助战：关',
+  tut1:'👆 点骑士方块，放技能！',tut2:'两个相连方块更强（约 3.4 倍），点它！',tut3:'法师 3 连凑齐了！点它全体攻击（约 6.5 倍）！',
+  tut4:'🛡 精英史莱姆有护甲：普通攻击几乎打不动，攒 3 消打碎它！',tutWait:'⏳ 方块生成中，凑齐了再点…',tutNotReady:'⏳ 还没凑齐，等方块合并！',tutArmor:'🛡 护甲挡住了！攒 3 消才能打碎！',tutArmorBreak:'💥 护甲打碎了！',skipTut:'跳过教学 ▶',chain3:'3 消！',chain2:'2 消！',
+  bossName:'熔甲巨魔王',bossWarn:'⚠ Boss 重击预警！留护盾/治疗！',bossShield:'🛡 Boss 蓄力护盾——用 3 消打断！爆炸 650 并熔毁护盾，之后重击一半无视护盾！',
+  bossBlast:'💥 蓄力爆炸熔毁了护盾！之后重击一半无视护盾，留治疗！',
+  bossSummon:'Boss 召唤了小怪！',bossEnrage:'🔥 Boss 狂暴了！',bossInterrupted:'💥 打断成功！Boss 眩晕！',
+  endlessOver:w=>'无尽模式结束 · 到达第 '+w+' 波',newRecord:'🏆 新纪录！',
+  upgradeTitle:'⭐ 选择强化',upSpeed:'方块生成加速',upSpeedD:'生成间隔 -0.2 秒',upChain:'3 消强化',upChainD:'3 消技能伤害/治疗 +25%',
+  upHealShield:'治疗带盾',upHealShieldD:'牧师技能额外给全队护盾',upAtk:'全队攻击 +15%',upAtkD:'普攻与技能都变强',upHeal:'全队回复 40%',upHealD:'立刻治疗并复活？不，只治疗存活者',
+  paused:'⏸ 已暂停',resume:'▶ 继续',quitBattle:'🏠 放弃本局',
+  howTitle:'❓ 怎么玩',howBody:'<p>小队自动战斗，你只点底部方块。</p><p>🟧 点方块 = 对应英雄放技能<br>🟧🟧 相邻同色自动合并，2 消约 3.4 倍<br>🟧🟧🟧 3 消封顶约 6.5 倍，带质变效果；点掉中间块，两边同色也会合并</p><p>方块每 1.5 秒生成 1 块，队列 8 格，满了新块会被丢弃——别囤太久！</p><p>6 名英雄选 3 名排前/中/后排，打通 10 关 + Boss，解锁无尽模式。无抽卡、无体力、无付费墙。</p>',
+  aboutTitle:'ⓘ 关于',aboutBody:'<p><b>方块远征队 / Blockbound Heroes</b></p><p>🤖 <b>AI 披露：</b>本游戏的角色与背景美术由 AI 图像生成工具制作，音效与音乐由 WebAudio 程序合成，代码由 AI 辅助编写。所有角色均为原创设计。</p><p>免费游玩，可自愿支持。存档保存在本机浏览器（localStorage），无账号、无追踪。</p>',
+  close:'关闭',soundHint:'🔊 声音默认开启，点右上角喇叭可关闭',endlessLocked:'通关 Boss 后解锁无尽模式',
+  heroNames:{knight:'铁壁骑士',berserker:'狂战士',archer:'神射手',mage:'元素法师',priest:'牧师',assassin:'刺客'},
+  heroRoles:{knight:'坦克 · 护盾嘲讽',berserker:'爆发 · 斩杀',archer:'持续 · 连射暴击',mage:'群伤 · 减速眩晕',priest:'治疗 · 净化',assassin:'切后排 · 必暴'},
+  heroSkills:{knight:'技能：打击前排 70/240/455%，给自己护盾；3 消全队大护盾+嘲讽 3 秒。被动减伤 20%。',
+   berserker:'技能：单体 140/470/910%；3 消对残血（<30%）+50%。半血以下攻击 +25%。',
+   archer:'技能：总 140/470/910% 分 3/5/8 箭随机目标；3 消减速 30%。普攻 15% 暴击×2。',
+   mage:'技能：全体 85/290/560%；2 消减速，3 消眩晕 1.2 秒。普攻溅射 35%。',
+   priest:'技能：治疗最低血队友 70/235%，3 消全队各 170%+净化。普攻奶最低血 12。',
+   assassin:'技能：切后排单体 155/530/975%；3 消打最低血目标必暴击。'},
+  enemyNames:{normal:'小怪',archer:'弓手',heavy:'重甲',assassin:'刺客',shaman:'萨满',boss:'熔甲巨魔王'},
+  hp:'生命',atk:'攻击',spd:'攻速',perSec:'/秒',recommended:'推荐阵容提示：带治疗 + 群伤会稳很多。'},
+ en:{tagline:'Tap matching blocks to unleash skills — longer chains hit harder.',stages:'🗺 Stages',team:'👥 Team',endless:'♾ Endless',how:'❓ How to Play',
+  aiShort:'AI-generated art · 美术由 AI 生成',back:'← Back',chooseStage:'Choose a Stage',
+  stageHint:'Full heal between stages, unlimited retries. Clear stages to unlock heroes & features.',chooseTeam:'Pick 3 Heroes & Positions',startBattle:'▶ Start Battle',
+  teamHint:'Tap a hero to add them. Front row takes hits first; back row is safer (but enemy assassins dive the back). Use ←→ to reorder.',
+  retreat:'Retreat',blocks:'BLOCKS',start:'▶ Start',continueStage:s=>'▶ Continue · Stage '+s,
+  stageName:s=>s===11?'👹 Boss Fight':'Stage '+s,endlessName:'♾ Endless Mode',locked:'🔒 Locked',
+  unlockAfter:s=>'Clear Stage '+s+' to unlock',bestWave:w=>'Best: Wave '+w,wave:(a,b)=>'Wave '+a+'/'+b,waveN:a=>'Wave '+a,
+  front:'Front',mid:'Mid',backPos:'Back',needThree:'Pick exactly 3 heroes',remove:'Remove',
+  victory:'🎉 Victory!',defeat:'💀 Your party fell',nextStage:'Next Stage ▶',retry:'↻ Retry Same Team',changeTeam:'👥 Change Team',home:'🏠 Home',
+  timeUsed:s=>'⏱ Time '+s,unlockedNew:x=>'🔓 Unlocked: '+x,
+  priestName:'Priest',berserkerName:'Berserker',assassinName:'Assassin',speed2:'2× Speed',bossUnlock:'Boss Fight',endlessUnlock:'Endless Mode',
+  causeTitle:'Cause: ',gapTitle:'How close: ',tipTitle:'Tip: ',
+  causeBy:(src,who)=>src+' took down '+who+' (most damage taken)',causeSlam:'The Boss slam finished your low-HP party',
+  causeAssassin:'Enemy assassins dove your back row first',causeGeneric:'Enemy damage overwhelmed the party one by one',
+  gapEnemies:(n,p)=>n+' enemies left (~'+p+'% of their total HP)',gapBoss:p=>'Boss had '+p+'% HP left',
+  tipPriest:'Bring the Priest and save a 3-chain heal for low HP.',tipKnight:'Put the Knight in front; 3-chain shields everyone + taunts.',
+  tipSave3:'Do not spam 1-chains — save 3-chains (~6.5×) for key moments.',tipArcher:'Bring Archer/Mage to clear enemy archers and shamans.',
+  tipBoss:'Save Knight shield / Priest heal for the red slam warning; always break the charge shield with a 3-chain — the blast melts shields so later slams pierce them by half.',
+  assistTitle:'🛟 Assist Mode',assistDesc:'After losing streaks: enemy ATK −15%. No penalty, no mark.',assistOn:'Assist: ON',assistOff:'Assist: OFF',
+  tut1:'👆 Tap the Knight block to use a skill!',tut2:'Two linked blocks are stronger (~3.4×) — tap it!',tut3:'Mage 3-chain ready! Tap for a big AoE (~6.5×)!',
+  tut4:'🛡 The elite slime is armored: normal hits barely scratch it — break it with a 3-chain!',tutWait:'⏳ Blocks are forming — tap when the chain is ready…',tutNotReady:'⏳ Not ready yet — wait for the blocks to merge!',tutArmor:'🛡 Armor blocked it! Only a 3-chain breaks it!',tutArmorBreak:'💥 Armor broken!',skipTut:'Skip tutorial ▶',chain3:'CHAIN 3!',chain2:'CHAIN 2!',
+  bossName:'Molten Troll King',bossWarn:'⚠ Boss slam incoming! Save shield/heal!',bossShield:'🛡 Boss is charging — break it with a 3-chain! The 650 blast melts shields: later slams pierce shields by half!',
+  bossBlast:'💥 The blast melted your shields! Slams now pierce shields by half — save your heals!',
+  bossSummon:'The Boss summoned minions!',bossEnrage:'🔥 The Boss is enraged!',bossInterrupted:'💥 Interrupted! Boss stunned!',
+  endlessOver:w=>'Endless run over · reached Wave '+w,newRecord:'🏆 New record!',
+  upgradeTitle:'⭐ Choose an Upgrade',upSpeed:'Faster Blocks',upSpeedD:'Block interval −0.2s',upChain:'3-Chain Power',upChainD:'3-chain skills +25%',
+  upHealShield:'Heals Grant Shields',upHealShieldD:'Priest skills also shield the party',upAtk:'Party ATK +15%',upAtkD:'Basics and skills hit harder',upHeal:'Heal Party 40%',upHealD:'Heal all living heroes now',
+  paused:'⏸ Paused',resume:'▶ Resume',quitBattle:'🏠 Quit Battle',
+  howTitle:'❓ How to Play',howBody:'<p>Your party fights automatically — you tap the blocks below.</p><p>🟧 Tap a block = that hero uses a skill<br>🟧🟧 Adjacent matching blocks merge; 2-chain ≈ 3.4×<br>🟧🟧🟧 3-chain caps at ~6.5× with bonus effects; tapping a middle block merges matching neighbours</p><p>A new block arrives every 1.5s. The queue holds 8 cells; overflow blocks are discarded — do not hoard forever!</p><p>Pick 3 of 6 heroes, set front/mid/back, clear 10 stages + the Boss, then Endless. No gacha, no stamina, no paywall.</p>',
+  aboutTitle:'ⓘ About',aboutBody:'<p><b>Blockbound Heroes / 方块远征队</b></p><p>🤖 <b>AI disclosure:</b> Character and background art in this game was made with AI image-generation tools; sound effects and music are synthesized with WebAudio; code was written with AI assistance. All characters are original designs.</p><p>Free to play, support if you like. Saves live in your browser (localStorage). No account, no tracking.</p>',
+  close:'Close',soundHint:'🔊 Sound is on by default — tap the speaker (top right) to mute',endlessLocked:'Clear the Boss to unlock Endless',
+  heroNames:{knight:'Ironwall Knight',berserker:'Berserker',archer:'Sharpshooter',mage:'Elemental Mage',priest:'Priest',assassin:'Assassin'},
+  heroRoles:{knight:'Tank · Shield & Taunt',berserker:'Burst · Execute',archer:'Sustained · Crit Arrows',mage:'AoE · Slow & Stun',priest:'Healer · Cleanse',assassin:'Backline · Guaranteed Crit'},
+  heroSkills:{knight:'Skill: hit front enemy 70/240/455% + self shield; 3-chain big party shield + taunt 3s. Passive −20% damage taken.',
+   berserker:'Skill: single target 140/470/910%; 3-chain +50% vs targets below 30% HP. +25% ATK below half HP.',
+   archer:'Skill: 140/470/910% total split into 3/5/8 arrows at random targets; 3-chain slows 30%. Basics crit 15% ×2.',
+   mage:'Skill: all enemies 85/290/560%; 2-chain slows, 3-chain stuns 1.2s. Basics splash 35%.',
+   priest:'Skill: heal lowest-HP ally 70/235%; 3-chain heals all 170% + cleanse. Basics heal lowest ally for 12.',
+   assassin:'Skill: dive the back row for 155/530/975%; 3-chain targets lowest HP and always crits.'},
+  enemyNames:{normal:'Minion',archer:'Archer',heavy:'Heavy Armor',assassin:'Assassin',shaman:'Shaman',boss:'Molten Troll King'},
+  hp:'HP',atk:'ATK',spd:'Speed',perSec:'s',recommended:'Tip: a healer + AoE makes this much safer.'}
+};
+let LANG='zh';
+function t(k){const v=STR[LANG][k];return v!==undefined?v:k;}
+
+/* ===== Save ===== */
+const SAVE_KEY='blockbound_save_v1';
+let save={lang:'zh',sound:true,soundSet:false,cleared:0,team:['knight','archer','mage'],stars:{},
+  fails:{},assist:false,assistUnlocked:false,endlessBest:0,speed2:false,seenHow:false};
+try{const raw=localStorage.getItem(SAVE_KEY);if(raw)save=Object.assign(save,JSON.parse(raw));}catch(e){}
+if(!save.soundSet)save.sound=true; /* sound defaults ON until the player toggles it */
+LANG=save.lang==='en'?'en':'zh';
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
+function heroUnlocked(id){return save.cleared>=HEROES[id].unlockStage;}
+function stageUnlocked(n){return n===1||save.cleared>=n-1;}
+function endlessUnlocked(){return save.cleared>=11;}
+
+/* ===== Audio: WebAudio synth SFX + procedural BGM, default ON (starts on first tap) ===== */
+const AudioSys={ctx:null,master:null,bgmGain:null,bgmTimer:null,step:0,mode:'lobby',lastHit:0,
+ ensure(){if(this.ctx)return true;
+   try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+     this.ctx=new AC();
+     const comp=this.ctx.createDynamicsCompressor();comp.connect(this.ctx.destination);
+     this.master=this.ctx.createGain();this.master.gain.value=0.9;this.master.connect(comp);
+     this.bgmGain=this.ctx.createGain();this.bgmGain.gain.value=0.32;this.bgmGain.connect(this.master);
+   }catch(e){return false;}return true;},
+ tone(freq,freq2,dur,type,vol,when,dest){if(!save.sound||!this.ensure())return;
+   const t0=this.ctx.currentTime+(when||0),o=this.ctx.createOscillator(),g=this.ctx.createGain();
+   o.type=type||'sine';o.frequency.setValueAtTime(freq,t0);
+   if(freq2)o.frequency.exponentialRampToValueAtTime(Math.max(20,freq2),t0+dur);
+   g.gain.setValueAtTime(vol||0.4,t0);g.gain.exponentialRampToValueAtTime(0.001,t0+dur);
+   o.connect(g);g.connect(dest||this.master);o.start(t0);o.stop(t0+dur+0.02);},
+ noise(dur,vol,cutoff){if(!save.sound||!this.ensure())return;
+   const t0=this.ctx.currentTime,len=Math.max(1,this.ctx.sampleRate*dur|0);
+   const buf=this.ctx.createBuffer(1,len,this.ctx.sampleRate),d=buf.getChannelData(0);
+   for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+   const src=this.ctx.createBufferSource();src.buffer=buf;
+   const f=this.ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=cutoff||900;
+   const g=this.ctx.createGain();g.gain.value=vol||0.25;
+   src.connect(f);f.connect(g);g.connect(this.master);src.start(t0);},
+ duck(){if(!this.bgmGain||!this.ctx)return;const t0=this.ctx.currentTime;
+   this.bgmGain.gain.cancelScheduledValues(t0);this.bgmGain.gain.setValueAtTime(0.10,t0);
+   this.bgmGain.gain.linearRampToValueAtTime(0.32,t0+1.1);},
+ click(){this.tone(660,880,0.06,'sine',0.35);},
+ error(){this.tone(220,160,0.12,'square',0.18);},
+ chain(n){const base=[0,660,740,880][n]||660;this.tone(base,base*1.25,0.14,'triangle',0.5);
+   if(n>=2)this.tone(base*1.5,base*1.8,0.16,'triangle',0.4,0.05);
+   if(n>=3){this.tone(1320,1760,0.22,'triangle',0.45,0.1);this.duck();}},
+ hit(){const now=performance.now();if(now-this.lastHit<70)return;this.lastHit=now;
+   this.noise(0.07,0.16,1100);this.tone(150*(0.95+Math.random()*0.1),80,0.08,'sine',0.22);},
+ skill(){this.tone(400,1200,0.25,'sawtooth',0.16);this.noise(0.22,0.10,2400);this.duck();},
+ hurt(){const now=performance.now();if(now-(this.lastHurt||0)<200)return;this.lastHurt=now;
+   this.tone(300,140,0.12,'square',0.14);},
+ heal(){[523,659,784].forEach((f,i)=>this.tone(f,null,0.28,'sine',0.3,i*0.09));},
+ coin(){this.tone(880,1320,0.14,'sine',0.35);this.tone(1320,1760,0.18,'sine',0.3,0.08);},
+ victory(){[523,659,784,1047].forEach((f,i)=>this.tone(f,null,0.4,'triangle',0.45,i*0.14));this.duck();},
+ defeat(){this.tone(392,null,0.35,'triangle',0.4);this.tone(262,null,0.55,'triangle',0.4,0.3);this.duck();},
+ bossWarn(){this.tone(98,null,0.22,'square',0.55);this.tone(98,null,0.22,'square',0.55,0.32);this.duck();},
+ startBgm(mode){this.mode=mode;if(!save.sound||!this.ensure())return;
+   if(this.ctx.state==='suspended')this.ctx.resume();
+   if(this.bgmTimer)return;
+   const lobby=[[261,329,392],[196,246,293],[220,261,329],[174,220,261]];      // C G Am F
+   const battle=[[220,261,329],[174,220,261],[261,329,392],[196,246,293]];    // Am F C G
+   this.bgmTimer=setInterval(()=>{if(!save.sound)return;
+     const chords=this.mode==='battle'?battle:lobby;
+     const bar=Math.floor(this.step/4)%4,beat=this.step%4,ch=chords[bar];
+     if(beat===0)ch.forEach(f=>this.tone(f,null,1.7,'triangle',0.11,0,this.bgmGain));
+     if(this.mode==='battle'&&beat%2===0)this.tone(ch[0]/2,null,0.22,'sine',0.20,0,this.bgmGain);
+     if(beat===2&&Math.random()<0.75)this.tone(ch[1+((Math.random()*2)|0)]*2,null,0.35,'sine',0.10,0,this.bgmGain);
+     this.step++;
+   },this.mode==='battle'?500:652);},
+ stopBgm(){if(this.bgmTimer){clearInterval(this.bgmTimer);this.bgmTimer=null;}},
+ setEnabled(on){save.sound=on;save.soundSet=true;persist();
+   if(on){this.ensure();if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();this.startBgm(this.mode);this.click();}
+   else{this.stopBgm();if(this.ctx)this.ctx.suspend();}
+   refreshSoundBtns();}
+};
+document.addEventListener('visibilitychange',()=>{if(!AudioSys.ctx)return;
+  if(document.hidden)AudioSys.ctx.suspend();
+  else if(save.sound)AudioSys.ctx.resume();});
+
+/* ===== Battle engine ===== */
+const $=id=>document.getElementById(id);
+let G=null, selTeam=(save.team||[]).filter(id=>HEROES[id]&&heroUnlocked(id)), pendingStage=1;
+if(selTeam.length!==3)selTeam=['knight','archer','mage'];
+function fmtTime(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function aliveHeroes(){return G.heroes.filter(h=>h.alive);}
+function aliveEnemies(){return G.enemies.filter(e=>e.alive);}
+function frontHero(){const a=aliveHeroes();return a.length?a.reduce((m,h)=>h.x>m.x?h:m):null;}
+function backHero(){const a=aliveHeroes();return a.length?a.reduce((m,h)=>h.x<m.x?h:m):null;}
+function lowestHero(){const a=aliveHeroes();return a.length?a.reduce((m,h)=>h.hp/h.max<m.hp/m.max?h:m):null;}
+function frontEnemy(){const a=aliveEnemies().filter(e=>e.x<94);return a.length?a.reduce((m,e)=>e.x<m.x?e:m):null;}
+function backEnemy(){const a=aliveEnemies().filter(e=>e.x<94);if(!a.length)return null;
+  const pri=a.filter(e=>e.type==='archer'||e.type==='shaman');
+  const pool=pri.length?pri:a;return pool.reduce((m,e)=>e.x>m.x?e:m);}
+function lowestEnemy(){const a=aliveEnemies();return a.length?a.reduce((m,e)=>e.hp<m.hp?e:m):null;}
+function schedule(delay,fn){G.timers.push({t:G.time+delay,fn:fn});}
+function showPrompt(txt,sticky){const p=$('prompt');if(!txt){p.style.display='none';return;}
+  p.innerHTML=txt;p.style.display='block';
+  if(!sticky){const mine=txt;setTimeout(()=>{if(p.innerHTML===mine)p.style.display='none';},4200);}}
+function showBanner(txt){const b=$('banner');b.textContent=txt;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
+
+function makeUnitEl(kind,img,emoji,name,widthCss){
+  const el=document.createElement('div');el.className='unit '+kind;el.style.width=widthCss;
+  el.innerHTML='<div class="uName">'+name+'</div><div class="shieldBar"><div style="width:0%"></div></div>'+
+    '<div class="hpOuter"><div class="hpBar" style="width:100%"></div></div>'+
+    '<div class="stunStars">💫💫</div><div class="inner"><img src="'+img+'" alt=""><div class="fallback">'+emoji+'</div></div>'+
+    '<div class="ring"></div><div class="warnRing"></div><div class="shadow"></div>';
+  el.querySelector('img').onerror=function(){el.classList.add('noimg');};
+  $('units').appendChild(el);return el;
+}
+function startBattle(stageNum){
+  closeModal();
+  const endless=stageNum==='endless';
+  const stage=endless?STAGES[9]:STAGES[stageNum-1];
+  const team=selTeam.slice();
+  save.team=team;persist();
+  G={stageNum:stageNum,endless:endless,stage:stage,team:team,heroes:[],enemies:[],queue:[],
+    genState:{since:{},last:null,streak:0},genTimer:BLOCK_INTERVAL,blockInterval:BLOCK_INTERVAL,
+    clickCd:0,time:0,waveIdx:0,waves:[],spawnQueue:[],spawnTimer:0,phase:'fight',walkTimer:0,
+    speed:1,paused:false,over:false,timers:[],particles:[],dmgBy:{},lastKiller:null,slamKills:0,
+    upgrades:{chainMul:1,healShield:false,atkMul:1},endlessWave:0,bombersLeft:stage.bomber||0,
+    tutorialStep:-1,holdCombat:false,tutReady:false,tauntUntil:0,tauntHero:null,assist:save.assist&&save.assistUnlocked,
+    totalEnemyHp:0,kills:0};
+  team.forEach(h=>G.genState.since[h]=0);
+  $('units').innerHTML='';$('fx').innerHTML='';
+  const bg=$('bgImg');bg.style.opacity=1;bg.src=endless?'img/bg3.jpg':stage.bg;
+  $('tint').style.background=endless?'#1c2a6b':stage.tint;
+  buildWeather(endless?null:stage.weather);
+  $('bossBarWrap').style.display='none';showPrompt('');
+  /* heroes: slot0 front (rightmost), slot2 back */
+  const xs=[30,21,12],bots=[12.5,15.5,18.5];
+  team.forEach((id,i)=>{const d=HEROES[id];
+    const el=makeUnitEl('hero',d.img,d.emoji,t('heroNames')[id],'clamp(62px,13vw,126px)');
+    G.heroes.push({id:id,slot:i,x:xs[i],bottom:bots[i],hp:d.hp,max:d.hp,atk:d.atk,spd:d.spd,
+      cd:0.4+i*0.25,alive:true,shield:0,el:el,lunge:0,flash:0,phase:Math.random()*6.28});});
+  showScreen('battle');
+  AudioSys.mode='battle';if(save.sound)AudioSys.startBgm('battle');
+  const isTutorial=!endless&&stageNum===1&&save.cleared<1;
+  if(isTutorial){startTutorial();}
+  else{
+    team.forEach(id=>addBlockToQueue(G.queue,id)); /* opening: 1 block per hero */
+    if(endless){nextEndlessWave();}
+    else if(stage.boss){G.waves=[['boss']];startWave(0);
+      showBanner(t('bossName'));AudioSys.bossWarn();}
+    else{G.waves=splitWaves(stage.comp,3);startWave(0);}
+  }
+  renderQueue();updateHud();
+}
+function buildWeather(kind){const w=$('weather');w.innerHTML='';if(!kind)return;
+  for(let i=0;i<46;i++){const d=document.createElement('div');
+    d.className=kind==='rain'?'rainDrop':'snowDot';
+    d.style.left=(Math.random()*100)+'%';d.style.animationDelay=(Math.random()*2)+'s';
+    w.appendChild(d);}}
+function startWave(i){G.waveIdx=i;G.phase='fight';
+  G.spawnQueue=G.waves[i].slice();G.spawnTimer=0.2;updateHud();}
+function endlessComp(w){
+  const comp={normal:5+Math.min(7,Math.floor(w/2))};
+  if(w>=2)comp.archer=1+Math.min(4,Math.floor(w/3));
+  if(w>=3)comp.heavy=Math.min(3,Math.floor(w/4)+ (w%5===0?1:0));
+  if(w>=4)comp.assassin=Math.min(3,Math.floor(w/5)+1);
+  if(w>=6)comp.shaman=Math.min(2,Math.floor(w/7)+1);
+  return comp;
+}
+function nextEndlessWave(){
+  G.endlessWave++;G.phase='fight';const w=G.endlessWave;
+  if(w%10===0){G.spawnQueue=['bossReplica'];showBanner(t('bossName'));AudioSys.bossWarn();}
+  else{const comp=endlessComp(w);G.spawnQueue=[];
+    Object.keys(comp).forEach(ty=>{for(let i=0;i<comp[ty];i++)G.spawnQueue.push(ty);});
+    if(w%5===0)G.spawnQueue.push('elite');}
+  G.spawnTimer=0.3;updateHud();
+}
+function spawnEnemy(type,opts){
+  opts=opts||{};if(type==='elite')opts._elite=true;const stage=G.stage;
+  let visual=opts.visual,hp,atk,spd,range,walk,isBoss=false;
+  if(type==='boss'||type==='bossReplica'){
+    isBoss=true;visual='boss';
+    const scale=type==='bossReplica'?Math.pow(1.05,G.endlessWave-1)*0.35:1;
+    hp=Math.round(BOSS.hp*scale);atk=Math.round(BOSS.atk*Math.min(1.6,scale));spd=BOSS.spd;range=13;walk=3.4;
+  }else{
+    const realType=type==='elite'?'heavy':type;
+    const scale=G.endless?Math.pow(1.05,G.endlessWave-1):1;
+    const base=G.endless?{hp:850,atk:18}:stage;
+    const st=enemyStats(base,realType,scale);
+    hp=st.hp;atk=st.atk;
+    if(type==='elite'){hp=Math.round(hp*2.0);atk=Math.round(atk*1.3);}
+    if(stage.fast&&realType==='normal')hp=Math.round(hp*0.62);
+    const td=ENEMY_TYPES[realType];spd=td.spd;range=td.range;walk=td.walk*(stage.fast&&realType==='normal'?1.7:1);
+    visual=visual||(realType==='archer'?'goblin':realType==='heavy'?'boar':
+      realType==='assassin'?'skeleton':realType==='shaman'?'shadowmage':stage.normalImg);
+    type=realType;
+  }
+  if(G.assist)atk=Math.round(atk*0.85);
+  if(opts.hp)hp=opts.hp;if(opts.atk!==undefined)atk=opts.atk;
+  const lane=G.enemies.length%3;
+  const width=isBoss?'clamp(150px,27vw,270px)':type==='heavy'||opts.elite?'clamp(74px,14vw,132px)':'clamp(54px,11vw,104px)';
+  const name=isBoss?t('bossName'):t('enemyNames')[type]||'';
+  const el=makeUnitEl('enemy'+(isBoss?' bossUnit':'')+(opts.elite||opts._elite?' eliteUnit':''),ENEMY_IMG[visual],ENEMY_EMOJI[visual],name,width);
+  const e={type:type,visual:visual,x:opts.x||97,bottom:11.5+lane*3.2,hp:hp,max:hp,atk:atk,spd:spd,
+    range:range,walk:walk,cd:0.8+Math.random()*0.5,alive:true,el:el,lane:lane,isBoss:isBoss,
+    elite:!!opts.elite||!!opts._elite,slowUntil:0,slowMul:1,stunUntil:0,lunge:0,flash:0,phase:Math.random()*6.28,
+    healCd:2,summoned:{},slamTimer:BOSS.slamEvery,slamWarned:false,shieldPhaseDone:false,shieldMelted:false,
+    shieldUntil:0,enraged:false,bomber:false,fuse:-1,stopX:opts.stopX||null};
+  if(G.stage.bomber&&type==='normal'&&G.bombersLeft>0&&!G.endless){e.bomber=true;G.bombersLeft--;}
+  G.enemies.push(e);G.totalEnemyHp+=hp;
+  if(isBoss){$('bossBarWrap').style.display='block';$('bossName').textContent=t('bossName');
+    $('field').classList.remove('shake');void $('field').offsetWidth;$('field').classList.add('shake');
+    burst(e.x,18,'#c9a06a',18);}
+  return e;
+}
+/* ===== FX ===== */
+function fieldXY(xPct,bottomPct){const f=$('field');return [xPct/100*f.clientWidth,(1-bottomPct/100)*f.clientHeight];}
+function dmgNum(x,bottom,text,color,size){
+  const el=document.createElement('div');el.className='dmgNum';el.textContent=text;
+  el.style.left=x+'%';el.style.bottom=bottom+'%';el.style.color=color||'#fff';
+  el.style.fontSize=(size||20)+'px';$('fx').appendChild(el);
+  setTimeout(()=>el.remove(),900);
+}
+function burst(x,bottom,color,n,emoji){
+  const f=$('field'),[px,py]=fieldXY(x,bottom);
+  for(let i=0;i<(n||10);i++){const el=document.createElement('div');
+    el.className=emoji?'proj':'particle';
+    if(emoji){el.textContent=emoji;el.style.fontSize='17px';}
+    else{const s=5+Math.random()*7;el.style.width=s+'px';el.style.height=s+'px';el.style.background=color;}
+    el.style.left=px+'px';el.style.top=py+'px';$('fx').appendChild(el);
+    G.particles.push({el:el,x:px,y:py,vx:(Math.random()-0.5)*260,vy:-60-Math.random()*190,life:0.65+Math.random()*0.35});
+  }
+}
+function projectile(from,to,emoji,color){
+  const f=$('field'),[x1,y1]=fieldXY(from.x,from.bottom+13),[x2,y2]=fieldXY(to.x,to.bottom+11);
+  const el=document.createElement('div');el.className='proj';el.textContent=emoji;
+  el.style.left=x1+'px';el.style.top=y1+'px';$('fx').appendChild(el);
+  G.particles.push({el:el,x:x1,y:y1,vx:(x2-x1)/0.26,vy:(y2-y1)/0.26,life:0.27,grav:0});
+  if(color)burst(to.x,to.bottom+10,color,4);
+}
+/* ===== Damage / heal ===== */
+function effAtk(h){let a=h.atk*G.upgrades.atkMul;
+  if(h.id==='berserker'&&h.hp<h.max*0.5)a*=1.25;return a;}
+function damageEnemy(e,dmg,opts){
+  opts=opts||{};if(!e.alive||G.over)return 0;
+  let grey=false;
+  if(e.tutArmor){ /* tutorial elite: only a 3-chain breaks the armor */
+    if(opts.chain===3){e.tutArmor=false;showPrompt(t('tutArmorBreak'));
+      burst(e.x,e.bottom+16,'#ffc53d',22,'💥');}
+    else{dmg*=0.1;grey=true;}}
+  if(e.type==='heavy'&&opts.chain===1){dmg*=0.5;grey=true;}        /* 1-chain scratches armor */
+  if(e.isBoss&&G.time<e.shieldUntil){
+    if(opts.chain===3){e.shieldUntil=0;e.stunUntil=G.time+2.5;showPrompt(t('bossInterrupted'));
+      showBanner('💥');burst(e.x,e.bottom+16,'#ffc53d',24,'⭐');}
+    else{dmg*=0.1;grey=true;}}
+  dmg=Math.max(1,Math.round(dmg));
+  e.hp-=dmg;e.flash=0.09;
+  dmgNum(e.x+(Math.random()*4-2),e.bottom+15,(opts.crit?'💥':'')+dmg,
+    grey?'#b8b8b8':opts.crit?'#ffc53d':opts.color||'#ffffff',opts.crit?27:opts.big?26:19);
+  burst(e.x,e.bottom+10,opts.color||'#ffd166',opts.big?14:5);
+  if(e.isBoss){
+    BOSS.summonAt.forEach(th=>{if(!e.summoned[th]&&e.hp/e.max<=th&&e.hp>0){e.summoned[th]=true;
+      showPrompt(t('bossSummon'));spawnEnemy('normal',{x:96});spawnEnemy('archer',{x:101});}});
+    if(!e.shieldPhaseDone&&e.hp/e.max<=0.55&&e.hp>0){e.shieldPhaseDone=true;
+      e.shieldUntil=G.time+6;showPrompt(t('bossShield'),true);AudioSys.bossWarn();}
+  }
+  if(e.hp<=0)killEnemy(e);
+  return dmg;
+}
+function killEnemy(e){
+  e.alive=false;e.hp=0;G.kills++;AudioSys.coin();
+  e.el.classList.add('dead');burst(e.x,e.bottom+8,'#ffe29a',12,'⭐');
+  setTimeout(()=>e.el.remove(),620);
+  if(e.isBoss)$('bossBarWrap').style.display='none';
+}
+function damageHero(h,dmg,source,opts){
+  if(!h.alive||G.over)return;
+  opts=opts||{};
+  if(h.id==='knight')dmg*=0.8;                                     /* passive -20% */
+  dmg=Math.round(dmg);
+  /* pierceFrac: that share of the hit ignores shields (melted-shield Boss slam) */
+  const pierce=opts.pierceFrac?Math.round(dmg*opts.pierceFrac):0;
+  dmg-=pierce;
+  if(h.shield>0){const absorbed=Math.min(h.shield,dmg);h.shield-=absorbed;dmg-=absorbed;
+    if(absorbed>0)dmgNum(h.x,h.bottom+17,'🛡'+absorbed,'#7ee8fa',16);}
+  dmg+=pierce;
+  h.hp-=dmg;h.flash=0.09;
+  G.dmgBy[source]=(G.dmgBy[source]||0)+dmg;G.lastKiller=source;
+  if(dmg>0){dmgNum(h.x,h.bottom+15,'-'+dmg,'#ff8fa3',19);AudioSys.hurt();}
+  burst(h.x,h.bottom+10,'#ef476f',5);
+  if(h.hp<=0){h.hp=0;h.alive=false;G.lastDeadHero=h.id;h.el.classList.add('dead');
+    burst(h.x,h.bottom+10,'#ffffff',14,'💫');
+    if(!aliveHeroes().length)schedule(1.0,defeat);}
+}
+function healHero(h,amount,shieldToo){
+  if(!h.alive)return;amount=Math.round(amount);
+  const before=h.hp;h.hp=Math.min(h.max,h.hp+amount);
+  if(h.hp>before)dmgNum(h.x,h.bottom+16,'+'+(h.hp-before),'#7bf1a8',20);
+  burst(h.x,h.bottom+11,'#7bf1a8',7,'✚');
+  if(shieldToo||G.upgrades.healShield){h.shield+=Math.round(h.max*0.08);}
+}
+function addShield(h,amount){if(!h.alive)return;h.shield+=Math.round(amount);
+  dmgNum(h.x,h.bottom+16,'🛡+'+Math.round(amount),'#7ee8fa',17);burst(h.x,h.bottom+11,'#7ee8fa',6);}
+
+/* ===== Blocks & skills ===== */
+function generateBlock(){
+  const team=aliveHeroes().map(h=>h.id);
+  if(!team.length)return;
+  let hero;
+  const bossShielding=aliveEnemies().some(e=>e.isBoss&&G.time<e.shieldUntil);
+  if(bossShielding&&G.queue.length){ /* guarantee a 3-chain can be built to interrupt */
+    const last=G.queue[G.queue.length-1];
+    hero=(last.chain<3&&team.includes(last.hero))?last.hero:team[0];
+    team.forEach(h=>{G.genState.since[h]=(h===hero)?0:(G.genState.since[h]||0)+1;});
+    G.genState.last=hero;
+  }else hero=pickNextHero(team,G.genState,Math.random);
+  const res=addBlockToQueue(G.queue,hero);
+  if(res==='discarded'){const q=$('queue');q.classList.remove('fullFlash');void q.offsetWidth;
+    q.classList.add('fullFlash');}
+  renderQueue();
+}
+function renderQueue(){
+  const q=$('queue');if(!G){q.innerHTML='';return;}
+  q.innerHTML='';
+  G.queue.forEach((b,i)=>{
+    const d=HEROES[b.hero],hero=G.heroes.find(h=>h.id===b.hero);
+    const btn=document.createElement('button');btn.className='block chain'+b.chain;
+    btn.style.background='linear-gradient(180deg,'+d.color+','+d.color+'cc)';
+    btn.style.gridColumn='span '+b.chain;
+    if(hero&&!hero.alive)btn.style.filter='grayscale(1) opacity(.55)';
+    if(G.tutorialStep>=0&&G.tutorialStep<4&&G.tutReady)btn.classList.add('tutGlow');
+    btn.setAttribute('aria-label',t('heroNames')[b.hero]+' x'+b.chain);
+    btn.innerHTML='<img src="'+d.img+'" alt=""><div class="bFallback">'+d.emoji+'</div>'+
+      '<div class="bName">'+t('heroNames')[b.hero]+(b.chain>1?' ×'+b.chain:'')+'</div>'+
+      ((G.tutorialStep>=0&&G.tutorialStep<4&&G.tutReady)?'<div class="finger">👆</div>':'');
+    btn.querySelector('img').onerror=function(){btn.classList.add('noimg');};
+    btn.addEventListener('pointerdown',ev=>{ev.preventDefault();clickBlock(i);});
+    q.appendChild(btn);
+  });
+  for(let u=queueUnits(G.queue);u<QUEUE_CELLS;u++){
+    const s=document.createElement('div');s.className='qSlot';q.appendChild(s);}
+}
+function clickBlock(i){
+  if(!G||G.over||G.paused)return;
+  const b=G.queue[i];if(!b)return;
+  if(G.tutorialStep>=0&&G.tutorialStep<4&&!G.tutReady){AudioSys.error();
+    const q=$('queue');q.classList.remove('notReady');void q.offsetWidth;q.classList.add('notReady');
+    tutShow(t('tutNotReady'));return;}
+  if(G.clickCd>0)return;
+  const hero=G.heroes.find(h=>h.id===b.hero);
+  G.queue.splice(i,1);mergeAdjacent(G.queue);G.clickCd=CLICK_CD;renderQueue();
+  if(!hero||!hero.alive){AudioSys.error();showPrompt('💀 '+t('heroNames')[b.hero]);return;}
+  AudioSys.chain(b.chain);
+  if(b.chain===3)showBanner(t('chain3'));else if(b.chain===2)showBanner(t('chain2'));
+  castSkill(hero,b.chain);
+}
+function castSkill(h,chain){
+  h.lunge=0.22;AudioSys.skill();
+  if(G.tutorialStep>=0&&G.tutorialStep<4){tutorialCast(h,chain);return;}
+  if(chain<3&&aliveEnemies().some(e=>e.tutArmor))showPrompt(t('tutArmor'),true);
+  const pct=HEROES[h.id].skillPct[chain-1]/100;
+  const mul=chain===3?G.upgrades.chainMul:1;
+  const base=effAtk(h)*pct*mul, big=chain===3;
+  const col=HEROES[h.id].color;
+  if(h.id==='knight'){
+    const e=frontEnemy();if(e){projectile(h,e,'⚔️',col);damageEnemy(e,base,{chain:chain,big:big,color:col});}
+    if(chain<3)addShield(h,h.max*(chain===1?0.10:0.20));
+    else{aliveHeroes().forEach(a=>addShield(a,a.max*0.35));
+      G.tauntUntil=G.time+3;G.tauntHero=h;burst(h.x,h.bottom+14,'#ffc53d',14,'📣');}
+  }else if(h.id==='berserker'){
+    const e=frontEnemy();if(e){projectile(h,e,'🪓',col);
+      let dmg=base;if(chain===3&&e.hp<e.max*0.3)dmg*=1.5;
+      damageEnemy(e,dmg,{chain:chain,big:big,color:col});}
+  }else if(h.id==='archer'){
+    const arrows=[3,5,8][chain-1];
+    for(let i=0;i<arrows;i++)schedule(i*0.13,()=>{
+      const pool=aliveEnemies();if(!pool.length||!h.alive)return;
+      const e=pool[(Math.random()*pool.length)|0];
+      projectile(h,e,'➶',col);
+      damageEnemy(e,base/arrows,{chain:chain,color:col});
+      if(chain===3){e.slowUntil=G.time+3;e.slowMul=0.7;}
+    });
+  }else if(h.id==='mage'){
+    aliveEnemies().slice().forEach(e=>{projectile(h,e,'🔮',col);
+      damageEnemy(e,base,{chain:chain,big:big,color:col});
+      if(chain===2){e.slowUntil=G.time+2;e.slowMul=0.8;}
+      if(chain===3)e.stunUntil=G.time+1.2;});
+    burst(62,26,col,big?26:12,'✨');
+  }else if(h.id==='priest'){
+    AudioSys.heal();
+    if(chain===3)aliveHeroes().forEach(a=>healHero(a,base,true));
+    else{const low=lowestHero();if(low)healHero(low,base,false);}
+    burst(h.x,h.bottom+16,'#ffe29a',12,'✨');
+  }else if(h.id==='assassin'){
+    const e=chain===3?lowestEnemy():backEnemy();
+    if(e){const ox=h.x;h.x=e.x-7;setTimeout(()=>{if(G)h.x=ox;},260);
+      projectile(h,e,'🗡️',col);
+      damageEnemy(e,base*(chain===3?2:1),{chain:chain,big:big,crit:chain===3,color:col});}
+  }
+  checkWaveClear();
+}
+/* ===== Tutorial (stage 1, scripted queue, real skill damage) ===== */
+function tutShow(txt){ /* action/wait prompt + skip button; action text only once chain is ready */
+  showPrompt(txt+' <button id="skipTutBtn" style="margin-left:8px;padding:2px 10px">'+t('skipTut')+'</button>',true);
+  const sb=$('skipTutBtn');if(sb)sb.onclick=skipTutorial;
+}
+function startTutorial(){
+  G.tutorialStep=0;G.holdCombat=true;G.tutReady=false;G.phase='fight';
+  [60,70,80].forEach(x=>spawnEnemy('normal',{visual:'slime',hp:35,atk:0,x:x,stopX:x-14}));
+  tutShow(t('tutWait'));
+  schedule(0.7,()=>{addBlockToQueue(G.queue,'knight');G.tutReady=true;renderQueue();tutShow(t('tut1'));});
+  updateHud();
+}
+function tutorialCast(h,chain){
+  G.tutReady=false;
+  const base=effAtk(h)*HEROES[h.id].skillPct[chain-1]/100; /* real damage, same formula as battle */
+  if(G.tutorialStep===0){
+    const e=frontEnemy();if(e){projectile(h,e,'⚔️');damageEnemy(e,base,{chain:chain,big:true,color:'#ffc53d'});}
+    addShield(h,h.max*0.10);
+    G.tutorialStep=1;tutShow(t('tutWait'));
+    schedule(0.9,()=>{addBlockToQueue(G.queue,'archer');renderQueue();});
+    schedule(1.8,()=>{addBlockToQueue(G.queue,'archer');G.tutReady=true;renderQueue();tutShow(t('tut2'));});
+  }else if(G.tutorialStep===1){
+    const targets=aliveEnemies().slice(),arrows=5;
+    for(let i=0;i<arrows;i++)schedule(i*0.13,()=>{
+      const e=targets[i%targets.length];if(!e||!e.alive)return;
+      projectile(h,e,'➶');damageEnemy(e,base/arrows,{chain:chain});});
+    G.tutorialStep=2;tutShow(t('tutWait'));
+    schedule(1.1,()=>{[52,60,68,76,84,90].forEach(x=>spawnEnemy('normal',{visual:'slime',hp:250,atk:0,x:x+8,stopX:x-6}));});
+    [1.5,2.4,3.3].forEach((d,i)=>schedule(d,()=>{addBlockToQueue(G.queue,'mage');
+      if(i===2){G.tutReady=true;tutShow(t('tut3'));}renderQueue();}));
+  }else if(G.tutorialStep===2){
+    aliveEnemies().slice().forEach(e=>{projectile(h,e,'🔮');damageEnemy(e,base,{chain:chain,big:true,color:'#ffc53d'});});
+    burst(62,24,'#ffc53d',30,'⭐');
+    $('field').classList.remove('shake');void $('field').offsetWidth;$('field').classList.add('shake');
+    G.tutorialStep=3;tutShow(t('tutWait'));
+    schedule(1.4,()=>{spawnEliteSlime();});
+  }
+}
+function spawnEliteSlime(){
+  G.tutorialStep=4;G.holdCombat=false;G.genTimer=0.4;
+  const e=spawnEnemy('normal',{visual:'slime',hp:900,atk:38,x:96});
+  e.el.style.width='clamp(84px,16vw,150px)';e.elite=true;e.tutArmor=true;
+  e.el.classList.add('eliteUnit');
+  showPrompt(t('tut4'),true);
+}
+function skipTutorial(){
+  if(!G||G.tutorialStep>=4)return;
+  G.enemies.forEach(e=>{e.alive=false;e.el.remove();});G.enemies=[];G.queue=[];G.timers=[];
+  showPrompt('');spawnEliteSlime();renderQueue();
+}
+/* ===== Combat step ===== */
+function heroBasic(h){
+  const e=h.id==='assassin'?backEnemy():frontEnemy();if(!e)return false;
+  h.lunge=0.2;AudioSys.hit();
+  const ranged=['archer','mage','priest'].includes(h.id);
+  projectile(h,e,h.id==='archer'?'➶':h.id==='mage'?'🔮':h.id==='priest'?'✨':'⚔️');
+  let dmg=effAtk(h),crit=false;
+  if(h.id==='archer'&&Math.random()<0.15){dmg*=2;crit=true;}
+  damageEnemy(e,dmg,{crit:crit,color:HEROES[h.id].color});
+  if(h.id==='mage')aliveEnemies().filter(o=>o!==e).forEach(o=>damageEnemy(o,dmg*0.35,{}));
+  if(h.id==='priest'){const low=lowestHero();if(low&&low.hp<low.max)healHero(low,12,false);}
+  return true;
+}
+function enemyTarget(e){
+  if(G.tauntHero&&G.tauntHero.alive&&G.time<G.tauntUntil&&e.type!=='assassin')return G.tauntHero;
+  if(e.type==='assassin')return backHero();
+  if(e.type==='archer'||e.type==='shaman'){
+    const a=aliveHeroes();return a.length?a[(Math.random()*a.length)|0]:null;}
+  return frontHero();
+}
+function enemyStopX(e){
+  if(e.stopX)return e.stopX;
+  if(e.type==='assassin'){const b=backHero();return b?b.x+8:20;}
+  if(e.type==='archer'||e.type==='shaman')return 66+e.lane*6;
+  const f=frontHero();return (f?f.x:30)+9+e.lane*4.5+(e.isBoss?4:0);
+}
+function bossStep(e,dt){
+  if(!e.enraged&&G.time>=BOSS.enrageAt&&!G.endless){e.enraged=true;e.atk=Math.round(e.atk*1.5);
+    showPrompt(t('bossEnrage'));AudioSys.bossWarn();}
+  if(G.time<e.shieldUntil){ /* charging shield: expires -> blast */
+    if(e.shieldUntil-G.time<dt){e.shieldUntil=0;showPrompt(t('bossBlast'));
+      aliveHeroes().forEach(h=>damageHero(h,BOSS.blastDmg,'boss'));
+      e.shieldMelted=true; /* uninterrupted blast melts shields: later slams pierce by half */
+      burst(50,24,'#ef476f',26,'💥');$('field').classList.add('shake');
+      setTimeout(()=>$('field').classList.remove('shake'),450);}
+    return;
+  }
+  e.slamTimer-=dt;
+  if(e.slamTimer<=2&&!e.slamWarned){e.slamWarned=true;showPrompt(t('bossWarn'));
+    AudioSys.bossWarn();aliveHeroes().forEach(h=>h.el.querySelector('.warnRing').style.display='block');}
+  if(e.slamTimer<=0){
+    e.slamTimer=e.enraged?12:BOSS.slamEvery;e.slamWarned=false;
+    aliveHeroes().forEach(h=>{h.el.querySelector('.warnRing').style.display='none';
+      const before=h.alive;damageHero(h,BOSS.slamDmg*(e.enraged?1.5:1),'bossSlam',
+        {pierceFrac:e.shieldMelted?0.5:0});
+      if(before&&!h.alive)G.slamKills++;});
+    burst(24,16,'#ff8a3d',30,'💥');
+    $('field').classList.remove('shake');void $('field').offsetWidth;$('field').classList.add('shake');
+    AudioSys.noise(0.4,0.4,300);
+  }
+}
+function checkWaveClear(){
+  if(!G||G.over||G.paused||G.phase!=='fight')return;
+  if(G.spawnQueue.length||aliveEnemies().length)return;
+  if(G.tutorialStep>=0&&G.tutorialStep<4)return;
+  if(G.endless){
+    if(G.endlessWave>=2&&(G.endlessWave-2)%3===0){offerUpgrade();return;}
+    G.phase='walk';G.walkTimer=2;walkFx();return;
+  }
+  if(G.waveIdx<G.waves.length-1){G.phase='walk';G.walkTimer=2;walkFx();}
+  else schedule(0.7,victory);
+}
+function walkFx(){const bg=$('bgImg');bg.classList.remove('walking');void bg.offsetWidth;bg.classList.add('walking');}
+function offerUpgrade(){
+  G.paused=true;
+  const pool=[
+    {icon:'⏩',name:t('upSpeed'),desc:t('upSpeedD'),fn:()=>{G.blockInterval=Math.max(0.7,G.blockInterval-0.2);}},
+    {icon:'🟧',name:t('upChain'),desc:t('upChainD'),fn:()=>{G.upgrades.chainMul*=1.25;}},
+    {icon:'🛡',name:t('upHealShield'),desc:t('upHealShieldD'),fn:()=>{G.upgrades.healShield=true;}},
+    {icon:'⚔️',name:t('upAtk'),desc:t('upAtkD'),fn:()=>{G.upgrades.atkMul*=1.15;}},
+    {icon:'💚',name:t('upHeal'),desc:t('upHealD'),fn:()=>aliveHeroes().forEach(h=>healHero(h,h.max*0.4,false))}
+  ];
+  const picks=pool.sort(()=>Math.random()-0.5).slice(0,3);
+  showModal('<h2>'+t('upgradeTitle')+'</h2><div class="upgradeGrid">'+
+    picks.map((p,i)=>'<button class="upgradeCard" data-up="'+i+'"><span class="uIcon">'+p.icon+'</span><b>'+p.name+'</b><br>'+p.desc+'</button>').join('')+'</div>');
+  document.querySelectorAll('[data-up]').forEach(btn=>btn.onclick=()=>{
+    picks[+btn.dataset.up].fn();closeModal();G.paused=false;
+    G.phase='walk';G.walkTimer=2;walkFx();});
+}
+function stepBattle(dt){
+  G.time+=dt;
+  if(G.clickCd>0)G.clickCd-=dt;
+  /* timers */
+  const due=G.timers.filter(x=>x.t<=G.time);G.timers=G.timers.filter(x=>x.t>G.time);
+  due.forEach(x=>x.fn());
+  /* block generation (also while walking between waves) */
+  if(!(G.tutorialStep>=0&&G.tutorialStep<4)){
+    G.genTimer-=dt;
+    if(G.genTimer<=0){G.genTimer+=G.blockInterval;generateBlock();}
+  }
+  /* spawning */
+  if(G.phase==='fight'&&G.spawnQueue.length){
+    G.spawnTimer-=dt;
+    const cap=G.endless?12:5;
+    if(G.spawnTimer<=0&&aliveEnemies().length<cap){
+      G.spawnTimer=0.8;spawnEnemy(G.spawnQueue.shift());}
+  }
+  if(G.phase==='walk'){G.walkTimer-=dt;
+    if(G.walkTimer<=0){if(G.endless)nextEndlessWave();else startWave(G.waveIdx+1);}}
+  /* heroes */
+  if(!G.holdCombat)G.heroes.forEach(h=>{if(!h.alive)return;h.cd-=dt;
+    if(h.cd<=0){if(heroBasic(h))h.cd=h.spd*(0.95+Math.random()*0.1);else h.cd=0.15;}});
+  /* enemies */
+  G.enemies.forEach(e=>{
+    if(!e.alive)return;
+    if(e.isBoss&&!G.holdCombat)bossStep(e,dt);
+    if(e.bomber&&e.hp<e.max*0.3&&e.fuse<0){e.fuse=1;e.el.querySelector('.warnRing').style.display='block';}
+    if(e.fuse>0){e.fuse-=dt;if(e.fuse<=0&&e.alive){e.alive=false;e.el.classList.add('dead');
+      setTimeout(()=>e.el.remove(),500);burst(e.x,e.bottom+10,'#ff8a3d',24,'💥');
+      const f=frontHero();if(f)damageHero(f,120,'bomber');checkWaveClear();return;}}
+    const stunned=G.time<e.stunUntil;
+    const slow=G.time<e.slowUntil?e.slowMul:1;
+    const stop=enemyStopX(e);
+    if(!stunned&&e.x>stop)e.x=Math.max(stop,e.x-e.walk*2.6*slow*dt);
+    if(G.holdCombat||stunned)return;
+    if(e.type==='shaman'){e.healCd-=dt;
+      if(e.healCd<=0){e.healCd=2;const allies=aliveEnemies().filter(o=>o!==e&&o.hp<o.max);
+        if(allies.length){const a=allies.reduce((m,o)=>o.hp/o.max<m.hp/m.max?o:m);
+          a.hp=Math.min(a.max,a.hp+40);dmgNum(a.x,a.bottom+15,'+40','#7bf1a8',16);
+          projectile(e,a,'✚');}}}
+    e.cd-=dt*slow;
+    if(e.cd<=0&&e.x<=stop+0.6){
+      const target=enemyTarget(e);
+      if(target){e.lunge=0.2;e.cd=e.spd*(0.95+Math.random()*0.1);
+        if(e.type==='archer'||e.type==='shaman')projectile(e,target,e.type==='archer'?'➶':'🔮');
+        schedule(0.18,()=>{if(target.alive)damageHero(target,e.atk,e.isBoss?'boss':e.type);});
+      }else e.cd=0.3;
+    }
+  });
+  checkWaveClear();
+  updateHud();
+}
+function renderUnits(now){
+  if(!G)return;
+  const walking=G.phase==='walk';
+  G.heroes.concat(G.enemies).forEach(u=>{
+    if(!u.el.isConnected)return;
+    u.el.style.left=u.x+'%';u.el.style.bottom=u.bottom+'%';
+    u.el.style.transform='translateX(-50%)';
+    const bob=Math.sin(now/420+u.phase)*(walking?7:4);
+    const lunge=u.lunge>0?Math.sin((0.22-u.lunge)/0.22*Math.PI)*(u.id?16:-16):0;
+    if(u.lunge>0)u.lunge-=1/60;
+    const inner=u.el.querySelector('.inner');
+    inner.style.transform='translate('+lunge+'px,'+bob+'px) scaleY('+(1+Math.sin(now/520+u.phase)*0.025)+')';
+    u.el.classList.toggle('flash',u.flash>0);if(u.flash>0)u.flash-=1/60;
+    const pct=Math.max(0,u.hp/u.max*100);
+    u.el.querySelector('.hpBar').style.width=pct+'%';
+    const sh=u.el.querySelector('.shieldBar>div');
+    if(sh)sh.style.width=Math.min(100,(u.shield||0)/u.max*100)+'%';
+    const st=u.el.querySelector('.stunStars');
+    if(st)st.style.display=(u.stunUntil&&G.time<u.stunUntil)?'block':'none';
+    if(u.isBoss&&u.alive)$('bossBar').style.width=pct+'%';
+  });
+  /* particles */
+  const f=$('field');
+  G.particles=G.particles.filter(p=>{
+    p.life-=1/60;if(p.life<=0){p.el.remove();return false;}
+    p.vy+=(p.grav===0?0:520)/60;p.x+=p.vx/60;p.y+=p.vy/60;
+    p.el.style.left=p.x+'px';p.el.style.top=p.y+'px';
+    p.el.style.opacity=Math.min(1,p.life*2.2);return true;});
+}
+function updateHud(){
+  if(!G)return;
+  $('hudStage').textContent=G.endless?t('endlessName'):t('stageName')(G.stageNum);
+  $('hudWave').textContent=G.endless?t('waveN')(G.endlessWave):
+    (G.tutorialStep>=0?t('wave')(1,1):t('wave')(G.waveIdx+1,Math.max(1,G.waves.length)));
+  $('hudTime').textContent='⏱ '+fmtTime(G.time);
+  $('speedBtn').textContent=G.speed+'×';
+  $('battleSoundBtn').textContent=save.sound?'🔊':'🔇';
+}
+let lastFrame=performance.now();
+function mainLoop(now){
+  requestAnimationFrame(mainLoop);
+  const dt=Math.min(0.05,(now-lastFrame)/1000);lastFrame=now;
+  if(G&&!G.paused&&!G.over&&$('battle').classList.contains('on')){
+    stepBattle(dt*G.speed);
+  }
+  renderUnits(now);
+}
+requestAnimationFrame(mainLoop);
+
+/* ===== Results ===== */
+function unlockMessages(before,after){
+  const msgs=[];
+  if(before<1&&after>=1)msgs.push(t('priestName'));
+  if(before<3&&after>=3)msgs.push(t('speed2'));
+  if(before<4&&after>=4)msgs.push(t('berserkerName'));
+  if(before<5&&after>=5)msgs.push(t('assassinName'));
+  if(before<10&&after>=10)msgs.push(t('bossUnlock'));
+  if(before<11&&after>=11)msgs.push(t('endlessUnlock'));
+  return msgs;
+}
+function victory(){
+  if(!G||G.over)return;G.over=true;AudioSys.victory();AudioSys.coin();
+  const n=G.stageNum,before=save.cleared;
+  save.cleared=Math.max(save.cleared,n);
+  save.fails[n]=0;
+  const stars=Math.max(1,aliveHeroes().length);
+  save.stars[n]=Math.max(save.stars[n]||0,stars);persist();
+  const unlocks=unlockMessages(before,save.cleared);
+  aliveHeroes().forEach(h=>burst(h.x,h.bottom+16,'#ffc53d',16,'⭐'));
+  const next=n<11?n+1:null;
+  showModal('<h2>'+t('victory')+'</h2><div class="resultStars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>'+
+    '<p>'+t('stageName')(n)+' · '+t('timeUsed')(fmtTime(G.time))+'</p>'+
+    unlocks.map(u=>'<p>'+t('unlockedNew')(u)+'</p>').join('')+
+    (n===11?'<p>'+t('aiShort')+'</p>':'')+
+    '<div class="btnCol">'+
+    (next?'<button class="primaryBtn" id="resNext">'+t('nextStage')+' ('+t('stageName')(next)+')</button>':'')+
+    (n===11?'<button class="primaryBtn" id="resEndless">'+t('endless')+'</button>':'')+
+    '<button id="resTeam">'+t('changeTeam')+'</button>'+
+    '<button id="resHome">'+t('home')+'</button></div>');
+  if(next)$('resNext').onclick=()=>{pendingStage=next;openTeam(next);};
+  if(n===11)$('resEndless').onclick=()=>startBattle('endless');
+  $('resTeam').onclick=()=>openTeam(n);
+  $('resHome').onclick=goHome;
+  refreshHome();
+}
+function defeat(){
+  if(!G||G.over)return;G.over=true;AudioSys.defeat();
+  if(G.endless){
+    const w=G.endlessWave,isRecord=w>save.endlessBest;
+    save.endlessBest=Math.max(save.endlessBest,w);persist();
+    showModal('<h2>♾ '+t('endlessOver')(w)+'</h2>'+
+      (isRecord?'<p>'+t('newRecord')+'</p>':'<p>'+t('bestWave')(save.endlessBest)+'</p>')+
+      '<p>'+t('timeUsed')(fmtTime(G.time))+'</p>'+
+      '<div class="btnCol"><button class="primaryBtn" id="resRetry">'+t('retry')+'</button>'+
+      '<button id="resTeam">'+t('changeTeam')+'</button><button id="resHome">'+t('home')+'</button></div>');
+    $('resRetry').onclick=()=>startBattle('endless');
+    $('resTeam').onclick=()=>openTeam('endless');
+    $('resHome').onclick=goHome;refreshHome();return;
+  }
+  const n=G.stageNum;
+  save.fails[n]=(save.fails[n]||0)+1;
+  if(save.fails[n]>=2)save.assistUnlocked=true;
+  persist();
+  /* cause of death */
+  let cause;
+  const topSource=Object.keys(G.dmgBy).sort((a,b)=>G.dmgBy[b]-G.dmgBy[a])[0];
+  if(G.slamKills>0)cause=t('causeSlam');
+  else if(topSource==='assassin')cause=t('causeAssassin');
+  else if(topSource)cause=t('causeBy')(t('enemyNames')[topSource]||topSource,t('heroNames')[G.lastDeadHero||G.team[0]]);
+  else cause=t('causeGeneric');
+  const boss=aliveEnemies().find(e=>e.isBoss);
+  let gap;
+  if(boss)gap=t('gapBoss')(Math.ceil(boss.hp/boss.max*100));
+  else{const left=aliveEnemies(),hpLeft=left.reduce((s,e)=>s+e.hp,0);
+    gap=t('gapEnemies')(left.length+G.spawnQueue.length,
+      G.totalEnemyHp?Math.ceil(hpLeft/G.totalEnemyHp*100):0);}
+  let tip;
+  if(n===11)tip=t('tipBoss');
+  else if(heroUnlocked('priest')&&!G.team.includes('priest'))tip=t('tipPriest');
+  else if(!G.team.includes('knight'))tip=t('tipKnight');
+  else if(topSource==='archer'||topSource==='shaman')tip=t('tipArcher');
+  else tip=t('tipSave3');
+  showModal('<h2>'+t('defeat')+'</h2>'+
+    '<p>💀 <b>'+t('causeTitle')+'</b>'+cause+'</p>'+
+    '<p>📏 <b>'+t('gapTitle')+'</b>'+gap+'</p>'+
+    '<p>💡 <b>'+t('tipTitle')+'</b>'+tip+'</p>'+
+    (save.assistUnlocked?'<div class="switchRow"><span>'+t('assistTitle')+'</span>'+
+      '<button id="assistToggle">'+(save.assist?t('assistOn'):t('assistOff'))+'</button></div>'+
+      '<p style="font-size:13px">'+t('assistDesc')+'</p>':'')+
+    '<div class="btnCol"><button class="primaryBtn" id="resRetry">'+t('retry')+'</button>'+
+    '<button id="resTeam">'+t('changeTeam')+'</button><button id="resHome">'+t('home')+'</button></div>');
+  const at=$('assistToggle');
+  if(at)at.onclick=()=>{save.assist=!save.assist;persist();
+    at.textContent=save.assist?t('assistOn'):t('assistOff');AudioSys.click();};
+  $('resRetry').onclick=()=>startBattle(n);
+  $('resTeam').onclick=()=>openTeam(n);
+  $('resHome').onclick=goHome;
+}
+/* ===== Screens / UI ===== */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  AudioSys.mode=id==='battle'?'battle':'lobby';
+  if(save.sound){AudioSys.stopBgm();AudioSys.startBgm(AudioSys.mode);}
+}
+function showModal(html){$('modalBox').innerHTML=html;$('modalWrap').classList.add('on');}
+function closeModal(){$('modalWrap').classList.remove('on');}
+function goHome(){closeModal();G=null;showScreen('home');refreshHome();}
+function refreshSoundBtns(){
+  $('soundBtn').textContent=save.sound?'🔊':'🔇';
+  $('battleSoundBtn').textContent=save.sound?'🔊':'🔇';
+}
+function applyLang(){
+  document.documentElement.lang=LANG==='zh'?'zh-CN':'en';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  $('langBtn').textContent=LANG==='zh'?'EN':'中文';
+  $('gameTitle').textContent=LANG==='zh'?'方块远征队':'Blockbound Heroes';
+  refreshHome();refreshSoundBtns();
+}
+function refreshHome(){
+  const nextStage=Math.min(11,save.cleared+1);
+  $('startBtn').textContent=save.cleared===0?t('start'):t('continueStage')(nextStage);
+  $('teamPreview').innerHTML=selTeam.map(id=>{
+    const d=HEROES[id];
+    return '<div class="pv"><img src="'+d.img+'" alt="" onerror="this.outerHTML=\'<div style=font-size:64px>'+d.emoji+'</div>\'">'+
+      '<div class="pvName">'+t('heroNames')[id]+'</div></div>';}).join('');
+  $('endlessBtn').textContent=t('endless')+(endlessUnlocked()?'':' 🔒');
+}
+function openStages(){
+  const grid=$('stageGrid');grid.innerHTML='';
+  for(let n=1;n<=11;n++){
+    const btn=document.createElement('button');
+    btn.className='stageBtn'+(n===11?' bossBtn':'');
+    const unlocked=stageUnlocked(n),stars=save.stars[n]||0;
+    btn.innerHTML=t('stageName')(n)+'<br><span class="stars">'+
+      (unlocked?('★'.repeat(stars)+'☆'.repeat(3-stars)):t('locked'))+'</span>'+
+      (n===1&&save.cleared<1?'<br><small>'+t('how')+'</small>':'')+
+      (n===8?'<br><small>'+t('recommended')+'</small>':'');
+    btn.disabled=!unlocked;
+    btn.onclick=()=>{AudioSys.click();pendingStage=n;openTeam(n);};
+    grid.appendChild(btn);
+  }
+  const eb=document.createElement('button');eb.className='stageBtn endlessBtn';
+  eb.innerHTML=t('endlessName')+'<br><span class="stars">'+
+    (endlessUnlocked()?t('bestWave')(save.endlessBest):t('locked'))+'</span>';
+  eb.disabled=!endlessUnlocked();
+  eb.onclick=()=>{pendingStage='endless';openTeam('endless');};
+  grid.appendChild(eb);
+  showScreen('stages');
+}
+function openTeam(stage){
+  closeModal();
+  pendingStage=stage;
+  selTeam=selTeam.filter(id=>heroUnlocked(id));
+  if(selTeam.length!==3)selTeam=['knight','archer','mage'];
+  renderTeam();showScreen('team');
+}
+function renderTeam(){
+  $('assistRow').innerHTML=save.assistUnlocked?
+    '<div class="switchRow"><span>'+t('assistTitle')+' · '+t('assistDesc')+'</span>'+
+    '<button id="assistToggleTeam">'+(save.assist?t('assistOn'):t('assistOff'))+'</button></div>':'';
+  const at=$('assistToggleTeam');
+  if(at)at.onclick=()=>{save.assist=!save.assist;persist();renderTeam();AudioSys.click();};
+  const posNames=[t('front'),t('mid'),t('backPos')];
+  $('slots').innerHTML=selTeam.map((id,i)=>{
+    const d=HEROES[id];
+    return '<div class="slot"><div class="pos">'+posNames[i]+'</div>'+
+      '<img src="'+d.img+'" alt="" onerror="this.outerHTML=\'<div style=font-size:52px>'+d.emoji+'</div>\'">'+
+      '<div class="nm">'+t('heroNames')[id]+'</div>'+
+      '<div class="mv"><button data-mv="'+i+',-1" '+(i===0?'disabled':'')+'>←</button>'+
+      '<button data-mv="'+i+',1" '+(i===2?'disabled':'')+'>→</button></div></div>';
+  }).join('')+Array.from({length:3-selTeam.length},(_,i)=>
+    '<div class="slot"><div class="pos">'+posNames[selTeam.length+i]+'</div><div style="font-size:40px;margin-top:26px">＋</div></div>').join('');
+  document.querySelectorAll('[data-mv]').forEach(btn=>btn.onclick=()=>{
+    const [i,d]=btn.dataset.mv.split(',').map(Number);
+    const tmp=selTeam[i];selTeam[i]=selTeam[i+d];selTeam[i+d]=tmp;
+    save.team=selTeam.slice();persist();renderTeam();AudioSys.click();});
+  $('heroGrid').innerHTML=HERO_ORDER.map(id=>{
+    const d=HEROES[id],unlocked=heroUnlocked(id),sel=selTeam.includes(id);
+    return '<button class="heroCard'+(sel?' selected':'')+(unlocked?'':' locked')+'" data-hero="'+id+'" '+(unlocked?'':'disabled')+'>'+
+      (unlocked?'':'<span class="lockTag">🔒 '+t('unlockAfter')(d.unlockStage)+'</span>')+
+      '<img src="'+d.img+'" alt="" onerror="this.outerHTML=\'<div style=font-size:64px;text-align:center>'+d.emoji+'</div>\'">'+
+      '<div class="hn">'+t('heroNames')[id]+'</div><div class="role">'+t('heroRoles')[id]+'</div>'+
+      '<div class="stats">❤ '+t('hp')+' '+d.hp+' · ⚔ '+t('atk')+' '+d.atk+' · ⏱ '+d.spd+t('perSec')+'</div>'+
+      '<div class="skill">'+t('heroSkills')[id]+'</div></button>';
+  }).join('');
+  document.querySelectorAll('[data-hero]').forEach(card=>card.onclick=()=>{
+    const id=card.dataset.hero;
+    if(selTeam.includes(id)){if(selTeam.length>1)selTeam=selTeam.filter(x=>x!==id);}
+    else{if(selTeam.length>=3)selTeam.shift();selTeam.push(id);}
+    save.team=selTeam.slice();persist();renderTeam();AudioSys.click();});
+  $('teamStartBtn').disabled=selTeam.length!==3;
+  $('teamStartBtn').textContent=selTeam.length===3?t('startBattle'):t('needThree');
+}
+/* ===== Wiring ===== */
+$('startBtn').onclick=()=>{AudioSys.click();
+  const n=Math.min(11,save.cleared+1);pendingStage=n;
+  if(save.cleared===0)startBattle(1);else openTeam(n);};
+$('stageBtn').onclick=()=>{AudioSys.click();openStages();};
+$('teamBtn').onclick=()=>{AudioSys.click();openTeam(pendingStage||Math.min(11,save.cleared+1));};
+$('endlessBtn').onclick=()=>{if(!endlessUnlocked()){AudioSys.error();
+    showModal('<h2>🔒</h2><p>'+t('endlessLocked')+'</p><div class="btnRow"><button onclick="closeModal()">'+t('close')+'</button></div>');return;}
+  openTeam('endless');};
+$('howBtn').onclick=()=>showModal('<h2>'+t('howTitle')+'</h2>'+t('howBody')+
+  '<p>'+t('soundHint')+'</p><div class="btnRow"><button class="primaryBtn" onclick="closeModal()">'+t('close')+'</button></div>');
+$('aboutBtn').onclick=()=>showModal('<h2>'+t('aboutTitle')+'</h2>'+t('aboutBody')+
+  '<div class="btnRow"><button class="primaryBtn" onclick="closeModal()">'+t('close')+'</button></div>');
+$('langBtn').onclick=()=>{LANG=LANG==='zh'?'en':'zh';save.lang=LANG;persist();applyLang();AudioSys.click();};
+function toggleSound(){AudioSys.setEnabled(!save.sound);}
+$('soundBtn').onclick=toggleSound;
+$('battleSoundBtn').onclick=toggleSound;
+document.querySelectorAll('.backHome').forEach(b=>b.onclick=goHome);
+$('teamStartBtn').onclick=()=>{if(selTeam.length===3)startBattle(pendingStage);};
+$('speedBtn').onclick=()=>{
+  if(save.cleared<3){AudioSys.error();showPrompt('🔒 '+t('unlockAfter')(3)+' · '+t('speed2'));return;}
+  G.speed=G.speed===1?2:1;updateHud();AudioSys.click();};
+$('pauseBtn').onclick=()=>{
+  if(!G||G.over)return;G.paused=true;
+  showModal('<h2>'+t('paused')+'</h2><div class="btnCol">'+
+    '<button class="primaryBtn" id="pauseResume">'+t('resume')+'</button>'+
+    '<button id="pauseTeam">'+t('changeTeam')+'</button>'+
+    '<button id="pauseQuit">'+t('quitBattle')+'</button></div>');
+  $('pauseResume').onclick=()=>{closeModal();G.paused=false;};
+  $('pauseTeam').onclick=()=>{const s=G.stageNum;G=null;openTeam(s);};
+  $('pauseQuit').onclick=goHome;};
+$('retreatBtn').onclick=()=>$('pauseBtn').click();
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&G&&$('battle').classList.contains('on'))$('pauseBtn').click();
+  if(G&&/^[1-8]$/.test(e.key)){ /* keyboard: press number = tap block at that cell */
+    let cell=0;for(let i=0;i<G.queue.length;i++){cell+=G.queue[i].chain;
+      if(+e.key<=cell){clickBlock(i);break;}}}
+});
+document.addEventListener('pointerdown',()=>{ /* first gesture unlocks audio if user left sound on */
+  if(save.sound&&AudioSys.ensure()&&AudioSys.ctx.state==='suspended'){
+    AudioSys.ctx.resume();AudioSys.startBgm(AudioSys.mode);}},{once:true});
+applyLang();
+showScreen('home');
+</script>
+</body>
+</html>
