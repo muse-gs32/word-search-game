@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Counter — Count Words, Characters & Reading Time (English + Chinese)</title>
+<meta name="description" content="Free online word counter for English and Chinese text: words, characters with and without spaces, sentences, paragraphs, estimated reading and speaking time, and keyword density. Runs 100% locally in your browser — nothing is uploaded.">
+<link rel="canonical" href="https://play.msntyz.com/tools/word-counter.html">
+<meta property="og:title" content="Word Counter — Words, Characters, Reading Time">
+<meta property="og:description" content="Count words and characters in English and Chinese text, with reading time and keyword density. 100% local, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/tools/word-counter.html">
+<meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Word Counter","url":"https://play.msntyz.com/tools/word-counter.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Count words, characters, sentences and paragraphs in English and Chinese text, with estimated reading time and keyword density. Runs entirely in the browser."}
+</script>
+<style>
+:root{--ink:#2b2118;--muted:#6f6154;--paper:#fffdf7;--bg:#f6efe3;--accent:#b3402a;--accent2:#2e6b4f;--line:#e3d5bd;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--accent)}
+.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}
+.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.topnav a:hover{background:rgba(255,255,255,.14)}
+main{max-width:960px;margin:0 auto;padding:26px 16px 10px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:.1em 0 .3em;color:#14532d}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:1.45rem;margin:0 0 .25em;color:#14532d}
+.lede{font-size:1.08rem;color:var(--muted);max-width:46em;margin:0 0 8px}
+.privacy{display:inline-block;background:#dcfce7;color:#14532d;border:1px solid #86efac;border-radius:999px;padding:5px 14px;font-size:.92rem;font-weight:700;margin:6px 0 4px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 4px 16px rgba(60,40,10,.06)}
+.tool p.desc{color:var(--muted);margin:.1em 0 12px}
+textarea{width:100%;min-height:220px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:1rem;background:var(--paper);color:var(--ink);line-height:1.6}
+textarea:focus{outline:3px solid #f59e0b;outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-size:1rem;font-family:inherit;font-weight:700;cursor:pointer;min-height:44px;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:var(--accent2)}
+.btn.ghost{background:transparent;color:var(--accent2);border:1.5px solid var(--accent2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat .num{font-size:1.9rem;font-weight:800;color:#14532d;line-height:1.1}
+.stat .lab{font-size:.88rem;color:var(--muted);font-weight:700;margin-top:3px}
+.kw{margin-top:16px}
+.kw-row{display:flex;align-items:center;gap:12px;margin:7px 0}
+.kw-row .word{flex:0 0 130px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kw-row .bar-wrap{flex:1;background:#f0e6d2;border-radius:999px;height:16px;overflow:hidden}
+.kw-row .bar{height:100%;background:var(--accent2);border-radius:999px;min-width:3px}
+.kw-row .cnt{flex:0 0 86px;text-align:right;color:var(--muted);font-size:.92rem}
+.seo{color:#4b5563;line-height:1.65}
+.seo h2{margin-top:1.2em}
+footer{text-align:center;padding:16px 14px 36px;color:#6b7280;font-size:14px;line-height:1.7}
+footer a{color:#b91c1c;font-weight:700;text-decoration:none}
+#lang-toggle{position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);font-family:inherit;font-size:15px}
+@media (max-width:640px){.kw-row .word{flex-basis:92px}.stat .num{font-size:1.55rem}}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="../games/">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="./">🧰 Tools</a><a href="../about.html">About</a></nav>
+<button id="lang-toggle" type="button" aria-label="Switch language / 切换语言">中文</button>
+<main>
+<h1 data-i18n="h1">Word Counter</h1>
+<p class="lede" data-i18n="lede">Paste or type your text and get the word count, character count, sentences, paragraphs, estimated reading time and top keywords — for English and Chinese, counted side by side.</p>
+<span class="privacy" data-i18n="privacy">🔒 100% local — your text never leaves this browser tab.</span>
+
+<!-- AdSense slot reserved: insert ad unit here after approval. -->
+
+<section class="tool">
+  <label for="text" data-i18n="inputLabel" style="font-weight:700">Your text</label>
+  <textarea id="text" data-i18n-ph="placeholder" placeholder="Paste your essay, article, novel chapter or homework here…"></textarea>
+  <div class="row">
+    <button class="btn secondary" id="sample" type="button" data-i18n="sample">Try a sample</button>
+    <button class="btn ghost" id="clear" type="button" data-i18n="clear">Clear</button>
+    <button class="btn ghost" id="copy" type="button" data-i18n="copy">Copy text</button>
+    <span id="msg" role="status"></span>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="kw" id="keywords"></div>
+</section>
+
+<section class="seo">
+  <h2 data-i18n="howH">How the counting works</h2>
+  <p data-i18n="howP">English words are counted as letter-and-number tokens (don't counts as one word). Chinese, Japanese and Korean characters count one per character, the usual convention for CJK word counts — so mixed text adds both together. Reading time is an estimate at about 200 English words or 400 Chinese characters per minute; speaking time uses about 130 words or 240 characters per minute. Keyword density lists the most frequent English words of three or more letters, with common stopwords like “the” and “and” removed.</p>
+  <h2 data-i18n="useH">What people use it for</h2>
+  <p data-i18n="useP">Checking essay and homework word limits, sizing a novel chapter or blog post, timing a speech or video script, and keeping an eye on keyword repetition while writing. Because everything runs locally, it is safe for unpublished drafts and work documents. More free tools live in our <a href="./">developer toolbox</a>.</p>
+</section>
+</main>
+<footer>
+  <a href="../">Word Search</a> · <a href="../games/">Games</a> · <a href="../printable/">Printables</a> · <a href="./">Tools</a> · <a href="../about.html">About</a>
+</footer>
+<script src="word-counter.js?v=20261218a"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var WC = window.WordCounter;
+  var I18N = {
+    en: { h1:'Word Counter',
+      lede:'Paste or type your text and get the word count, character count, sentences, paragraphs, estimated reading time and top keywords — for English and Chinese, counted side by side.',
+      privacy:'🔒 100% local — your text never leaves this browser tab.',
+      inputLabel:'Your text', placeholder:'Paste your essay, article, novel chapter or homework here…',
+      sample:'Try a sample', clear:'Clear', copy:'Copy text', copied:'Copied!',
+      stats:{words:'Words',characters:'Characters',charactersNoSpaces:'Characters (no spaces)',
+        sentences:'Sentences',paragraphs:'Paragraphs',reading:'Reading time (est.)',
+        speaking:'Speaking time (est.)',cjk:'Chinese / CJK characters'},
+      kwTitle:'Top keywords', kwEmpty:'Keywords appear here once your text has a few English words.',
+      min:'min', sec:'sec',
+      howH:'How the counting works',
+      howP:'English words are counted as letter-and-number tokens (don’t counts as one word). Chinese, Japanese and Korean characters count one per character, the usual convention for CJK word counts — so mixed text adds both together. Reading time is an estimate at about 200 English words or 400 Chinese characters per minute; speaking time uses about 130 words or 240 characters per minute. Keyword density lists the most frequent English words of three or more letters, with common stopwords like “the” and “and” removed.',
+      useH:'What people use it for',
+      useP:'Checking essay and homework word limits, sizing a novel chapter or blog post, timing a speech or video script, and keeping an eye on keyword repetition while writing. Because everything runs locally, it is safe for unpublished drafts and work documents.',
+      sampleText:'The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs!\n\n字数统计工具可以同时数英文单词和中文汉字。把文章粘贴进来，字数、句数、段落和预计阅读时间立刻算好。'
+    },
+    zh: { h1:'字数统计工具',
+      lede:'把文字粘贴进来，立刻算出字数、字符数、句数、段落数、预计阅读时间和高频关键词——中英文一起数。',
+      privacy:'🔒 纯本地运行——你的文字不会离开这个浏览器标签页。',
+      inputLabel:'你的文字', placeholder:'把作文、文章、小说章节或作业粘贴到这里……',
+      sample:'试个例子', clear:'清空', copy:'复制文字', copied:'已复制！',
+      stats:{words:'总字数',characters:'字符数',charactersNoSpaces:'字符数（不含空格）',
+        sentences:'句数',paragraphs:'段落数',reading:'阅读时间（估计）',
+        speaking:'朗读时间（估计）',cjk:'中文 / CJK 汉字'},
+      kwTitle:'高频关键词', kwEmpty:'文字里有几个英文单词后，这里会显示关键词。',
+      min:'分钟', sec:'秒',
+      howH:'怎么数的',
+      howP:'英文按单词数（don’t 算一个词）；中文、日文、韩文按字数，一个汉字算一字，这是中文字数统计的惯例，中英混合就两边相加。阅读时间是估计值：英文约每分钟 200 词、中文约每分钟 400 字；朗读约每分钟 130 词或 240 字。关键词列出出现最多的英文词（3 个字母以上），the、and 这类常见虚词已去掉。',
+      useH:'大家拿它做什么',
+      useP:'查作文和作业字数够不够、估小说章节和博客篇幅、给演讲和视频脚本计时、写作时看关键词有没有重复太多。全部本地运行，未发表的稿件和工作文件也能放心粘贴。',
+      sampleText:'字数统计工具可以同时数英文单词和中文汉字。把文章粘贴进来，字数、句数、段落和预计阅读时间立刻算好。\n\nThe quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs!'
+    }
+  };
+  var lang = 'en';
+  try { if ((localStorage.getItem('play-lang') || localStorage.getItem('printable-lang')) === 'zh') lang = 'zh'; } catch (e) {}
+
+  function fmtTime(minutes) {
+    var t = I18N[lang];
+    if (!minutes || minutes <= 0) return '0 ' + t.sec;
+    var totalSec = Math.round(minutes * 60);
+    if (totalSec < 60) return totalSec + ' ' + t.sec;
+    var m = Math.floor(totalSec / 60), s = totalSec % 60;
+    return m + ' ' + t.min + (s ? ' ' + s + ' ' + t.sec : '');
+  }
+  function render() {
+    var t = I18N[lang];
+    var a = WC.analyze($('text').value);
+    var cells = [
+      ['words', a.words.toLocaleString()],
+      ['characters', a.characters.toLocaleString()],
+      ['charactersNoSpaces', a.charactersNoSpaces.toLocaleString()],
+      ['cjk', a.cjkCharacters.toLocaleString()],
+      ['sentences', a.sentences.toLocaleString()],
+      ['paragraphs', a.paragraphs.toLocaleString()],
+      ['reading', fmtTime(a.readingMinutes)],
+      ['speaking', fmtTime(a.speakingMinutes)]
+    ];
+    $('stats').innerHTML = cells.map(function (c) {
+      return '<div class="stat"><div class="num">' + c[1] + '</div><div class="lab">' +
+        t.stats[c[0]] + '</div></div>';
+    }).join('');
+    var kw = WC.keywords($('text').value, 10);
+    if (!kw.length) {
+      $('keywords').innerHTML = '<h2>' + t.kwTitle + '</h2><p>' + t.kwEmpty + '</p>';
+    } else {
+      var max = kw[0].count;
+      $('keywords').innerHTML = '<h2>' + t.kwTitle + '</h2>' + kw.map(function (k) {
+        var safe = k.word.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        return '<div class="kw-row"><span class="word">' + safe + '</span>' +
+          '<span class="bar-wrap"><span class="bar" style="display:block;width:' +
+          Math.max(3, (k.count / max) * 100) + '%"></span></span>' +
+          '<span class="cnt">' + k.count + ' · ' + k.percent.toFixed(1) + '%</span></div>';
+      }).join('');
+    }
+  }
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    $('text').placeholder = t.placeholder;
+    try { localStorage.setItem('play-lang', lang); } catch (e) {}
+    render();
+  }
+  $('text').addEventListener('input', render);
+  $('sample').addEventListener('click', function () {
+    $('text').value = I18N[lang].sampleText; render();
+  });
+  $('clear').addEventListener('click', function () {
+    $('text').value = ''; $('msg').textContent = ''; render(); $('text').focus();
+  });
+  $('copy').addEventListener('click', function () {
+    var done = function () { $('msg').textContent = I18N[lang].copied; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText($('text').value).then(done, function () {});
+    } else { $('text').select(); document.execCommand('copy'); done(); }
+  });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh'; applyLang();
+  });
+  applyLang();
+})();
+</script>
+</body>
+</html>
