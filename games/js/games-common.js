@@ -57,7 +57,7 @@
   var COMMON_I18N = {
     en: {
       brand: 'Puzzle Games', 'nav-hall': 'Games Hall', 'nav-sudoku': 'Sudoku',
-      'nav-maze': 'Maze', 'nav-spot': 'Spot the Difference', 'nav-color': 'Color by Number',
+      'nav-maze': 'Maze', 'nav-spot': 'Spot the Difference', 'nav-color': 'Color by Sums',
       'nav-scramble': 'Word Scramble', 'nav-printable': 'Printables', 'nav-wordsearch': 'Word Search',
       'nav-spot2': 'Spot the Difference 2',
       daily: '📅 Daily challenge', newgame: 'New game', share: 'Share result',
@@ -77,7 +77,7 @@
     },
     zh: {
       brand: '小游戏大厅', 'nav-hall': '游戏大厅', 'nav-sudoku': '数独',
-      'nav-maze': '迷宫闯关', 'nav-spot': '找不同', 'nav-color': '按数字涂色',
+      'nav-maze': '迷宫闯关', 'nav-spot': '找不同', 'nav-color': '按算式涂色',
       'nav-scramble': '单词乱序', 'nav-printable': '打印版', 'nav-wordsearch': '找词',
       'nav-spot2': '找不同2',
       daily: '📅 每日挑战', newgame: '新开一局', share: '分享成绩',

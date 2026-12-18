@@ -71,8 +71,21 @@ const spot = fs.readFileSync(path.join(__dirname, '..', 'games', 'spot-differenc
 for (const scene of ['christmas', 'garden', 'beach', 'farm'])
   assert(spot.includes(scene + ': { img:'), `spot scene ${scene}`);
 const color = fs.readFileSync(path.join(__dirname, '..', 'games', 'color-by-number.html'), 'utf8');
+// online color-by-sums: reuses the verified printable sums logic, 4 ranges
+assert(color.includes('../printable/js/color-by-number.js'), 'color loads sums logic');
+assert(color.includes('ColorSums.buildSheet'), 'color builds sheets');
+for (const max of ['10', '20', '50', '100'])
+  assert(color.includes(`value="${max}"`), `color level within ${max}`);
 for (const pat of ['tree', 'snowman', 'fireworks', 'lantern', 'cat', 'panda'])
-  assert(color.includes(pat + ': { easy:'), `color pattern ${pat}`);
+  assert(color.includes(`'${pat}'`), `color pattern ${pat}`);
+assert(color.includes('按算式涂色') && !color.includes('按数字涂色'), 'color renamed to sums');
+const ColorSums = require('../printable/js/color-by-number.js');
+for (const max of ColorSums.LEVELS)
+  for (const pat of Object.keys(ColorSums.PATTERNS))
+    for (let seed = 1; seed <= 20; seed++) {
+      const sheet = ColorSums.buildSheet(pat, max, seed * 7919);
+      assert(ColorSums.verifySheet(sheet), `sums sheet ${pat} within ${max} seed ${seed}`);
+    }
 const scramble = fs.readFileSync(path.join(__dirname, '..', 'games', 'word-scramble.html'), 'utf8');
 for (const theme of ['christmas', 'newyear', 'classroom'])
   assert(scramble.includes(theme + ': [['), `scramble theme ${theme}`);
