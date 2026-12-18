@@ -23,8 +23,8 @@
 .hall-card .today.todo{color:var(--muted);font-weight:normal}
 
 /* Sudoku */
-.sudoku-board{border-collapse:collapse;margin:10px auto;background:#fff;touch-action:manipulation}
-.sudoku-board td{width:min(11vw,52px);height:min(11vw,52px);text-align:center;
+.sudoku-board{border-collapse:collapse;margin:10px auto;background:#fff;touch-action:manipulation;width:min(94vw,468px);table-layout:fixed}
+.sudoku-board td{height:min(10.4vw,52px);text-align:center;
   font-size:clamp(18px,5vw,26px);border:1px solid #b9a888;padding:0;cursor:pointer;
   position:relative;user-select:none;-webkit-user-select:none}
 .sudoku-board td.given{font-weight:bold;background:#f3ead8;cursor:default}
@@ -36,7 +36,7 @@
 .sudoku-board td:first-child{border-left:2.5px solid var(--ink)}
 .sudoku-board tr:nth-child(3n) td{border-bottom:2.5px solid var(--ink)}
 .sudoku-board tr:first-child td{border-top:2.5px solid var(--ink)}
-.sudoku-board .notes{font-size:10px;line-height:1.15;color:var(--muted);
+.sudoku-board .notes{font-size:11px;line-height:1.15;color:var(--muted);
   display:grid;grid-template-columns:repeat(3,1fr);padding:2px}
 .numpad{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
 .numpad button{min-width:48px;min-height:48px;font-size:1.25rem;font-family:inherit;
@@ -56,7 +56,7 @@ svg.maze-play{width:100%;height:auto;background:#fff;border-radius:8px;touch-act
 
 /* Spot the difference */
 .spot-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
-@media (max-width:640px){.spot-pair{grid-template-columns:1fr}}
+@media (max-width:640px){.spot-pair{gap:6px}.spot-pair .note{font-size:.82rem;margin:2px 0}.game-card{padding:12px 6px}}
 .spot-pic{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);
   cursor:pointer;touch-action:manipulation}
 .spot-pic img{display:block;width:100%;height:auto;pointer-events:none}
@@ -94,3 +94,15 @@ svg.maze-play{width:100%;height:auto;background:#fff;border-radius:8px;touch-act
   background:#fdf6ec;border-radius:8px 8px 0 0}
 .scramble-slots .slot.empty{background:transparent;border-bottom-color:var(--line)}
 .hint-line{font-size:1.1rem;color:var(--muted)}
+
+.sudoku-board td.peer{background:#fdf6e3}
+.sudoku-board td.pop{animation:cellPop .35s ease}
+@keyframes cellPop{40%{transform:scale(1.18);background:#c8ecd4}}
+.daily-glow{animation:dailyGlow 1.8s ease-in-out infinite}
+@keyframes dailyGlow{50%{box-shadow:0 0 0 6px rgba(255,210,63,.55)}}
+.hall-card{cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.hall-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.14)}
+.spot-hint-ring{position:absolute;transform:translate(-50%,-50%);border:4px dashed #ffd23f;border-radius:50%;pointer-events:none;animation:hintPulse .7s ease-in-out 4 alternate;z-index:3}
+@keyframes hintPulse{from{opacity:.35}to{opacity:1;box-shadow:0 0 0 10px rgba(255,210,63,.35)}}
+.maze-shake{animation:shake .3s}
+@media (prefers-reduced-motion:reduce){.daily-glow,.sudoku-board td.pop{animation:none}}

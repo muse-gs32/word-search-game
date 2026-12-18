@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../printable/css/style.css?v=20261217e">
-<link rel="stylesheet" href="css/games.css?v=20261217a">
+<link rel="stylesheet" href="css/games.css?v=20261218b">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -92,7 +92,7 @@
   <p><span data-i18n="footer-line">Free mini games · Printables at</span>
   <a href="../printable/">play.msntyz.com/printable</a></p>
 </footer>
-<script src="js/games-common.js?v=20261218c"></script>
+<script src="js/games-common.js?v=20261218d"></script>
 <script>
 window.I18N = Games.mergeI18N({
   en: {
@@ -121,7 +121,7 @@ window.I18N = Games.mergeI18N({
   }
 });
 </script>
-<script src="../printable/js/i18n.js?v=20261217d"></script>
+<script src="../printable/js/i18n.js?v=20261218b"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -177,14 +177,14 @@ window.I18N = Games.mergeI18N({
   };
   var COUNTS = { easy: 3, medium: 5, hard: 7 };
   var SCENE_KEYS = ['christmas', 'garden', 'beach', 'farm'];
-  var current = null, found = {}, misses = 0, isDaily = false, level = 'easy', won = false;
+  var current = null, found = {}, misses = 0, isDaily = false, level = 'easy', won = false, curSeed = null;
   var timer = Games.makeTimer($('timer'));
 
   function start(seed, daily, lvl, sceneKey) {
     level = lvl || $('level').value;
     $('level').value = level;
     if (sceneKey) $('scene').value = sceneKey;
-    isDaily = !!daily; won = false; misses = 0; found = {};
+    isDaily = !!daily; won = false; misses = 0; found = {}; curSeed = seed;
     var rand = Games.rng(seed);
     var slots = SCENES[$('scene').value].slots;
     var idx = Games.shuffleSeeded(slots.map(function (_, i) { return i; }), seed + '-pick')
@@ -242,16 +242,22 @@ window.I18N = Games.mergeI18N({
     var rect = pic.getBoundingClientRect();
     var x = (e.clientX - rect.left) / rect.width * 100;
     var y = (e.clientY - rect.top) / rect.height * 100;
-    var hit = null;
+    var hit = null, refound = false;
     current.diffs.forEach(function (d) {
-      if (found[d.slot]) return;
+      if (found[d.slot]) {
+        var fs = SCENES[current.scene].slots[d.slot];
+        var fdy = (y - fs.y) * rect.height / rect.width;
+        if (Math.hypot(x - fs.x, fdy) < 8) refound = true;
+        return;
+      }
       var s = SCENES[current.scene].slots[d.slot];
       // y is % of height; scale by aspect so the tap radius feels round
       var dy = (y - s.y) * rect.height / rect.width;
       if (Math.hypot(x - s.x, dy) < 8) hit = d;
     });
+    if (refound && !hit) return;
     if (hit) {
-      found[hit.slot] = 1;
+      found[hit.slot] = 1; save();
       $('lastFound').textContent = '✓ ' + describe(hit);
       render();
       if (Object.keys(found).length === current.diffs.length) win();
@@ -278,7 +284,7 @@ window.I18N = Games.mergeI18N({
       date: Games.dateKey(), level: t(level), time: Games.fmtTime(sec),
       n: current.diffs.length, streak: streak
     });
-    Games.celebrate(); renderMode();
+    Games.clearProgress('spot'); Games.celebrate(); renderMode();
   }
   $('pair').addEventListener('click', tap);
   $('hintBtn').addEventListener('click', function () {
@@ -286,11 +292,21 @@ window.I18N = Games.mergeI18N({
     var left = current.diffs.filter(function (d) { return !found[d.slot]; });
     if (!left.length) return;
     var d = left[Math.floor(Math.random() * left.length)];
-    found[d.slot] = 1; misses++;
-    $('lastFound').textContent = '💡 ' + describe(d);
-    render();
-    if (Object.keys(found).length === current.diffs.length) win();
+    misses++; $('misses').textContent = misses;
+    $('lastFound').textContent = t('hint-region');
+    /* glow a broad region, not the exact spot */
+    document.querySelectorAll('.spot-pic').forEach(function (pic) {
+      var s = SCENES[current.scene].slots[d.slot];
+      var ring = document.createElement('span');
+      ring.className = 'spot-hint-ring';
+      ring.style.left = s.x + '%'; ring.style.top = s.y + '%';
+      ring.style.width = '34%'; ring.style.aspectRatio = '1';
+      pic.appendChild(ring);
+      setTimeout(function () { ring.remove(); }, 3000);
+    });
   });
+  function save() { if (!won) Games.saveProgress('spot', { seed: curSeed, scene: $('scene').value,
+    level: level, found: found, misses: misses, isDaily: isDaily, date: Games.dateKey() }); }
   $('dailyBtn').addEventListener('click', function () {
     var lvl = Games.dailyLevel();
     var scene = SCENE_KEYS[Games.hashSeed(Games.dailySeed('spot-scene')) % SCENE_KEYS.length];
@@ -300,15 +316,26 @@ window.I18N = Games.mergeI18N({
     start('free-' + Date.now() + '-' + Math.random(), false, $('level').value);
   });
   $('againBtn').addEventListener('click', function () { $('newBtn').click(); });
-  $('scene').addEventListener('change', function () { $('newBtn').click(); });
-  $('level').addEventListener('change', function () { $('newBtn').click(); });
+  $('scene').addEventListener('change', function () {
+    if (!won && Object.keys(found).length && !Games.confirmLeave(true)) { $('scene').value = current.scene; return; }
+    $('newBtn').click(); });
+  $('level').addEventListener('change', function () {
+    if (!won && Object.keys(found).length && !Games.confirmLeave(true)) { $('level').value = level; return; }
+    $('newBtn').click(); });
   $('shareBtn').addEventListener('click', function () {
     Games.share($('winBox').dataset.share || '', function () { $('winText').textContent = t('copied'); });
   });
   document.addEventListener('langchange', function () { renderMode(); render(); });
-  $('dailyBtn').click();
+  (function restore() {
+    var d = Games.loadProgress('spot');
+    if (d && d.seed && (!d.isDaily || d.date === Games.dateKey()) && Object.keys(d.found || {}).length) {
+      start(d.seed, d.isDaily, d.level, d.scene);
+      found = d.found; misses = d.misses || 0; render();
+      $('modeLine').textContent += ' · ' + t('resumed');
+    } else $('dailyBtn').click();
+  })();
 })();
 </script>
-<script src="../js/site-sound.js?v=20261218a"></script>
+<script src="../js/site-sound.js?v=20261218b"></script>
 </body>
 </html>

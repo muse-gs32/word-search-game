@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../printable/css/style.css?v=20261217e">
-<link rel="stylesheet" href="css/games.css?v=20261217a">
+<link rel="stylesheet" href="css/games.css?v=20261218b">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -84,7 +84,7 @@
   <p><span data-i18n="footer-line">Free mini games · Printables at</span>
   <a href="../printable/">play.msntyz.com/printable</a></p>
 </footer>
-<script src="js/games-common.js?v=20261218c"></script>
+<script src="js/games-common.js?v=20261218d"></script>
 <script>
 window.I18N = Games.mergeI18N({
   en: {
@@ -103,19 +103,19 @@ window.I18N = Games.mergeI18N({
   }
 });
 </script>
-<script src="../printable/js/i18n.js?v=20261217d"></script>
+<script src="../printable/js/i18n.js?v=20261218b"></script>
 <script src="../printable/js/puzzles.js?v=20261217d"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var puzzle = null, solution = null, mine = [], notes = [], given = [];
-  var sel = null, notesMode = false, mistakes = 0, isDaily = false, level = 'easy', won = false;
+  var sel = null, notesMode = false, mistakes = 0, isDaily = false, level = 'easy', won = false, hints = 0, lastPop = null;
   var timer = Games.makeTimer($('timer'));
 
   function start(seed, daily, lvl) {
     level = lvl || $('level').value;
     $('level').value = level;
-    isDaily = !!daily; won = false; mistakes = 0; sel = null; notesMode = false;
+    isDaily = !!daily; won = false; mistakes = 0; hints = 0; sel = null; notesMode = false;
     var gen = Puzzles.generateSudoku(level, seed);
     puzzle = gen.puzzle; solution = gen.solution;
     mine = puzzle.map(function (r) { return r.slice(); });
@@ -142,7 +142,9 @@ window.I18N = Games.mergeI18N({
       for (var c = 0; c < 9; c++) {
         var cls = given[r][c] ? 'given' : 'mine';
         if (!given[r][c] && mine[r][c] && mine[r][c] !== solution[r][c]) cls += ' wrong';
+        if (sel && (sel[0] === r || sel[1] === c || (Math.floor(sel[0]/3)===Math.floor(r/3) && Math.floor(sel[1]/3)===Math.floor(c/3)))) cls += ' peer';
         if (sel && sel[0] === r && sel[1] === c) cls += ' sel';
+        if (lastPop && lastPop[0] === r && lastPop[1] === c) cls += ' pop';
         else if (sel && mine[sel[0]][sel[1]] && mine[r][c] === mine[sel[0]][sel[1]]) cls += ' same';
         var inner = '';
         if (mine[r][c]) inner = mine[r][c];
@@ -165,14 +167,19 @@ window.I18N = Games.mergeI18N({
     for (var n = 1; n <= 9; n++) html += '<button type="button" data-num="' + n + '">' + n + '</button>';
     html += '<button type="button" class="util' + (notesMode ? ' on' : '') + '" id="notesBtn">' + t('notes') + '</button>';
     html += '<button type="button" class="util" id="eraseBtn">' + t('erase') + '</button>';
-    html += '<button type="button" class="util" id="hintBtn">' + t('hint') + '</button>';
+    html += '<button type="button" class="util" id="hintBtn">' + t('hint') + (hints ? ' (' + hints + ')' : '') + '</button>';
     $('numpad').innerHTML = html;
     $('notesBtn').addEventListener('click', function () { notesMode = !notesMode; renderPad(); });
     $('eraseBtn').addEventListener('click', function () { input(0); });
     $('hintBtn').addEventListener('click', hint);
   }
   function input(n) {
-    if (won || !sel) return;
+    if (won) return;
+    if (!sel) { /* no silent dead tap: pick first empty cell */
+      outer: for (var r0 = 0; r0 < 9; r0++) for (var c0 = 0; c0 < 9; c0++)
+        if (!given[r0][c0] && mine[r0][c0] !== solution[r0][c0]) { sel = [r0, c0]; break outer; }
+      render(); Games.buzz(30); return;
+    }
     var r = sel[0], c = sel[1];
     if (given[r][c]) return;
     if (notesMode && n) {
@@ -183,9 +190,14 @@ window.I18N = Games.mergeI18N({
       mine[r][c] = n;
       notes[r * 9 + c] = {};
       if (n && n !== solution[r][c]) { mistakes++; Games.buzz(60); }
+      if (n && n === solution[r][c]) lastPop = [r, c];
     }
-    render();
+    render(); save();
     if (leftCount() === 0) win();
+  }
+  function save() {
+    if (!won) Games.saveProgress('sudoku', { puzzle: puzzle, solution: solution, mine: mine,
+      notes: notes, mistakes: mistakes, hints: hints, level: level, isDaily: isDaily, date: Games.dateKey() });
   }
   function hint() {
     if (won) return;
@@ -195,11 +207,15 @@ window.I18N = Games.mergeI18N({
     if (!empties.length) return;
     var pick = (sel && mine[sel[0]][sel[1]] !== solution[sel[0]][sel[1]])
       ? sel : empties[Math.floor(Math.random() * empties.length)];
-    sel = pick;
-    mine[pick[0]][pick[1]] = solution[pick[0]][pick[1]];
-    notes[pick[0] * 9 + pick[1]] = {};
-    render();
-    if (leftCount() === 0) win();
+    sel = pick; hints++;
+    /* hint shows candidates only — never fills the answer */
+    var used = {};
+    for (var i = 0; i < 9; i++) { used[mine[pick[0]][i]] = 1; used[mine[i][pick[1]]] = 1; }
+    var br = Math.floor(pick[0]/3)*3, bc = Math.floor(pick[1]/3)*3;
+    for (var rr = br; rr < br+3; rr++) for (var cc = bc; cc < bc+3; cc++) used[mine[rr][cc]] = 1;
+    var ns = {}; for (var n = 1; n <= 9; n++) if (!used[n]) ns[n] = 1;
+    mine[pick[0]][pick[1]] = 0; notes[pick[0] * 9 + pick[1]] = ns;
+    render(); save();
   }
   function win() {
     won = true;
@@ -213,7 +229,7 @@ window.I18N = Games.mergeI18N({
       date: Games.dateKey(), level: t(level), time: Games.fmtTime(sec),
       mistakes: mistakes, streak: streak
     });
-    Games.celebrate(); renderMode();
+    Games.clearProgress('sudoku'); Games.celebrate(); renderMode();
   }
   $('board').addEventListener('click', function (e) {
     var td = e.target.closest('td'); if (!td) return;
@@ -244,15 +260,27 @@ window.I18N = Games.mergeI18N({
   });
   $('againBtn').addEventListener('click', function () { $('newBtn').click(); });
   $('level').addEventListener('change', function () {
+    var has = mine.some(function (row, r) { return row.some(function (v, c) { return v && !given[r][c]; }); });
+    if (!won && has && !Games.confirmLeave(true)) { $('level').value = level; return; }
     start('free-' + Date.now() + '-' + Math.random(), false, $('level').value);
   });
   $('shareBtn').addEventListener('click', function () {
     Games.share($('winBox').dataset.share || '', function () { $('winText').textContent = t('copied'); });
   });
   document.addEventListener('langchange', function () { renderMode(); render(); });
-  start(Games.dailySeed('sudoku'), true, Games.dailyLevel());
+  (function restore() {
+    var d = Games.loadProgress('sudoku');
+    if (d && d.puzzle && (!d.isDaily || d.date === Games.dateKey())) {
+      level = d.level; $('level').value = level; isDaily = d.isDaily;
+      puzzle = d.puzzle; solution = d.solution; mine = d.mine; notes = d.notes;
+      given = puzzle.map(function (r) { return r.map(function (v) { return v !== 0; }); });
+      mistakes = d.mistakes || 0; hints = d.hints || 0;
+      renderMode(); render(); timer.start();
+      $('modeLine').textContent += ' · ' + t('resumed');
+    } else start(Games.dailySeed('sudoku'), true, Games.dailyLevel());
+  })();
 })();
 </script>
-<script src="../js/site-sound.js?v=20261218a"></script>
+<script src="../js/site-sound.js?v=20261218b"></script>
 </body>
 </html>

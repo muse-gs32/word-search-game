@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../printable/css/style.css?v=20261217e">
-<link rel="stylesheet" href="css/games.css?v=20261217a">
+<link rel="stylesheet" href="css/games.css?v=20261218b">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -21,14 +21,18 @@
 <body>
 <style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}h1,h2{font-family:Georgia,'Times New Roman',serif}
 .cbn-board{width:100%;max-width:680px;gap:2px}
-.cbn-board .cell{width:auto;height:auto;aspect-ratio:1;font-size:clamp(7px,2.05vw,13.5px);letter-spacing:-.6px;padding:0;white-space:nowrap}
+.cbn-board .cell{width:auto;height:auto;aspect-ratio:1;font-size:clamp(9px,2.05vw,13.5px);letter-spacing:-.6px;padding:0;white-space:nowrap}
 @media (max-width:640px){main{padding:14px 4px 8px}.game-card{padding:12px 2px}.cbn-board{gap:1px}}
 .cbn-board .cell{overflow:hidden}
 .cbn-board .cell.len3{font-size:clamp(9px,2.6vw,15px)}
 .cbn-board .cell.len4{font-size:clamp(8px,2.3vw,14px)}
-.cbn-board .cell.len5{font-size:clamp(6.8px,1.95vw,12.5px)}
-.cbn-board .cell.len6{font-size:clamp(6.2px,1.8vw,11.5px)}
-.cbn-board{touch-action:none}
+.cbn-board .cell.len5{font-size:clamp(9px,1.95vw,12.5px)}
+.cbn-board .cell.len6{font-size:clamp(9px,1.8vw,11.5px);letter-spacing:-1px}
+.cbn-scroll{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
+.cbn-board.zoomed{min-width:660px}
+.cbn-board.zoomed .cell{font-size:13px}
+.cbn-board.zoomed .cell.len6{font-size:11.5px}
+.cbn-board{touch-action:pan-x pan-y}
 .cbn-palette button:disabled{cursor:default}
 .cbn-board .cell.bg{background:#f7f3e8;border-color:#eee3cb;cursor:default}
 .cbn-board .cell.filled{color:rgba(0,0,0,.45);font-weight:700}
@@ -85,7 +89,8 @@
     </div>
     <div class="cbn-palette" id="palette"></div>
     <p class="cbn-feedback" id="feedback" aria-live="polite"></p>
-    <div class="cbn-board" id="board"></div>
+    <button class="btn ghost" id="zoomBtn" type="button">🔍 Zoom</button>
+    <div class="cbn-scroll" id="boardScroll"><div class="cbn-board" id="board"></div></div>
     <div class="win-box" id="winBox" hidden>
       <h2 data-i18n="win">🎉 You did it!</h2>
       <p id="winText"></p>
@@ -109,7 +114,7 @@
   <p><span data-i18n="footer-line">Free mini games · Printables at</span>
   <a href="../printable/">play.msntyz.com/printable</a></p>
 </footer>
-<script src="js/games-common.js?v=20261218c"></script>
+<script src="js/games-common.js?v=20261218d"></script>
 <script>
 window.I18N = Games.mergeI18N({
   en: {
@@ -122,7 +127,8 @@ window.I18N = Games.mergeI18N({
     'diff-50': 'Level 3 — sums within 50', 'diff-100': 'Level 4 — sums within 100',
     progress: 'Progress', mistakes: 'Mistakes', restart: 'New sums', 'next-pic': 'Next picture',
     'print-p': 'Want it on paper? Make a <a href="../printable/color-by-number-generator.html">printable color-by-sums page</a> with legend and answer key.',
-    'fb-start': 'Pick an answer color, solve a sum, tap its square.',
+    'fb-start': 'Pick an answer color, solve a sum, tap its square — or tap a square first.',
+    'fb-picked': '✓ {expr} = {result} — {name} selected, tap again to paint!', zoom: '🔍 Zoom', 'zoom-off': '🔍 Fit',
     'fb-right': '✓ {expr} = {result} — correct!',
     'fb-next': ' Next color: {result} {name}.',
     'fb-wrong': '✗ Not that color. Work out {expr} again, then find that answer up top.',
@@ -138,7 +144,8 @@ window.I18N = Games.mergeI18N({
     'diff-50': '3级 — 50以内加减法', 'diff-100': '4级 — 100以内加减法',
     progress: '进度', mistakes: '涂错', restart: '换一题', 'next-pic': '下一幅',
     'print-p': '想要纸质版？做一张<a href="../printable/color-by-number-generator.html">可打印按算式涂色</a>，带图例和答案页。',
-    'fb-start': '先选一个答案颜色，算出一格的答案，再点那一格。',
+    'fb-start': '先选颜色算答案点格子，或者先点格子也行。',
+    'fb-picked': '✓ {expr} = {result}，已选{name}，再点一次涂上！', zoom: '🔍 放大', 'zoom-off': '🔍 还原',
     'fb-right': '✓ {expr} = {result}，涂对了！',
     'fb-next': '下一色：{result} {name}。',
     'fb-wrong': '✗ 不是这个颜色。再算一遍 {expr}，到上面找这个答案对应的颜色。',
@@ -146,7 +153,7 @@ window.I18N = Games.mergeI18N({
   }
 });
 </script>
-<script src="../printable/js/i18n.js?v=20261217d"></script>
+<script src="../printable/js/i18n.js?v=20261218b"></script>
 <script src="../printable/js/color-by-number.js?v=20261218a"></script>
 <script>
 (function () {
@@ -154,8 +161,8 @@ window.I18N = Games.mergeI18N({
   var PALETTE = ColorSums.PALETTE;
   var PATTERN_KEYS = ['tree', 'snowman', 'fireworks', 'lantern', 'cat', 'panda'];
   var sheet = null, filled = {}, selected = null, total = 0, doneCount = 0;
-  var isDaily = false, level = '10', won = false, painting = false, mistakes = 0;
-  var strokeWrong = {};
+  var isDaily = false, level = '10', won = false, painting = false, mistakes = 0, curPattern = 'tree';
+  var strokeWrong = {}, lastTap = null, curSeed = null;
   var timer = Games.makeTimer($('timer'));
 
   /* soft ding on a correct paint, silent when the site sound toggle is off */
@@ -184,16 +191,19 @@ window.I18N = Games.mergeI18N({
   }
   function dailyMax() {
     var day = new Date().getDay();
-    return (day === 1 || day === 2) ? '10' : (day === 3 || day === 4) ? '20' : day === 5 ? '50' : '100';
+    return (day === 0 || day === 6) ? '10' : (day === 1 || day === 2) ? '10' : (day === 3 || day === 4) ? '20' : '50'; /* weekend easy */
   }
   function start(daily, lvl, patternKey) {
     level = String(lvl || $('level').value);
     $('level').value = level;
     if (patternKey) $('pattern').value = patternKey;
+    curPattern = $('pattern').value;
+    if (window.innerWidth <= 640 && parseInt(level,10) >= 50) $('board').classList.add('zoomed');
     isDaily = !!daily; won = false; filled = {}; doneCount = 0; mistakes = 0;
     var seed = isDaily
       ? Games.hashSeed(Games.dailySeed('color-sums-' + $('pattern').value + '-' + level))
       : Math.floor(Math.random() * 1e9);
+    curSeed = seed;
     sheet = ColorSums.buildSheet($('pattern').value, parseInt(level, 10), seed);
     total = 0;
     sheet.rows.forEach(function (r) { r.forEach(function (cell) { if (cell.expr) total++; }); });
@@ -255,6 +265,15 @@ window.I18N = Games.mergeI18N({
     var sq = sheet.rows[r][c], e = sq.expr;
     var exprText = e.a + ' ' + e.op + ' ' + e.b;
     if (sq.color !== selected) {
+      /* tap-cell-first: first tap selects that sum's answer color (no mistake),
+         tap again to paint — order no longer punishes kids */
+      var match = sheet.legend.filter(function (l) { return l.result === e.result; })[0];
+      if (match && remaining(match.color) > 0 && lastTap !== key) {
+        selected = match.color; lastTap = key; renderPalette();
+        feedback('fb-picked', { expr: exprText, result: e.result,
+          name: PALETTE[match.color][pageLang() === 'zh' ? 'zh' : 'en'] });
+        return;
+      }
       if (strokeWrong[key]) return;
       strokeWrong[key] = 1;
       mistakes++;
@@ -264,6 +283,7 @@ window.I18N = Games.mergeI18N({
       feedback('fb-wrong', { expr: exprText }, true);
       return;
     }
+    lastTap = null;
     filled[key] = 1; doneCount++;
     cell.classList.add('filled');
     cell.style.background = PALETTE[selected].hex;
@@ -283,10 +303,11 @@ window.I18N = Games.mergeI18N({
     }
     feedback('fb-right', { expr: exprText, result: e.result });
     if (note) $('feedback').textContent += note;
-    ding();
+    ding(); save();
     renderPalette();
     if (doneCount === total) win();
   }
+  function save(){ if(!won) Games.saveProgress('color',{seed:curSeed,pattern:$('pattern').value,level:level,filled:filled,doneCount:doneCount,mistakes:mistakes,isDaily:isDaily,date:Games.dateKey()}); }
   function win() {
     won = true;
     var sec = Math.round(timer.stop());
@@ -298,7 +319,7 @@ window.I18N = Games.mergeI18N({
     $('winBox').dataset.share = Games.fill(t('share-text'), {
       pic: t('p-' + $('pattern').value), time: Games.fmtTime(sec), streak: streak, mistakes: mistakes
     });
-    Games.celebrate(); renderMode();
+    Games.clearProgress('color'); Games.celebrate(); renderMode();
   }
   $('palette').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-color]');
@@ -324,15 +345,34 @@ window.I18N = Games.mergeI18N({
     var i = PATTERN_KEYS.indexOf($('pattern').value);
     start(false, $('level').value, PATTERN_KEYS[(i + 1) % PATTERN_KEYS.length]);
   });
-  $('pattern').addEventListener('change', function () { start(false, $('level').value); });
-  $('level').addEventListener('change', function () { start(false, $('level').value); });
+  $('zoomBtn').addEventListener('click', function () {
+    var z = $('board').classList.toggle('zoomed');
+    $('zoomBtn').textContent = t(z ? 'zoom-off' : 'zoom');
+  });
+  $('pattern').addEventListener('change', function () {
+    if (!won && doneCount && !Games.confirmLeave(true)) { $('pattern').value = curPattern; return; }
+    curPattern = $('pattern').value; start(false, $('level').value); });
+  $('level').addEventListener('change', function () {
+    if (!won && doneCount && !Games.confirmLeave(true)) { $('level').value = level; return; }
+    start(false, $('level').value); });
   $('shareBtn').addEventListener('click', function () {
     Games.share($('winBox').dataset.share || '', function () { $('winText').textContent = t('copied'); });
   });
   document.addEventListener('langchange', function () { renderMode(); render(); });
-  $('dailyBtn').click();
+  (function restore() {
+    var d = Games.loadProgress('color');
+    if (d && d.seed != null && (!d.isDaily || d.date === Games.dateKey()) && d.doneCount) {
+      $('pattern').value = d.pattern;
+      start(d.isDaily, d.level, d.pattern);
+      /* rebuild with saved seed for identical sums */
+      sheet = ColorSums.buildSheet(d.pattern, parseInt(d.level, 10), d.seed);
+      curSeed = d.seed; filled = d.filled || {}; doneCount = d.doneCount; mistakes = d.mistakes || 0;
+      $('mistakes').textContent = mistakes; render();
+      $('modeLine').textContent += ' · ' + t('resumed');
+    } else $('dailyBtn').click();
+  })();
 })();
 </script>
-<script src="../js/site-sound.js?v=20261218a"></script>
+<script src="../js/site-sound.js?v=20261218b"></script>
 </body>
 </html>

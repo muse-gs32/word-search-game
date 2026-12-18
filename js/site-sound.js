@@ -11,11 +11,12 @@
   if (window.SiteSound) return;
 
   var KEY = 'play-sound';
-  var on = true;
+  var on = false; /* default OFF: no surprise music on first tap */
+  var neverChosen = true;
   try {
     var saved = localStorage.getItem(KEY);
-    if (saved === 'off') on = false;
-    else if (saved !== 'on' && localStorage.getItem('ws-muted') === '1') on = false;
+    if (saved === 'on') { on = true; neverChosen = false; }
+    else if (saved === 'off') neverChosen = false;
   } catch (e) {}
 
   var mood = (document.body && document.body.getAttribute('data-sound-mood')) ||
@@ -25,11 +26,13 @@
   /* ---------- toggle button, beside the language switch ---------- */
   var style = document.createElement('style');
   style.textContent =
-    '#site-sound-btn{position:fixed;z-index:1000;width:44px;height:44px;min-width:44px;min-height:44px;' +
+    '#site-sound-btn{position:fixed;z-index:1000;height:44px;min-width:44px;min-height:44px;padding:0 12px!important;font-weight:700;' +
     'border-radius:999px;border:1.5px solid #b3402a;background:rgba(255,253,247,.95);color:#b3402a;' +
     'font-size:19px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:0}' +
     '#site-sound-btn:focus-visible{outline:3px solid #2563eb;outline-offset:2px}' +
     '@media print{#site-sound-btn{display:none!important}}' +
+    '@keyframes soundPulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.18)}50%{box-shadow:0 0 0 7px rgba(179,64,42,.35)}}' +
+    '#site-sound-btn.sound-hint-pulse{animation:soundPulse 1.6s ease-in-out 6}' +
     '@media (max-width:640px){.topnav{padding-right:182px!important}}';
   document.head.appendChild(style);
 
@@ -42,7 +45,8 @@
     return (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0;
   }
   function renderBtn() {
-    btn.textContent = on ? '🔊' : '🔇';
+    btn.textContent = (on ? '🔊 ' : '🔇 ') + (isZh() ? '音乐' : 'Music');
+    btn.classList.toggle('sound-hint-pulse', neverChosen && !on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     btn.setAttribute('aria-label', isZh()
       ? (on ? '关闭声音' : '打开声音')
@@ -231,7 +235,7 @@
 
   /* ---------- wiring ---------- */
   function setOn(next, fromGesture) {
-    on = !!next;
+    on = !!next; neverChosen = false;
     try {
       localStorage.setItem(KEY, on ? 'on' : 'off');
       localStorage.setItem('ws-muted', on ? '0' : '1'); /* keep word-search beeps in sync */

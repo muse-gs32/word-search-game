@@ -40,7 +40,7 @@
   // Weekday difficulty ramp, same idea as the word-search daily.
   function dailyLevel(d) {
     var day = (d || new Date()).getDay();
-    return (day === 1 || day === 2) ? 'easy' : (day === 3 || day === 4) ? 'medium' : 'hard';
+    return (day === 0 || day === 6) ? 'easy' : (day === 1 || day === 2) ? 'easy' : (day === 3 || day === 4 || day === 5) ? 'medium' : 'easy'; /* weekend family peak: never hard */
   }
   function fmtTime(sec) {
     sec = Math.max(0, Math.floor(sec));
@@ -73,7 +73,9 @@
       'pack-p': 'The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> has 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.',
       'pack-btn': 'Get the 54-page pack — $7.99',
       'footer-line': 'Free mini games · Printables at',
-      copied: 'Copied! Paste it anywhere to challenge friends.'
+      copied: 'Copied! Paste it anywhere to challenge friends.',
+      'confirm-leave': 'You have progress in this game. Switch and lose it?',
+      'hint-region': '💡 Look in the glowing area!', 'resumed': '↩ Progress restored — keep going!'
     },
     zh: {
       brand: '小游戏大厅', 'nav-hall': '游戏大厅', 'nav-sudoku': '数独',
@@ -93,7 +95,9 @@
       'pack-p': '<strong>《糯糯和阿栗》圣诞亲子活动包</strong>共 54 页可打印内容：迷宫、找词、找不同、涂色，适合 4–8 岁孩子。',
       'pack-btn': '获取 54 页活动包 — $7.99',
       'footer-line': '免费小游戏 · 打印版在',
-      copied: '已复制！粘贴到任何地方挑战朋友。'
+      copied: '已复制！粘贴到任何地方挑战朋友。',
+      'confirm-leave': '这局已经有进度了，切换会丢掉，确定吗？',
+      'hint-region': '💡 看发光的那一片区域！', 'resumed': '↩ 已恢复上次进度，继续！'
     }
   };
   function mergeI18N(page) {
@@ -171,9 +175,25 @@
       };
     };
     api.buzz = function (ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
+    api.confirmLeave = function (hasProgress) {
+      if (!hasProgress) return true;
+      return window.confirm(typeof window.t === 'function' ? window.t('confirm-leave') : 'Switch and lose progress?');
+    };
+    api.saveProgress = function (game, data) { store('games-progress-' + game, Object.assign({ at: Date.now() }, data)); };
+    api.loadProgress = function (game) {
+      var d = store('games-progress-' + game);
+      if (!d || Date.now() - (d.at || 0) > 86400000) return null;
+      return d;
+    };
+    api.clearProgress = function (game) { try { localStorage.removeItem('games-progress-' + game); } catch (e) {} };
     api.celebrate = function () {
+      api.buzz([60, 40, 60, 40, 120]);
+      var wb = document.getElementById('winBox');
+      if (wb && !wb.hidden) setTimeout(function () {
+        wb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 350);
       var colors = ['#b3402a', '#2e6b4f', '#ffd23f', '#f7a8c4', '#7ec8e3'];
-      for (var i = 0; i < 36; i++) {
+      for (var i = 0; i < 56; i++) {
         var s = document.createElement('span');
         s.className = 'confetti';
         s.style.left = Math.random() * 100 + 'vw';
@@ -191,6 +211,13 @@
         navigator.clipboard.writeText(full).then(function () { if (doneMsg) doneMsg(); });
       } else { window.prompt('Copy your result:', full); }
     };
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('dailyBtn');
+      var map = { 'sudoku.html':'sudoku','maze.html':'maze','spot-difference.html':'spot',
+        'spot-difference-2.html':'spot2','color-by-number.html':'color','word-scramble.html':'scramble' };
+      var g = map[location.pathname.split('/').pop()];
+      if (btn && g && !api.dailyDone(g)) btn.classList.add('daily-glow');
+    });
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

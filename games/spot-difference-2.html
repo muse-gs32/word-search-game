@@ -13,10 +13,10 @@
 <meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../printable/css/style.css?v=20261217e">
-<link rel="stylesheet" href="css/games.css?v=20261217a">
+<link rel="stylesheet" href="css/games.css?v=20261218b">
 <style>
 .spot2-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;scroll-margin-top:120px}
-@media (max-width:640px){.spot2-pair{grid-template-columns:1fr}}
+@media (max-width:640px){.spot2-pair{gap:6px}.spot2-pair .note{font-size:.8rem;margin:2px 0}}
 .spot2-pic{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);
   cursor:pointer;touch-action:manipulation;background:#f3e9d2;line-height:0}
 .spot2-pic canvas{display:block;width:100%;height:auto}
@@ -110,7 +110,7 @@ body.pics-in-view #lang-toggle,body.pics-in-view #site-sound-btn{transform:trans
   <p><span data-i18n="footer-line">Free mini games · Printables at</span>
   <a href="../printable/">play.msntyz.com/printable</a></p>
 </footer>
-<script src="js/games-common.js?v=20261218c"></script>
+<script src="js/games-common.js?v=20261218d"></script>
 <script src="js/spot2.js?v=20261218c"></script>
 <script>
 window.I18N = Games.mergeI18N({
@@ -139,7 +139,7 @@ try {
   if (qLang === 'zh' || qLang === 'en') localStorage.setItem('play-lang', qLang);
 } catch (e) {}
 </script>
-<script src="../printable/js/i18n.js?v=20261217d"></script>
+<script src="../printable/js/i18n.js?v=20261218b"></script>
 <script>
 (function () {
   'use strict';
@@ -173,7 +173,7 @@ try {
   var SCENE_KEYS = Object.keys(Spot2.SCENES);
   var puzzle = null, img = null, imgKey = null, imgToken = 0, imgFailed = false;
   var imgCache = {};
-  var found = {}, misses = 0, won = false, isDaily = false;
+  var found = {}, misses = 0, won = false, isDaily = false, curSeed = null;
   var timer = Games.makeTimer($('timer'));
 
   function lang() { return pageLang() === 'zh' ? 'zh' : 'en'; }
@@ -261,7 +261,7 @@ try {
   function start(seed, daily) {
     var lv = parseInt($('level').value, 10) || 5;
     var scene = $('scene').value || 'market';
-    puzzle = Spot2.buildPuzzle(lv, scene, seed >>> 0);
+    curSeed = seed; puzzle = Spot2.buildPuzzle(lv, scene, seed >>> 0);
     isDaily = !!daily; won = false; misses = 0; found = {};
     $('winBox').hidden = true;
     $('lastFound').textContent = '';
@@ -322,6 +322,7 @@ try {
     }, { rootMargin: '-70px 0px 0px 0px' }).observe($('pair'));
   }
 
+  function save(){ if(!won) Games.saveProgress('spot2',{found:found,misses:misses,level:puzzle.level,scene:puzzle.scene,seed:curSeed,isDaily:isDaily,date:Games.dateKey()}); }
   function win() {
     won = true;
     var sec = Math.round(timer.stop());
@@ -334,7 +335,7 @@ try {
     $('winBox').dataset.share = Games.fill(t('share-text'), {
       level: levelShort(puzzle.level), time: Games.fmtTime(sec), n: puzzle.diffs.length
     });
-    Games.celebrate(); renderMode();
+    Games.clearProgress('spot2'); Games.celebrate(); renderMode();
   }
   function markFound(d, viaHint) {
     found[d.index] = 1;
@@ -363,7 +364,7 @@ try {
       var dist = Math.hypot(dx, dy);
       if (dist < radius && dist < bestDist) { hit = d; bestDist = dist; }
     });
-    if (hit) { ding(); markFound(hit, false); return; }
+    if (hit) { ding(); markFound(hit, false); save(); return; }
     if (refound) return;  /* tapping an already-found ring is not a miss */
     misses++; Games.buzz(50);
     var miss = document.createElement('span');
@@ -381,12 +382,22 @@ try {
     if (won || !puzzle) return;
     var left = puzzle.diffs.filter(function (d) { return !found[d.index]; });
     if (!left.length) return;
-    misses++;
-    markFound(left[Math.floor(Math.random() * left.length)], true);
+    misses++; $('misses').textContent = misses;
+    var d = left[Math.floor(Math.random() * left.length)];
+    var o = d.after.gone ? d.before : d.after;
+    $('lastFound').textContent = t('hint-region');
+    [$('picWrap1'), $('picWrap2')].forEach(function (wrap) {
+      var ring = document.createElement('span');
+      ring.className = 'spot-hint-ring';
+      ring.style.left = o.x + '%'; ring.style.top = o.y + '%';
+      ring.style.width = '32%'; ring.style.aspectRatio = '1';
+      wrap.appendChild(ring);
+      setTimeout(function () { ring.remove(); }, 3000);
+    });
   });
   $('dailyBtn').addEventListener('click', function () {
     var day = new Date().getDay();
-    var lv = (day === 1 || day === 2) ? 3 : (day === 3 || day === 4) ? 5 : 8;
+    var lv = (day === 0 || day === 6) ? 3 : (day === 1 || day === 2) ? 3 : 5; /* weekend = easy */
     var scene = SCENE_KEYS[Games.hashSeed(Games.dailySeed('spot2-scene')) % SCENE_KEYS.length];
     $('level').value = String(lv);
     $('scene').value = scene;
@@ -399,7 +410,9 @@ try {
   });
   $('scene').addEventListener('change', scenePicked);
   $('scene').addEventListener('input', scenePicked);
-  $('level').addEventListener('change', newFree);
+  $('level').addEventListener('change', function () {
+    if (!won && Object.keys(found).length && !Games.confirmLeave(true)) { $('level').value = String(puzzle.level); return; }
+    newFree(); });
   $('shareBtn').addEventListener('click', function () {
     Games.share($('winBox').dataset.share || '', function () { $('winText').textContent = t('copied'); });
   });
@@ -425,7 +438,7 @@ try {
   $('level').value = '3';
   try {
     var savedLv = parseInt(localStorage.getItem('spot2-level'), 10);
-    if (savedLv >= 1 && savedLv <= 11) $('level').value = String(savedLv);
+    if (savedLv >= 1 && savedLv <= 11) $('level').value = String(Math.min(savedLv, 6)); /* don't greet kids with ultra-hard */
     var savedScene = localStorage.getItem('spot2-scene');
     if (savedScene && Spot2.SCENES[savedScene]) $('scene').value = savedScene;
   } catch (e) {}
@@ -438,6 +451,6 @@ try {
   newFree();
 })();
 </script>
-<script src="../js/site-sound.js?v=20261218a"></script>
+<script src="../js/site-sound.js?v=20261218b"></script>
 </body>
 </html>

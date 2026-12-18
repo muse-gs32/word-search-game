@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../printable/css/style.css?v=20261217e">
-<link rel="stylesheet" href="css/games.css?v=20261217a">
+<link rel="stylesheet" href="css/games.css?v=20261218b">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -46,7 +46,7 @@
     <select id="level">
       <option value="easy" data-i18n="easy-size">Easy — 10 × 12</option>
       <option value="medium" data-i18n="medium-size">Medium — 14 × 16</option>
-      <option value="hard" data-i18n="hard-size">Hard — 18 × 20</option>
+      <option value="hard" data-i18n="hard-size">Hard — 16 × 18</option>
     </select>
     <button class="btn" id="dailyBtn" type="button" data-i18n="daily">📅 Daily challenge</button>
     <button class="btn secondary" id="newBtn" type="button" data-i18n="newgame">New game</button>
@@ -58,6 +58,7 @@
       <span id="timer">⏱ 0:00</span>
       <span><span data-i18n="steps">Steps</span>: <b id="steps">0</b></span>
       <span><span data-i18n="best-path">Best path</span>: <b id="bestPath">0</b></span>
+      <button class="btn ghost" id="hintBtn" type="button" data-i18n="hint">💡 Hint</button>
     </div>
     <div class="maze-wrap" id="mazeWrap"></div>
     <div class="dpad" aria-label="Direction pad">
@@ -89,33 +90,33 @@
   <p><span data-i18n="footer-line">Free mini games · Printables at</span>
   <a href="../printable/">play.msntyz.com/printable</a></p>
 </footer>
-<script src="js/games-common.js?v=20261218c"></script>
+<script src="js/games-common.js?v=20261218d"></script>
 <script>
 window.I18N = Games.mergeI18N({
   en: {
     h1: 'Maze Challenge',
     lede: 'Guide the green dot from the top-left entrance to the star. Use arrow keys or WASD, swipe on the maze, or tap the direction pad. Every maze is verified solvable.',
-    'easy-size': 'Easy — 10 × 12', 'medium-size': 'Medium — 14 × 16', 'hard-size': 'Hard — 18 × 20',
-    steps: 'Steps', 'best-path': 'Best path',
+    'easy-size': 'Easy — 10 × 12', 'medium-size': 'Medium — 14 × 16', 'hard-size': 'Hard — 16 × 18',
+    steps: 'Steps', 'best-path': 'Best path', hint: '💡 Hint',
     'print-p': 'Want it on paper? Make a <a href="../printable/maze-generator.html">printable maze</a> — four sizes, solution path included.',
     'share-text': 'I escaped the {date} Daily Maze ({level}) in {time}, {steps} steps! 🔥 {streak}-day streak. Play the same maze:'
   },
   zh: {
     h1: '迷宫闯关',
     lede: '带绿色小圆点从左上角入口走到星星。用方向键或 WASD、在迷宫上滑动、或点方向盘。每个迷宫都验算过有解。',
-    'easy-size': '简单 — 10 × 12', 'medium-size': '中等 — 14 × 16', 'hard-size': '困难 — 18 × 20',
-    steps: '步数', 'best-path': '最短路线',
+    'easy-size': '简单 — 10 × 12', 'medium-size': '中等 — 14 × 16', 'hard-size': '困难 — 16 × 18',
+    steps: '步数', 'best-path': '最短路线', hint: '💡 提示',
     'print-p': '想要纸质版？做一张<a href="../printable/maze-generator.html">可打印迷宫</a>——四种大小，含答案路线。',
     'share-text': '我走出了 {date} 每日迷宫（{level}），用时 {time}，{steps} 步！🔥 打卡 {streak} 天。来玩同一个迷宫：'
   }
 });
 </script>
-<script src="../printable/js/i18n.js?v=20261217d"></script>
+<script src="../printable/js/i18n.js?v=20261218b"></script>
 <script src="../printable/js/puzzles.js?v=20261217d"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var SIZES = { easy: [10, 12], medium: [14, 16], hard: [18, 20] };
+  var SIZES = { easy: [10, 12], medium: [14, 16], hard: [16, 18] };
   var maze = null, pos = [0, 0], trail = [], steps = 0, isDaily = false, level = 'easy', won = false;
   var timer = Games.makeTimer($('timer'));
 
@@ -178,15 +179,16 @@ window.I18N = Games.mergeI18N({
   }
   function move(dx, dy) {
     if (won || !maze) return;
-    if (!canMove(dx, dy)) { Games.buzz(30); return; }
+    if (!canMove(dx, dy)) { Games.buzz(30); var w=$('mazeWrap'); w.classList.remove('maze-shake'); void w.offsetWidth; w.classList.add('maze-shake'); return; }
     pos = [pos[0] + dx, pos[1] + dy];
     steps++;
     var prev = trail[trail.length - 2];
     if (prev && prev[0] === pos[0] && prev[1] === pos[1]) trail.pop();
     else trail.push(pos.slice());
-    render();
+    render(); save();
     if (pos[0] === maze.cols - 1 && pos[1] === maze.rows - 1) win();
   }
+  function save(){ if(!won) Games.saveProgress('maze',{maze:maze,pos:pos,trail:trail,steps:steps,level:level,isDaily:isDaily,date:Games.dateKey()}); }
   function win() {
     won = true;
     var sec = Math.round(timer.stop());
@@ -199,7 +201,7 @@ window.I18N = Games.mergeI18N({
       date: Games.dateKey(), level: t(level), time: Games.fmtTime(sec),
       steps: steps, streak: streak
     });
-    Games.celebrate(); renderMode();
+    Games.clearProgress('maze'); Games.celebrate(); renderMode();
   }
   var touchStart = null;
   function bindSwipe() {
@@ -219,9 +221,23 @@ window.I18N = Games.mergeI18N({
     }, { passive: false });
   }
   document.querySelectorAll('.dpad button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var d = b.dataset.dir.split(',').map(Number); move(d[0], d[1]);
-    });
+    var iv = null, to = null;
+    function go() { var d = b.dataset.dir.split(',').map(Number); move(d[0], d[1]); }
+    b.addEventListener('pointerdown', function (e) { e.preventDefault(); go();
+      to = setTimeout(function () { iv = setInterval(go, 140); }, 380); });
+    ['pointerup','pointerleave','pointercancel'].forEach(function (ev) {
+      b.addEventListener(ev, function () { clearTimeout(to); clearInterval(iv); }); });
+  });
+  $('hintBtn').addEventListener('click', function () {
+    if (won || !maze || !maze.path) return;
+    /* next step along solution path from nearest path cell: arrow only */
+    var best = 0, bd = 1e9;
+    maze.path.forEach(function (p, i) { var d = Math.abs(p[0]-pos[0]) + Math.abs(p[1]-pos[1]); if (d < bd) { bd = d; best = i; } });
+    var nxt = maze.path[Math.min(best + 1, maze.path.length - 1)];
+    var arrow = nxt[0] > pos[0] ? '→' : nxt[0] < pos[0] ? '←' : nxt[1] > pos[1] ? '↓' : '↑';
+    steps += 3; $('steps').textContent = steps;
+    $('modeLine').textContent = '💡 ' + arrow + ' (+3)';
+    Games.buzz(30);
   });
   document.addEventListener('keydown', function (e) {
     var k = e.key.toLowerCase();
@@ -239,15 +255,25 @@ window.I18N = Games.mergeI18N({
   });
   $('againBtn').addEventListener('click', function () { $('newBtn').click(); });
   $('level').addEventListener('change', function () {
+    if (!won && steps > 0 && !Games.confirmLeave(true)) { $('level').value = level; return; }
     start('free-' + Date.now() + '-' + Math.random(), false, $('level').value);
   });
   $('shareBtn').addEventListener('click', function () {
     Games.share($('winBox').dataset.share || '', function () { $('winText').textContent = t('copied'); });
   });
   document.addEventListener('langchange', renderMode);
-  start(Games.dailySeed('maze'), true, Games.dailyLevel());
+  (function restore() {
+    var d = Games.loadProgress('maze');
+    if (d && d.maze && (!d.isDaily || d.date === Games.dateKey())) {
+      maze = d.maze; pos = d.pos; trail = d.trail; steps = d.steps; level = d.level;
+      $('level').value = level; isDaily = d.isDaily;
+      $('bestPath').textContent = maze.path.length - 1;
+      renderMode(); render(); timer.start();
+      $('modeLine').textContent += ' · ' + t('resumed');
+    } else start(Games.dailySeed('maze'), true, Games.dailyLevel());
+  })();
 })();
 </script>
-<script src="../js/site-sound.js?v=20261218a"></script>
+<script src="../js/site-sound.js?v=20261218b"></script>
 </body>
 </html>

@@ -20,7 +20,8 @@ assert.deepStrictEqual(
   { last: '2026-12-17', streak: 1, best: 9 });
 assert.strictEqual(Games.fmtTime(125), '2:05');
 assert.strictEqual(Games.dailyLevel(new Date(2026, 11, 14)), 'easy');   // Monday
-assert.strictEqual(Games.dailyLevel(new Date(2026, 11, 19)), 'hard');   // Saturday
+assert.strictEqual(Games.dailyLevel(new Date(2026, 11, 19)), 'easy');   // Saturday: weekend family peak, never hard
+assert.strictEqual(Games.dailyLevel(new Date(2026, 11, 18)), 'medium'); // Friday
 
 // seeded shuffle deterministic + is a permutation
 const a = Games.shuffleSeeded([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'daily-x');
