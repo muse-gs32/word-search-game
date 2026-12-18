@@ -285,7 +285,7 @@ const STAGES=[
  {n:8, comp:{normal:6,archer:4,heavy:2,assassin:2},hp:920,atk:54,bg:'img/bg2.jpg',tint:'#cfe8ff',weather:'snow',normalImg:'boar'},
  {n:9, comp:{normal:6,archer:3,heavy:2,assassin:2,shaman:1},hp:980,atk:60,bg:'img/bg3.jpg',tint:'#141c4d',normalImg:'skeleton'},
  {n:10,comp:{normal:6,archer:4,heavy:3,assassin:2,shaman:1},hp:950,atk:64,bg:'img/bg2.jpg',tint:'#8a2b12',normalImg:'boar'},
- {n:11,comp:{},hp:0,atk:0,bg:'img/bg2.jpg',tint:'#7a1d08',normalImg:'skeleton',boss:true}
+ {n:11,comp:{},hp:950,atk:64,bg:'img/bg2.jpg',tint:'#7a1d08',normalImg:'skeleton',boss:true}
 ];
 /* Boss tuning: HP/ATK/enrage unchanged. Punish spending every block as a 1-chain:
    slam 160->300, charge-shield blast 200->650, and an uninterrupted blast melts
@@ -391,9 +391,9 @@ const STR={
    archer:'技能：总 140/470/910% 分 3/5/8 箭随机目标；3 消减速 30%。普攻 15% 暴击×2。',
    mage:'技能：全体 85/290/560%；2 消减速，3 消眩晕 1.2 秒。普攻溅射 35%。',
    priest:'技能：治疗最低血队友 70/235%，3 消全队各 170%+净化。普攻奶最低血 12。',
-   assassin:'技能：切后排单体 155/530/975%；3 消打最低血目标必暴击。'},
+   assassin:'技能：切后排单体 155/530/1950%；3 消打最低血目标必暴击。'},
   enemyNames:{normal:'小怪',archer:'弓手',heavy:'重甲',assassin:'刺客',shaman:'萨满',boss:'熔甲巨魔王'},
-  hp:'生命',atk:'攻击',spd:'攻速',perSec:'/秒',recommended:'推荐阵容提示：带治疗 + 群伤会稳很多。'},
+  hp:'生命',atk:'攻击',spd:'攻击间隔',perSec:'秒/次',recommended:'推荐阵容提示：带治疗 + 群伤会稳很多。'},
  en:{tagline:'Tap matching blocks to unleash skills — longer chains hit harder.',stages:'🗺 Stages',team:'👥 Team',endless:'♾ Endless',how:'❓ How to Play',
   aiShort:'AI-generated art · 美术由 AI 生成',back:'← Back',chooseStage:'Choose a Stage',
   stageHint:'Full heal between stages, unlimited retries. Clear stages to unlock heroes & features.',chooseTeam:'Pick 3 Heroes & Positions',startBattle:'▶ Start Battle',
@@ -432,7 +432,7 @@ const STR={
    archer:'Skill: 140/470/910% total split into 3/5/8 arrows at random targets; 3-chain slows 30%. Basics crit 15% ×2.',
    mage:'Skill: all enemies 85/290/560%; 2-chain slows, 3-chain stuns 1.2s. Basics splash 35%.',
    priest:'Skill: heal lowest-HP ally 70/235%; 3-chain heals all 170% + cleanse. Basics heal lowest ally for 12.',
-   assassin:'Skill: dive the back row for 155/530/975%; 3-chain targets lowest HP and always crits.'},
+   assassin:'Skill: dive the back row for 155/530/1950%; 3-chain targets lowest HP and always crits.'},
   enemyNames:{normal:'Minion',archer:'Archer',heavy:'Heavy Armor',assassin:'Assassin',shaman:'Shaman',boss:'Molten Troll King'},
   hp:'HP',atk:'ATK',spd:'Speed',perSec:'s',recommended:'Tip: a healer + AoE makes this much safer.'}
 };
