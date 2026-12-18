@@ -305,7 +305,7 @@
     ctx.restore();
   }
 
-  function drawPicture(canvas, img, puzzle, second, rings) {
+  function drawPicture(canvas, img, puzzle, second, rings, loadingLabel) {
     var W = canvas.width, H = canvas.height, ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, W, H);
     if (img) ctx.drawImage(img, 0, 0, W, H);
@@ -335,6 +335,18 @@
         ctx.beginPath(); ctx.arc(x, y, r, 0, 7);
         ctx.strokeStyle = '#e63946'; ctx.lineWidth = 5; ctx.stroke();
       });
+    }
+    if (!img && loadingLabel) {
+      ctx.font = 'bold 40px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      var tw = ctx.measureText(loadingLabel).width;
+      ctx.fillStyle = 'rgba(255,253,247,.92)';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(W / 2 - tw / 2 - 28, H / 2 - 38, tw + 56, 76, 38);
+      else ctx.rect(W / 2 - tw / 2 - 28, H / 2 - 38, tw + 56, 76);
+      ctx.fill();
+      ctx.fillStyle = '#8a6d3b';
+      ctx.fillText(loadingLabel, W / 2, H / 2);
     }
   }
 

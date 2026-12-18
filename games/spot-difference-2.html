@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../printable/css/style.css?v=20261217e">
 <link rel="stylesheet" href="css/games.css?v=20261217a">
 <style>
-.spot2-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.spot2-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;scroll-margin-top:120px}
 @media (max-width:640px){.spot2-pair{grid-template-columns:1fr}}
 .spot2-pic{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);
   cursor:pointer;touch-action:manipulation;background:#f3e9d2;line-height:0}
@@ -46,7 +46,7 @@ body.pics-in-view #lang-toggle,body.pics-in-view #site-sound-btn{transform:trans
     <a href="maze.html" data-i18n="nav-maze">Maze</a>
     <a href="spot-difference.html" data-i18n="nav-spot">Spot the Difference</a>
     <a href="spot-difference-2.html" data-i18n="nav-spot2">Spot the Difference 2</a>
-    <a href="color-by-number.html" data-i18n="nav-color">Color by Number</a>
+    <a href="color-by-number.html" data-i18n="nav-color">Color by Sums</a>
     <a href="word-scramble.html" data-i18n="nav-scramble">Word Scramble</a>
     <a href="../" data-i18n="nav-wordsearch">Word Search</a>
     <a href="../printable/" data-i18n="nav-printable">Printables</a>
@@ -77,11 +77,11 @@ body.pics-in-view #lang-toggle,body.pics-in-view #site-sound-btn{transform:trans
     </div>
     <div class="spot2-pair" id="pair">
       <div>
-        <p class="note" data-i18n="pic1">Picture 1</p>
+        <p class="note"><span data-i18n="pic1">Picture 1</span> · <b id="sceneName1"></b></p>
         <div class="spot2-pic" id="picWrap1"><canvas id="pic1" width="1000" height="750"></canvas></div>
       </div>
       <div>
-        <p class="note" data-i18n="pic2">Picture 2 — what changed?</p>
+        <p class="note"><span data-i18n="pic2">Picture 2 — what changed?</span> · <b id="sceneName2"></b></p>
         <div class="spot2-pic" id="picWrap2"><canvas id="pic2" width="1000" height="750"></canvas></div>
       </div>
     </div>
@@ -110,8 +110,8 @@ body.pics-in-view #lang-toggle,body.pics-in-view #site-sound-btn{transform:trans
   <p><span data-i18n="footer-line">Free mini games · Printables at</span>
   <a href="../printable/">play.msntyz.com/printable</a></p>
 </footer>
-<script src="js/games-common.js?v=20261218b"></script>
-<script src="js/spot2.js?v=20261218b"></script>
+<script src="js/games-common.js?v=20261218c"></script>
+<script src="js/spot2.js?v=20261218c"></script>
 <script>
 window.I18N = Games.mergeI18N({
   en: {
@@ -171,7 +171,8 @@ try {
     zh: ['左上', '上方', '右上', '左边', '中间', '右边', '左下', '下方', '右下']
   };
   var SCENE_KEYS = Object.keys(Spot2.SCENES);
-  var puzzle = null, img = null, imgKey = null;
+  var puzzle = null, img = null, imgKey = null, imgToken = 0, imgFailed = false;
+  var imgCache = {};
   var found = {}, misses = 0, won = false, isDaily = false;
   var timer = Games.makeTimer($('timer'));
 
@@ -232,7 +233,13 @@ try {
     lsel.value = lcur;
   }
 
+  function sceneLabel() {
+    var nm = Spot2.SCENES[puzzle.scene].name;
+    return nm[0] + ' ' + nm[lang() === 'zh' ? 2 : 1];
+  }
   function renderMode() {
+    $('sceneName1').textContent = sceneLabel();
+    $('sceneName2').textContent = sceneLabel();
     $('modeLine').textContent = isDaily
       ? Games.fill(t('daily-mode'), { date: Games.dateKey(), level: levelShort(puzzle.level) })
       : t('free-mode') + ' · ' + levelShort(puzzle.level) + ' · ' +
@@ -242,8 +249,11 @@ try {
   function render() {
     if (!puzzle) return;
     var rings = Object.keys(found).map(Number);
-    Spot2.drawPicture($('pic1'), img, puzzle, false, rings);
-    Spot2.drawPicture($('pic2'), img, puzzle, true, rings);
+    var loading = img ? '' : imgFailed
+      ? (lang() === 'zh' ? '场景加载失败，点「新游戏」重试' : 'Scene failed to load — tap New game to retry')
+      : (lang() === 'zh' ? '场景加载中…' : 'Loading scene…');
+    Spot2.drawPicture($('pic1'), img, puzzle, false, rings, loading);
+    Spot2.drawPicture($('pic2'), img, puzzle, true, rings, loading);
     $('found').textContent = rings.length + '/' + puzzle.diffs.length;
     $('misses').textContent = misses;
   }
@@ -256,10 +266,25 @@ try {
     $('winBox').hidden = true;
     $('lastFound').textContent = '';
     if (imgKey !== scene) {
-      imgKey = scene; img = null;
-      var im = new Image();
-      im.onload = function () { if (imgKey === scene) { img = im; render(); } };
-      im.src = Spot2.SCENES[scene].img;
+      imgKey = scene;
+      var token = ++imgToken;
+      imgFailed = false;
+      if (imgCache[scene]) {
+        img = imgCache[scene];
+      } else {
+        img = null;
+        var im = new Image(), retried = false;
+        im.onload = function () {
+          imgCache[scene] = im;
+          if (token === imgToken && imgKey === scene) { img = im; imgFailed = false; render(); }
+        };
+        im.onerror = function () {
+          if (!retried) { retried = true; im.src = Spot2.SCENES[scene].img + '?r=' + Date.now(); return; }
+          /* give up for now but clear imgKey so New game / level change retries */
+          if (token === imgToken && imgKey === scene) { imgKey = null; imgFailed = true; render(); }
+        };
+        im.src = Spot2.SCENES[scene].img;
+      }
     }
     renderMode(); render(); timer.start();
   }
@@ -267,8 +292,28 @@ try {
     try {
       localStorage.setItem('spot2-level', $('level').value);
       localStorage.setItem('spot2-scene', $('scene').value);
+      var u = new URL(location.href);
+      u.searchParams.set('scene', $('scene').value);
+      u.searchParams.set('level', $('level').value);
+      history.replaceState(null, '', u);
     } catch (e) {}
     start(Math.floor(Math.random() * 1e9), false);
+  }
+  var lastScenePick = '';
+  function scenePicked() {
+    var v = $('scene').value;
+    /* input+change both fire for one pick: swallow only the duplicate,
+       never a pick that differs from what is actually in the game */
+    if (v === lastScenePick && puzzle && puzzle.scene === v && !isDaily) return;
+    lastScenePick = v;
+    newFree();
+    /* show the newly picked scene right away, esp. on phones where the
+       pictures sit below the controls; skip if already on screen */
+    var r = $('pair').getBoundingClientRect();
+    if (r.top > window.innerHeight * 0.6 || r.bottom < 0) {
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      $('pair').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
   }
   /* keep the fixed language/sound buttons from covering the pictures */
   if ('IntersectionObserver' in window) {
@@ -352,7 +397,8 @@ try {
   $('nextBtn').addEventListener('click', function () {
     if (puzzle.level < 11) { $('level').value = String(puzzle.level + 1); newFree(); }
   });
-  $('scene').addEventListener('change', newFree);
+  $('scene').addEventListener('change', scenePicked);
+  $('scene').addEventListener('input', scenePicked);
   $('level').addEventListener('change', newFree);
   $('shareBtn').addEventListener('click', function () {
     Games.share($('winBox').dataset.share || '', function () { $('winText').textContent = t('copied'); });
