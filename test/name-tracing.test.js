@@ -72,7 +72,9 @@ checked += 5;
 // 田字格 cells: name repeated with a gap, exact row length
 assert.deepStrictEqual(NT.cellChars('王小明', 8),
   ['王', '小', '明', '', '王', '小', '明', '']);
-assert.deepStrictEqual(NT.cellChars('糯糯', 4), ['糯', '糯', '', '糯']);
+assert.deepStrictEqual(NT.cellChars('糯糯', 4), ['糯', '糯', '', '']);
+assert.deepStrictEqual(NT.cellChars('王小明', 10),
+  ['王', '小', '明', '', '王', '小', '明', '', '', '']); // no half name
 assert.deepStrictEqual(NT.cellChars('', 8), []);
 assert.deepStrictEqual(NT.cellChars('Emma', 0), []);
 checked += 4;
@@ -81,4 +83,42 @@ assert.strictEqual(NT.escapeHtml('<img src=x onerror="1">'),
   '&lt;img src=x onerror=&quot;1&quot;&gt;');
 assert.strictEqual(NT.escapeHtml("a'b&c"), 'a&#39;b&amp;c');
 checked += 2;
+// 田字格 rows: Chinese auto -> cells; model/trace/blank consistent
+const zhRows = NT.buildRows('王小明', { size: 'large', traceRows: 2, blankRows: 1 });
+assert(zhRows.every(r => r.script === 'zh'));
+assert.deepStrictEqual(zhRows[0].cells, NT.cellChars('王小明', NT.TIAN_CELLS.large));
+assert.strictEqual(zhRows[0].cellsPerRow, NT.TIAN_CELLS.large);
+assert.deepStrictEqual(zhRows[1].cells, zhRows[0].cells);
+assert(zhRows[3].cells.every(c => c === '') && zhRows[3].cells.length === NT.TIAN_CELLS.large);
+checked += 5;
+// English stays three-line (no cells); mixed Chinese-main -> 田字格
+const enRows = NT.buildRows('Emma', {});
+assert(enRows.every(r => r.script === 'en' && r.cells === undefined));
+assert.strictEqual(NT.buildRows('王小明A', {})[0].script, 'zh');
+assert.strictEqual(NT.buildRows('Ali 阿栗', {})[0].script, 'en');
+checked += 3;
+// manual override both ways
+assert.strictEqual(NT.buildRows('王小明', { scriptMode: 'en' })[0].cells, undefined);
+assert(NT.buildRows('Emma', { scriptMode: 'zh' })[0].cells.includes('E'));
+assert.strictEqual(NT.buildRows('王小明', { scriptMode: 'bogus' })[0].script, 'zh');
+checked += 3;
+// long Chinese name never truncated: row widens to fit every char
+const longZh = NT.buildRows('欧阳娜娜娜娜娜娜娜娜', { size: 'large' })[0];
+assert.strictEqual(longZh.cellsPerRow, 10);
+assert.strictEqual(longZh.cells.join(''), '欧阳娜娜娜娜娜娜娜娜');
+checked += 2;
+// page wiring: 田字格 styles, script switch, fresh nav-i18n version
+const page = require('fs').readFileSync(
+  require('path').join(__dirname, '../printable/name-tracing-generator.html'), 'utf8');
+assert(page.includes('tian-cell') && page.includes('id="script-mode"'));
+assert(page.includes('--cells:') && page.includes('100cqw')); // glyph scales with cell
+const maxZh = NT.buildRows('王'.repeat(24), { size: 'large' })[0];
+assert.strictEqual(maxZh.cellsPerRow, 24);
+assert.strictEqual(maxZh.cells.join(''), '王'.repeat(24));
+assert.strictEqual(NT.detectScript('𠮷田'), 'zh'); // ext-B char, not split
+assert.deepStrictEqual(NT.cellChars('𠮷田', 3), ['𠮷', '田', '']);
+checked += 5;
+assert(page.includes('js/nav-i18n.js?v=20261218c'));
+assert(!page.includes('js/nav-i18n.js?v=20261218b'));
+checked += 3;
 console.log('name-tracing.test.js OK,', checked, 'groups checked');

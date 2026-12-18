@@ -22,8 +22,21 @@
 .trace-sheet.small .trace-row{font-size:1.6rem}
 .trace-sheet.bw .trace-row{background-image:linear-gradient(#bbb,#bbb),repeating-linear-gradient(to right,#ccc 0 8px,transparent 8px 16px),linear-gradient(#666,#666)}
 .empty-note{font-size:1.15rem;color:#b3402a;font-weight:700;margin:22px auto;text-align:center}
+/* 田字格: one character per square cell, dashed cross guides */
+.tian-label{font-size:.72rem;color:#8a7a5c;text-align:right;margin:8px 0 2px}
+.tian-row{display:grid;gap:0;break-inside:avoid;container-type:inline-size}
+.tian-cell{position:relative;aspect-ratio:1;border:1.5px solid #7a9cc4;margin:0 0 -1.5px -1.5px;display:flex;align-items:center;justify-content:center;font-family:'Kaiti SC','STKaiti','KaiTi','DFKai-SB','Noto Serif SC',serif;font-weight:700;line-height:1;overflow:hidden;font-size:2rem;font-size:calc(100cqw/var(--cells,8)*.72)}
+.tian-cell:first-child{margin-left:0}
+.tian-cell::before,.tian-cell::after{content:'';position:absolute;z-index:0}
+.tian-cell::before{left:50%;top:0;bottom:0;border-left:1px dashed #9db8d6}
+.tian-cell::after{top:50%;left:0;right:0;border-top:1px dashed #9db8d6}
+.tian-cell span{position:relative;z-index:1}
+.trace-sheet.bw .tian-cell{border-color:#666}
+.trace-sheet.bw .tian-cell::before{border-left-color:#999}
+.trace-sheet.bw .tian-cell::after{border-top-color:#999}
+.trace-row{break-inside:avoid}
 @media (max-width:640px){.trace-sheet{padding:14px}.trace-sheet.large .trace-row{font-size:2rem}.trace-sheet.medium .trace-row{font-size:1.5rem}.trace-sheet.small .trace-row{font-size:1.15rem}}
-@media print{.trace-sheet{border:none;padding:0}.trace-row .lbl{display:none}}
+@media print{.trace-sheet{border:none;padding:0}.trace-row .lbl,.tian-label{display:none}.tian-cell{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 h1,h2{font-family:Georgia,'Times New Roman',serif}
 </style>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -113,6 +126,14 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
           <option value="bw">Black &amp; white (save ink)</option>
         </select>
       </div>
+      <div>
+        <label for="script-mode" data-i18n="scriptMode">Grid style</label>
+        <select id="script-mode">
+          <option value="auto" selected>Auto (Chinese = square grid)</option>
+          <option value="zh">Square grid 田字格</option>
+          <option value="en">Three lines</option>
+        </select>
+      </div>
     </div>
     <div class="actions">
       <button class="btn" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
@@ -138,7 +159,7 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
   <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
   Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a></p>
 </footer>
-<script src="js/name-tracing.js?v=20261218a"></script>
+<script src="js/name-tracing.js?v=20261218b"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -147,7 +168,8 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
     en: { h1:'Name Tracing Worksheet Generator',
       lede:"Type your child's name — English, Chinese, or any word — and print a practice sheet that starts with a solid model, fades row by row for tracing, and ends with blank lines to write alone. No sign-up, and the name never leaves your browser.",
       name:"Child's name or word", caseMode:'Letter case', size:'Letter size',
-      traceRows:'Tracing rows', blankRows:'Blank rows (write alone)', theme:'Guide lines',
+      traceRows:'Tracing rows', blankRows:'Blank rows (write alone)', theme:'Guide lines', scriptMode:'Grid style',
+      scripts:{auto:'Auto (Chinese = square grid)',zh:'Square grid 田字格',en:'Three lines'},
       print:'Print / Save as PDF', namePh:'e.g. Emma or 糯糯',
       cases:{asis:'As typed',title:'Emma (capital first)',upper:'EMMA (all capitals)',lower:'emma (all lowercase)'},
       sizes:{large:'Large (ages 3–4)',medium:'Medium (ages 5–6)',small:'Small (ages 6+)'},
@@ -165,7 +187,8 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
     zh: { h1:'姓名描红练习纸生成器',
       lede:'输入孩子的名字——英文名、中文名或任意词——打印一张练习纸：第一行实色示范，往下逐行变淡描红，最后空白行自己写。免注册，名字不离开你的浏览器。',
       name:'孩子名字或词语', caseMode:'大小写', size:'字号大小',
-      traceRows:'描红行数', blankRows:'空白行（自己写）', theme:'辅助线',
+      traceRows:'描红行数', blankRows:'空白行（自己写）', theme:'辅助线', scriptMode:'格子样式',
+      scripts:{auto:'自动（中文用田字格）',zh:'田字格',en:'三线格'},
       print:'打印 / 存为 PDF', namePh:'比如：Emma 或 糯糯',
       cases:{asis:'按输入原样',title:'Emma（首字母大写）',upper:'EMMA（全大写）',lower:'emma（全小写）'},
       sizes:{large:'大字（3–4 岁）',medium:'中字（5–6 岁）',small:'小字（6 岁以上）'},
@@ -184,7 +207,8 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
   var lang = 'en';
   function opts() {
     return { caseMode:$('case-mode').value, size:$('size').value,
-      traceRows:$('trace-rows').value, blankRows:$('blank-rows').value };
+      traceRows:$('trace-rows').value, blankRows:$('blank-rows').value,
+      scriptMode:$('script-mode').value };
   }
   function render() {
     var t = I18N[lang];
@@ -199,6 +223,14 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
     }
     $('sheet').innerHTML = '<div class="trace-sheet ' + $('size').value +
       ($('theme').value === 'bw' ? ' bw' : '') + '">' + rows.map(function (r) {
+        if (r.script === 'zh' && r.cells) {
+          return '<div class="tian-label">' + t.labels[r.kind] + '</div>' +
+            '<div class="tian-row" style="--cells:' + r.cellsPerRow +
+            ';grid-template-columns:repeat(' + r.cellsPerRow + ',1fr)">' + r.cells.map(function (c) {
+              return '<div class="tian-cell"><span style="opacity:' + r.opacity +
+                '">' + NT.escapeHtml(c || ' ') + '</span></div>';
+            }).join('') + '</div>';
+        }
         return '<div class="trace-row"><span style="opacity:' + r.opacity + '">' +
           NT.escapeHtml(r.text || ' ') + '</span>' +
           '<span class="lbl">' + t.labels[r.kind] + '</span></div>';
@@ -220,11 +252,12 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
       if (t[k]) el.textContent = t[k];
     });
     fillSelect('case-mode', t.cases); fillSelect('size', t.sizes); fillSelect('theme', t.themes);
+    fillSelect('script-mode', t.scripts);
     $('child-name').placeholder = t.namePh;
     render();
     document.dispatchEvent(new Event('langchange'));
   }
-  ['child-name','case-mode','size','trace-rows','blank-rows','theme'].forEach(function (id) {
+  ['child-name','case-mode','size','trace-rows','blank-rows','theme','script-mode'].forEach(function (id) {
     $(id).addEventListener('input', render);
     $(id).addEventListener('change', render);
   });
@@ -236,7 +269,7 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
 })();
 </script>
 <script src="js/print-texture.js?v=20261217d"></script>
-<script src="js/nav-i18n.js?v=20261218b"></script>
+<script src="js/nav-i18n.js?v=20261218c"></script>
 <script src="js/convert.js?v=20261217e"></script>
 </body>
 </html>

@@ -5,6 +5,8 @@
   var MAX_NAMES = 30; // class roster cap: one printed page per name
   // Approx. character cells that fit one printed row at each size.
   var CELLS = { large: 14, medium: 20, small: 28 };
+  // 田字格 cells per row at each size (square cells, fewer than letters).
+  var TIAN_CELLS = { large: 8, medium: 10, small: 14 };
 
   function cleanText(s, max) {
     return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, max || MAX_LEN);
@@ -58,13 +60,28 @@
     var traceRows = clampInt(opts.traceRows, 1, 8, 4);
     var blankRows = clampInt(opts.blankRows, 0, 3, 1);
     var line = repeatAcross(text, size);
-    var rows = [{ kind: 'model', text: line, opacity: 1 }];
+    var script = resolveScript(text, opts.scriptMode || 'auto');
+    // 田字格: one char per cell; widen the row rather than truncate a
+    // long name, so every character of the name always appears.
+    var charCount = Array.from(text.replace(/\s+/g, '')).length;
+    var cellsPerRow = Math.max(TIAN_CELLS[size], Math.min(charCount, MAX_LEN));
+    function decorate(row) {
+      row.script = script;
+      if (script === 'zh') {
+        row.cellsPerRow = cellsPerRow;
+        row.cells = row.kind === 'blank'
+          ? Array(cellsPerRow).fill('')
+          : cellChars(text, cellsPerRow);
+      }
+      return row;
+    }
+    var rows = [decorate({ kind: 'model', text: line, opacity: 1 })];
     for (var i = 0; i < traceRows; i++) {
       var t = traceRows === 1 ? 0 : i / (traceRows - 1);
-      rows.push({ kind: 'trace', text: line, opacity: +(0.6 - 0.38 * t).toFixed(2) });
+      rows.push(decorate({ kind: 'trace', text: line, opacity: +(0.6 - 0.38 * t).toFixed(2) }));
     }
     for (var j = 0; j < blankRows; j++) {
-      rows.push({ kind: 'blank', text: '', opacity: 0 });
+      rows.push(decorate({ kind: 'blank', text: '', opacity: 0 }));
     }
     return rows;
   }
@@ -73,10 +90,10 @@
   function detectScript(name) {
     var s = cleanText(name);
     var cjk = 0, other = 0;
-    for (var i = 0; i < s.length; i++) {
-      if (/[　-鿿豈-﫿]/.test(s[i])) cjk++;
-      else if (/\S/.test(s[i])) other++;
-    }
+    Array.from(s).forEach(function (ch) {
+      if (/[　-鿿豈-﫿\u{20000}-\u{2FA1F}]/u.test(ch)) cjk++;
+      else if (/\S/.test(ch)) other++;
+    });
     return cjk > 0 && cjk >= other ? 'zh' : 'en';
   }
   function resolveScript(name, mode) {
@@ -91,19 +108,21 @@
   }
   // Characters laid into 田字格 cells, repeated to fill the row.
   function cellChars(name, cellsPerRow) {
-    var chars = cleanText(name).replace(/\s+/g, '').split('');
+    var chars = Array.from(cleanText(name).replace(/\s+/g, ''));
     if (!chars.length || !(cellsPerRow > 0)) return [];
     var out = [];
-    while (out.length < cellsPerRow) {
-      for (var i = 0; i < chars.length && out.length < cellsPerRow; i++) {
-        out.push(chars[i]);
-      }
+    // Whole repeats only: never end a row with half a name.
+    while (out.length + chars.length <= cellsPerRow) {
+      for (var i = 0; i < chars.length; i++) out.push(chars[i]);
       if (out.length < cellsPerRow) out.push(''); // gap between repeats
     }
+    if (!out.length) out = chars.slice(0, cellsPerRow); // name wider than row
+    while (out.length < cellsPerRow) out.push('');
     return out;
   }
 
   var api = { MAX_LEN: MAX_LEN, MAX_NAMES: MAX_NAMES, CELLS: CELLS,
+    TIAN_CELLS: TIAN_CELLS,
     cleanText: cleanText, escapeHtml: escapeHtml, applyCase: applyCase,
     widthOf: widthOf, repeatAcross: repeatAcross, buildRows: buildRows,
     detectScript: detectScript, resolveScript: resolveScript,
