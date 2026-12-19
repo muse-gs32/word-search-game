@@ -35,6 +35,7 @@ PAGES = [
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "0158b127d23749468a4fc087289a5829"}}'></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
