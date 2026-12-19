@@ -24,6 +24,7 @@
     'travel-activity-pack-generator.html': ['Travel Pack', '旅行活动包'],
     'chore-chart-generator.html': ['Chore Chart', '家务奖励表'],
     'name-tracing-generator.html': ['Name Tracing', '姓名描红'],
+    'name-coloring-generator.html': ['Name Coloring', '姓名涂色'],
     'photo-coloring-generator.html': ['Photo Coloring', '照片涂色'],
     'calendar': ['Calendar', '日历'],
     'games': ['🎮 Games', '🎮 小游戏'],
