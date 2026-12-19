@@ -34,6 +34,16 @@
     '@keyframes soundPulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.18)}50%{box-shadow:0 0 0 7px rgba(179,64,42,.35)}}' +
     '#site-sound-btn.sound-hint-pulse{animation:soundPulse 1.6s ease-in-out 6}' +
     '@media (max-width:640px){.topnav{padding-right:182px!important}}';
+
+/* Cloudflare Web Analytics for play.msntyz.com — loaded once site-wide via this shared script; skips if a beacon script is already present. */
+(function () {
+  if (document.querySelector('script[src*="cloudflareinsights.com"]')) return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', '{"token": "0158b127d23749468a4fc087289a5829"}');
+  document.head.appendChild(s);
+})();
   document.head.appendChild(style);
 
   var btn = document.createElement('button');
