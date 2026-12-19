@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在线考试 · 录入试卷自动判分</title><meta name="description" content="免费在线考试：录入试卷、限时答题、自动判分、错题重做。">
+<link rel="canonical" href="https://play.msntyz.com/exam/"><link rel="icon" href="../favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f3f6f4;color:#17352a}
+.top{background:#0b3d24;color:#fff;padding:14px 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}.top a{color:#d1fae5;text-decoration:none;font-weight:700}.top b{font-size:20px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 60px}.card{background:#fff;border:1px solid #d8e4dc;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 20px;min-height:46px;cursor:pointer;background:#147a4b;color:#fff}button.ghost{background:#fff;color:#147a4b;border:1.5px solid #147a4b}button.warn{background:#b3402a}
+input,textarea,select{font:inherit;padding:11px;border:1.5px solid #b9ccc1;border-radius:10px;width:100%}label{font-weight:700;display:block;margin:12px 0 5px}
+.opt{display:block;border:1.5px solid #d8e4dc;border-radius:12px;padding:13px;margin:9px 0;cursor:pointer}.opt:hover{border-color:#147a4b}.opt.sel{background:#e6f5ec;border-color:#147a4b}.opt input{width:auto;margin-right:9px}
+.bar{height:12px;background:#e2ece6;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#147a4b;transition:.3s}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.muted{color:#5b7267}.big{font-size:44px;font-weight:800}
+.right{border-left:6px solid #147a4b}.wrong{border-left:6px solid #b3402a}.tag{display:inline-block;background:#e6f5ec;border-radius:99px;padding:3px 10px;font-weight:700}
+#timer{font-size:22px;font-weight:800}#timer.low{color:#b3402a}.sheet{display:flex;gap:7px;flex-wrap:wrap}.sheet button{width:44px;height:44px;padding:0;background:#eef4f0;color:#17352a}.sheet button.done{background:#147a4b;color:#fff}.sheet button.cur{outline:3px solid #f2b705}
+@media print{.top,.noprint{display:none}body{background:#fff}.card{box-shadow:none}}
+</style></head><body>
+<nav class="top"><b>📝 在线考试</b><a href="../">找词</a><a href="../games/">游戏</a><a href="../printable/">打印</a><span id="timer" style="margin-left:auto"></span></nav>
+<main class="wrap">
+<section id="home" class="card">
+<h1>小学综合试卷（数学＋英语＋科学）</h1>
+<p>共 <b id="count"></b> 题，满分 100 分，限时 20 分钟。交卷后自动判分，逐题看解析，错题可重做。</p>
+<p class="muted" id="best"></p>
+<div class="row"><button id="start">开始考试</button><button class="ghost" id="showCustom">录入自己的试卷</button></div>
+</section>
+
+<section id="custom" class="card" hidden>
+<h2>录入试卷</h2>
+<p class="muted">逐题添加，或粘贴 JSON 批量导入。试卷只存在本机浏览器。</p>
+<label>试卷名称<input id="cTitle" value="我的试卷"></label>
+<label>题目<input id="cQ" placeholder="例：3 × 7 = ?"></label>
+<label>题型<select id="cType"><option value="choice">单选</option><option value="fill">填空</option><option value="tf">判断</option></select></label>
+<label>选项（单选填，每行一个）<textarea id="cOpts" rows="4" placeholder="18&#10;21&#10;24"></textarea></label>
+<label>正确答案（单选填选项原文；判断填 对/错）<input id="cAns"></label>
+<label>解析（可选）<input id="cWhy"></label>
+<div class="row"><button id="addQ">添加这题</button><span id="cMsg" class="muted"></span></div>
+<label>或粘贴 JSON 导入<textarea id="cJson" rows="5" placeholder='[{"q":"1+1=?","type":"choice","opts":["1","2"],"a":"2","why":"1+1=2"}]'></textarea></label>
+<div class="row"><button class="ghost" id="importJson">导入 JSON</button><button id="startCustom">用录入的试卷开考</button><button class="ghost" id="clearCustom">清空录入</button></div>
+<p class="muted" id="cList"></p>
+</section>
+
+<section id="exam" hidden>
+<div class="card"><div class="row"><b id="paperTitle"></b><span id="prog"></span></div><div class="bar"><i id="barFill"></i></div>
+<div class="sheet" id="sheet" style="margin-top:12px"></div></div>
+<div class="card" id="qcard"></div>
+<div class="row noprint"><button class="ghost" id="prev">上一题</button><button class="ghost" id="next">下一题</button><button class="warn" id="submit">交卷判分</button></div>
+</section>
+
+<section id="result" hidden></section>
+</main>
+<script>
+"use strict";
+const DEFAULT={title:"小学综合试卷",minutes:20,questions:[
+{q:"36 + 47 = ?",type:"choice",opts:["73","83","93","82"],a:"83",why:"36+47=83。"},
+{q:"9 × 8 = ?",type:"choice",opts:["64","72","81","79"],a:"72",why:"九九乘法表：9×8=72。"},
+{q:"100 − 58 = ?",type:"choice",opts:["32","42","48","52"],a:"42",why:"100−58=42。"},
+{q:"56 ÷ 7 = ?",type:"choice",opts:["6","7","8","9"],a:"8",why:"7×8=56，所以56÷7=8。"},
+{q:"24 的一半是多少？",type:"fill",a:"12",why:"24÷2=12。"},
+{q:"找规律：3，6，12，24，__",type:"choice",opts:["30","36","48","42"],a:"48",why:"每次乘2：24×2=48。"},
+{q:"长方形长5厘米、宽4厘米，周长是多少厘米？",type:"choice",opts:["9","18","20","24"],a:"18",why:"周长=(5+4)×2=18厘米。"},
+{q:"3.5 + 2.5 = ?",type:"fill",a:"6",why:"3.5+2.5=6。"},
+{q:"下面哪个是奇数？",type:"choice",opts:["14","21","30","44"],a:"21",why:"21不能被2整除，是奇数。"},
+{q:"9:40 过15分钟是几点？",type:"choice",opts:["9:45","9:50","9:55","10:00"],a:"9:55",why:"40+15=55分，即9:55。"},
+{q:"apple 的意思是？",type:"choice",opts:["香蕉","苹果","橙子","葡萄"],a:"苹果",why:"apple = 苹果。"},
+{q:"She ___ to school every day.",type:"choice",opts:["go","goes","going","gone"],a:"goes",why:"主语She是第三人称单数，动词加es。"},
+{q:"child 的复数是？",type:"choice",opts:["childs","children","childes","childrens"],a:"children",why:"child的复数是不规则形式children。"},
+{q:"hot 的反义词是？",type:"choice",opts:["warm","cold","big","fast"],a:"cold",why:"hot（热）的反义词是cold（冷）。"},
+{q:"I ___ a student.（填 am / is / are）",type:"fill",a:"am",why:"I 后面用 am。"},
+{q:"天空通常是什么颜色？（填英文）",type:"fill",a:"blue",why:"blue = 蓝色。"},
+{q:"水在多少摄氏度结冰？",type:"choice",opts:["0°C","10°C","50°C","100°C"],a:"0°C",why:"水在0°C结冰，100°C沸腾。"},
+{q:"植物生长最需要下面哪一样？",type:"choice",opts:["阳光","塑料","石头","铁"],a:"阳光",why:"植物靠阳光进行光合作用。"},
+{q:"地球是太阳系第几颗行星？",type:"choice",opts:["第一","第二","第三","第四"],a:"第三",why:"顺序：水星、金星、地球。"},
+{q:"月亮是一颗恒星。",type:"tf",a:"错",why:"月亮是地球的卫星，不是恒星。"}
+]};
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let paper=DEFAULT,answers=[],cur=0,timer=null,left=0,custom=[];
+try{custom=JSON.parse(localStorage.getItem("exam-custom")||"[]")}catch(e){custom=[]}
+$("count").textContent=DEFAULT.questions.length;
+const best=localStorage.getItem("exam-best"); if(best)$("best").textContent="历史最高分："+best+" 分";
+function norm(s){return String(s??"").trim().toLowerCase().replace(/\s+/g,"").replace(/。$/,"")}
+function isRight(q,v){if(v==null||v==="")return false;const a=norm(q.a),b=norm(v);if(a===b)return true;const na=parseFloat(a),nb=parseFloat(b);return !isNaN(na)&&!isNaN(nb)&&String(na)===a&&String(nb)===b&&na===nb}
+function saveCustom(){localStorage.setItem("exam-custom",JSON.stringify(custom));$("cList").textContent=custom.length?("已录入 "+custom.length+" 题："+custom.map((q,i)=>(i+1)+"."+q.q).join("；")):"尚未录入题目。"}
+saveCustom();
+$("showCustom").onclick=()=>{$("custom").hidden=!$("custom").hidden};
+$("addQ").onclick=()=>{const q=$("cQ").value.trim(),a=$("cAns").value.trim(),type=$("cType").value;
+ if(!q||!a){$("cMsg").textContent="题目和答案都要填。";return}
+ const opts=$("cOpts").value.split("\n").map(s=>s.trim()).filter(Boolean);
+ if(type==="choice"&&(opts.length<2||!opts.includes(a))){$("cMsg").textContent="单选至少2个选项，且答案须与某个选项完全一致。";return}
+ custom.push({q,type,opts,a,why:$("cWhy").value.trim()});saveCustom();$("cQ").value=$("cAns").value=$("cWhy").value="";$("cMsg").textContent="已添加，共 "+custom.length+" 题。"};
+$("importJson").onclick=()=>{try{const arr=JSON.parse($("cJson").value);if(!Array.isArray(arr)||!arr.length)throw 0;
+ const ok=arr.filter(x=>x&&x.q&&x.a!=null).map(x=>({q:String(x.q),type:["choice","fill","tf"].includes(x.type)?x.type:"fill",opts:Array.isArray(x.opts)?x.opts.map(String):[],a:String(x.a),why:String(x.why||"")}));
+ if(!ok.length)throw 0;custom=custom.concat(ok);saveCustom();$("cMsg").textContent="导入 "+ok.length+" 题。"}catch(e){$("cMsg").textContent="JSON 格式不对，检查后再试。"}};
+$("clearCustom").onclick=()=>{custom=[];saveCustom()};
+$("startCustom").onclick=()=>{if(!custom.length){$("cMsg").textContent="先录入至少1题。";return}
+ start({title:$("cTitle").value.trim()||"我的试卷",minutes:Math.max(5,custom.length),questions:custom})};
+$("start").onclick=()=>start(DEFAULT);
+function start(p){paper=p;answers=new Array(p.questions.length).fill("");cur=0;left=p.minutes*60;
+ $("home").hidden=$("custom").hidden=$("result").hidden=true;$("exam").hidden=false;$("paperTitle").textContent=p.title;
+ clearInterval(timer);tick();timer=setInterval(tick,1000);render()}
+function tick(){const m=Math.floor(left/60),s=left%60;$("timer").textContent="⏱ "+m+":"+String(s).padStart(2,"0");
+ $("timer").className=left<=60?"low":"";if(left--<=0){clearInterval(timer);grade(true)}}
+function render(){const q=paper.questions[cur],done=answers.filter(v=>v!=="").length;
+ $("prog").textContent="第 "+(cur+1)+" / "+paper.questions.length+" 题 · 已答 "+done;
+ $("barFill").style.width=(done/paper.questions.length*100)+"%";
+ $("sheet").innerHTML=paper.questions.map((_,i)=>'<button data-i="'+i+'" class="'+(answers[i]!==""?"done ":"")+(i===cur?"cur":"")+'">'+(i+1)+"</button>").join("");
+ document.querySelectorAll("#sheet button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()});
+ let h='<span class="tag">'+({choice:"单选",fill:"填空",tf:"判断"}[q.type])+'</span><h2>'+(cur+1)+". "+esc(q.q)+"</h2>";
+ if(q.type==="fill"){h+='<input id="fillIn" value="'+esc(answers[cur])+'" placeholder="在这里填答案" autocomplete="off">'}
+ else{const opts=q.type==="tf"?["对","错"]:(q.opts||[]);
+  h+=opts.map(o=>'<label class="opt'+(answers[cur]===o?" sel":"")+'"><input type="radio" name="opt" value="'+esc(o)+'"'+(answers[cur]===o?" checked":"")+">"+esc(o)+"</label>").join("")}
+ $("qcard").innerHTML=h;
+ const f=$("fillIn");if(f){f.oninput=()=>{answers[cur]=f.value;renderSheetOnly()};f.focus()}
+ document.querySelectorAll('input[name=opt]').forEach(r=>r.onchange=()=>{answers[cur]=r.value;render()});
+ $("prev").disabled=cur===0;$("next").disabled=cur===paper.questions.length-1}
+function renderSheetOnly(){const done=answers.filter(v=>v!=="").length;
+ $("prog").textContent="第 "+(cur+1)+" / "+paper.questions.length+" 题 · 已答 "+done;
+ $("barFill").style.width=(done/paper.questions.length*100)+"%";
+ document.querySelectorAll("#sheet button").forEach((b,i)=>{b.className=(answers[i]!==""?"done ":"")+(i===cur?"cur":"")})}
+$("prev").onclick=()=>{if(cur>0){cur--;render()}};
+$("next").onclick=()=>{if(cur<paper.questions.length-1){cur++;render()}};
+$("submit").onclick=()=>{const blank=answers.filter(v=>v==="").length;
+ if(blank&&!confirm("还有 "+blank+" 题没答，确定交卷吗？"))return;grade(false)};
+function grade(auto){clearInterval(timer);$("timer").textContent="";
+ const qs=paper.questions,each=100/qs.length;let right=0;
+ const rows=qs.map((q,i)=>{const ok=isRight(q,answers[i]);if(ok)right++;
+  return '<div class="card '+(ok?"right":"wrong")+'"><b>'+(i+1)+". "+esc(q.q)+"</b> "+(ok?"✅":"❌")+
+  "<p>你的答案："+esc(answers[i]||"（未答）")+"<br>正确答案：<b>"+esc(q.a)+"</b></p>"+
+  (q.why?'<p class="muted">解析：'+esc(q.why)+"</p>":"")+"</div>"}).join("");
+ const score=Math.round(right*each);
+ if(paper===DEFAULT){const b=+localStorage.getItem("exam-best")||0;if(score>b)localStorage.setItem("exam-best",score)}
+ const wrongIdx=qs.map((q,i)=>isRight(q,answers[i])?-1:i).filter(i=>i>=0);
+ $("exam").hidden=true;$("result").hidden=false;
+ $("result").innerHTML='<div class="card" style="text-align:center"><div class="muted">'+(auto?"时间到，自动交卷 · ":"")+esc(paper.title)+'</div><div class="big">'+score+' 分</div><p>答对 '+right+" / "+qs.length+" 题"+(score>=90?"，太棒了！🏆":score>=60?"，及格了，错题再练练。":"，别灰心，看解析后重做错题。")+'</p>'+
+ '<div class="row noprint" style="justify-content:center"><button id="again">再考一次</button>'+
+ (wrongIdx.length?'<button class="ghost" id="redoWrong">只重做错题（'+wrongIdx.length+'）</button>':"")+
+ '<button class="ghost" onclick="window.print()">打印成绩单</button><button class="ghost" id="backHome">回首页</button></div></div>'+rows;
+ $("again").onclick=()=>start(paper);
+ $("backHome").onclick=()=>{$("result").hidden=true;$("home").hidden=false;
+  const b=localStorage.getItem("exam-best");if(b)$("best").textContent="历史最高分："+b+" 分"};
+ const rw=$("redoWrong");if(rw)rw.onclick=()=>start({title:paper.title+" · 错题重做",minutes:Math.max(5,wrongIdx.length),questions:wrongIdx.map(i=>qs[i])});
+ window.scrollTo(0,0)}
+</script></body></html>
