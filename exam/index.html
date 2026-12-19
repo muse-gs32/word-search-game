@@ -1,27 +1,28 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>在线考试 · 录入试卷自动判分</title><meta name="description" content="免费在线考试：录入试卷、限时答题、自动判分、错题重做。">
+<title>四年级数学全真卷 · 在线考试</title><meta name="description" content="四年级数学全真卷基础篇与拔高篇在线考试：60分钟限时、自动判分、错题解析。">
 <link rel="canonical" href="https://play.msntyz.com/exam/"><link rel="icon" href="../favicon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f3f6f4;color:#17352a}
-.top{background:#0b3d24;color:#fff;padding:14px 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}.top a{color:#d1fae5;text-decoration:none;font-weight:700}.top b{font-size:20px}
+.top{position:sticky;top:0;z-index:9;background:#0b3d24;color:#fff;padding:14px 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}.top a{color:#d1fae5;text-decoration:none;font-weight:700}.top b{font-size:20px}
 .wrap{max-width:900px;margin:0 auto;padding:18px 14px 60px}.card{background:#fff;border:1px solid #d8e4dc;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 20px;min-height:46px;cursor:pointer;background:#147a4b;color:#fff}button.ghost{background:#fff;color:#147a4b;border:1.5px solid #147a4b}button.warn{background:#b3402a}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 20px;min-height:46px;cursor:pointer;background:#147a4b;color:#fff}button.ghost{background:#fff;color:#147a4b;border:1.5px solid #147a4b}button.warn{background:#b3402a}button:disabled{opacity:.45}
 input,textarea,select{font:inherit;padding:11px;border:1.5px solid #b9ccc1;border-radius:10px;width:100%}label{font-weight:700;display:block;margin:12px 0 5px}
 .opt{display:block;border:1.5px solid #d8e4dc;border-radius:12px;padding:13px;margin:9px 0;cursor:pointer}.opt:hover{border-color:#147a4b}.opt.sel{background:#e6f5ec;border-color:#147a4b}.opt input{width:auto;margin-right:9px}
 .bar{height:12px;background:#e2ece6;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#147a4b;transition:.3s}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.muted{color:#5b7267}.big{font-size:44px;font-weight:800}
 .right{border-left:6px solid #147a4b}.wrong{border-left:6px solid #b3402a}.tag{display:inline-block;background:#e6f5ec;border-radius:99px;padding:3px 10px;font-weight:700}
 #timer{font-size:22px;font-weight:800}#timer.low{color:#b3402a}.sheet{display:flex;gap:7px;flex-wrap:wrap}.sheet button{width:44px;height:44px;padding:0;background:#eef4f0;color:#17352a}.sheet button.done{background:#147a4b;color:#fff}.sheet button.cur{outline:3px solid #f2b705}
+.qimg{max-width:100%;height:auto;border:1px solid #d8e4dc;border-radius:12px;margin:10px 0;background:#fff}
 @media print{.top,.noprint{display:none}body{background:#fff}.card{box-shadow:none}}
 </style></head><body>
 <nav class="top"><b>📝 在线考试</b><a href="../">找词</a><a href="../games/">游戏</a><a href="../printable/">打印</a><span id="timer" style="margin-left:auto"></span></nav>
 <main class="wrap">
 <section id="home" class="card">
-<h1>小学综合试卷（数学＋英语＋科学）</h1>
-<p>共 <b id="count"></b> 题，满分 100 分，限时 20 分钟。交卷后自动判分，逐题看解析，错题可重做。</p>
+<h1>四年级数学全真卷</h1>
+<p>两套卷任选一套：<b>基础篇</b>、<b>拔高篇</b>，各26题（多空题拆开逐空作答），满分100分（在线模拟分，每空等权，非原卷分值），限时60分钟。开始前请准备纸、笔、量角器、三角板。选择、填空、计算自动判分；画图、说明题交卷后对照参考答案自评。交卷后逐题看解析，错题可重做。</p>
 <p class="muted" id="best"></p>
-<div class="row"><button id="start">开始考试</button><button class="ghost" id="showCustom">录入自己的试卷</button></div>
+<div class="row"><button id="startBasic">开始基础篇</button><button id="startAdv">开始拔高篇</button><button class="ghost" id="showCustom">家长功能：录入自己的试卷</button></div>
 </section>
 
 <section id="custom" class="card" hidden>
@@ -50,35 +51,22 @@ input,textarea,select{font:inherit;padding:11px;border:1.5px solid #b9ccc1;borde
 </main>
 <script>
 "use strict";
-const DEFAULT={title:"小学综合试卷",minutes:20,questions:[
-{q:"36 + 47 = ?",type:"choice",opts:["73","83","93","82"],a:"83",why:"36+47=83。"},
-{q:"9 × 8 = ?",type:"choice",opts:["64","72","81","79"],a:"72",why:"九九乘法表：9×8=72。"},
-{q:"100 − 58 = ?",type:"choice",opts:["32","42","48","52"],a:"42",why:"100−58=42。"},
-{q:"56 ÷ 7 = ?",type:"choice",opts:["6","7","8","9"],a:"8",why:"7×8=56，所以56÷7=8。"},
-{q:"24 的一半是多少？",type:"fill",a:"12",why:"24÷2=12。"},
-{q:"找规律：3，6，12，24，__",type:"choice",opts:["30","36","48","42"],a:"48",why:"每次乘2：24×2=48。"},
-{q:"长方形长5厘米、宽4厘米，周长是多少厘米？",type:"choice",opts:["9","18","20","24"],a:"18",why:"周长=(5+4)×2=18厘米。"},
-{q:"3.5 + 2.5 = ?",type:"fill",a:"6",why:"3.5+2.5=6。"},
-{q:"下面哪个是奇数？",type:"choice",opts:["14","21","30","44"],a:"21",why:"21不能被2整除，是奇数。"},
-{q:"9:40 过15分钟是几点？",type:"choice",opts:["9:45","9:50","9:55","10:00"],a:"9:55",why:"40+15=55分，即9:55。"},
-{q:"apple 的意思是？",type:"choice",opts:["香蕉","苹果","橙子","葡萄"],a:"苹果",why:"apple = 苹果。"},
-{q:"She ___ to school every day.",type:"choice",opts:["go","goes","going","gone"],a:"goes",why:"主语She是第三人称单数，动词加es。"},
-{q:"child 的复数是？",type:"choice",opts:["childs","children","childes","childrens"],a:"children",why:"child的复数是不规则形式children。"},
-{q:"hot 的反义词是？",type:"choice",opts:["warm","cold","big","fast"],a:"cold",why:"hot（热）的反义词是cold（冷）。"},
-{q:"I ___ a student.（填 am / is / are）",type:"fill",a:"am",why:"I 后面用 am。"},
-{q:"天空通常是什么颜色？（填英文）",type:"fill",a:"blue",why:"blue = 蓝色。"},
-{q:"水在多少摄氏度结冰？",type:"choice",opts:["0°C","10°C","50°C","100°C"],a:"0°C",why:"水在0°C结冰，100°C沸腾。"},
-{q:"植物生长最需要下面哪一样？",type:"choice",opts:["阳光","塑料","石头","铁"],a:"阳光",why:"植物靠阳光进行光合作用。"},
-{q:"地球是太阳系第几颗行星？",type:"choice",opts:["第一","第二","第三","第四"],a:"第三",why:"顺序：水星、金星、地球。"},
-{q:"月亮是一颗恒星。",type:"tf",a:"错",why:"月亮是地球的卫星，不是恒星。"}
-]};
+const PAPERS={"basic": {"title": "四年级数学全真卷（基础篇）", "minutes": 60, "questions": [{"n": "1", "q": "5:00时，分针与时针组成的角是一个（　）。", "type": "choice", "opts": ["A. 锐角", "B. 钝角", "C. 直角", "D. 平角"], "a": "B. 钝角", "why": "5时整夹角150°，是钝角。"}, {"n": "2", "q": "在“□53÷46＝1□……（　）”中，被除数的百位上有（　）种填法。", "type": "choice", "opts": ["A. 4", "B. 5", "C. 6", "D. 7"], "a": "A. 4", "why": "百位可填5、6、7、8，共4种。"}, {"n": "3", "q": "下面的图形（　）中，既有互相平行的线段，也有互相垂直的线段。", "type": "choice", "opts": ["A", "B", "C", "D"], "a": "D", "why": "D是直角梯形：上下底平行，左侧边与底垂直。", "img": "img/a3.jpg"}, {"n": "4", "q": "在过去的学习过程中，我们经历过多次度量活动，并发现了度量的对象均是由若干个度量单位组成的。下面不属于度量活动的是（　）。", "type": "choice", "opts": ["A", "B", "C", "D"], "a": "D", "why": "A量长度、B量面积、C量角度；D是数线段条数，不属于度量。", "img": "img/a4.jpg"}, {"n": "5", "q": "一个算式中，两个因数（均不为0）都乘5，积（　）。", "type": "choice", "opts": ["A. 乘5", "B. 乘10", "C. 乘25", "D. 不变"], "a": "C. 乘25", "why": "积乘5×5＝25。"}, {"n": "6", "q": "如果将一条5厘米长的线段向两端各延长1000米，得到的是一条（　）。", "type": "choice", "opts": ["A. 线段", "B. 射线", "C. 直线", "D. 无法确定"], "a": "A. 线段", "why": "延长有限长度后仍有两个端点，仍是线段。"}, {"n": "7", "q": "下面各数中，一个0都不读的是（　）。", "type": "choice", "opts": ["A. 502400", "B. 640800", "C. 6020000", "D. 5624008"], "a": "A. 502400", "why": "502400读作五十万二千四百，一个0都不读。"}, {"n": "8", "q": "从人行道的M点穿过马路，（　）的路线最短。", "type": "choice", "opts": ["A", "B", "C", "D"], "a": "B", "why": "垂线段最短，B是垂直路线。", "img": "img/a8.jpg"}, {"n": "9", "q": "两个数相乘的积是480，一个因数不变，另一个因数乘8，积（　）。", "type": "choice", "opts": ["A. 不变", "B. 除以8", "C. 乘8", "D. 加上8"], "a": "C. 乘8", "why": "一个因数乘8，积也乘8。"}, {"n": "10", "q": "学校买了24套桌椅，每套桌椅的价格是216元，一共花了多少钱？如图中箭头所指的这一步表示的是（　）。", "type": "choice", "opts": ["A. 购买4套桌椅的总价", "B. 购买2套桌椅的总价", "C. 购买20套桌椅的总价", "D. 购买24套桌椅的总价"], "a": "C. 购买20套桌椅的总价", "why": "432是216×20的结果，表示20套的总价。", "img": "img/a10.jpg"}, {"n": "11", "q": "一辆高速列车每小时行驶350km，它的速度可以写成________。", "type": "fill", "a": "350千米/时", "why": "速度写作350千米/时。", "accept": ["350km/h", "350千米每小时", "350千米/小时", "350千米每时"]}, {"n": "11", "q": "一辆高速列车每小时行驶350km，行驶3小时，共行驶________千米。", "type": "fill", "a": "1050", "why": "350×3＝1050（千米）。"}, {"n": "12", "q": "亚洲是七大洲中面积最大的洲，面积是四千四百五十七万九千平方千米。横线上的数写作：________。", "type": "fill", "a": "44579000", "why": "四千四百五十七万九千写作44579000。"}, {"n": "12", "q": "44579000省略万位后面的尾数约是________万。", "type": "fill", "a": "4458", "why": "千位是9，向万位进1，约4458万。"}, {"n": "13", "q": "2024年国庆：桂林漓江约1890100人次，鼓浪屿约1567800人次，华山约1234500人次，敦煌莫高窟约2345600人次。将旅客人数从小到大排列（用“＜”连接四个数）：________", "type": "fill", "a": "1234500＜1567800＜1890100＜2345600", "why": "比较大小：1234500＜1567800＜1890100＜2345600。", "accept": ["1234500<1567800<1890100<2345600"]}, {"n": "14", "q": "小刚在量一个角时，角的一条边对着量角器的0°刻度线，另一条边对着55°刻度线，这个角可能是________°。", "type": "fill", "a": "55", "why": "可能是55°，也可能是125°（两空顺序可互换）。", "accept": ["125"]}, {"n": "14", "q": "（接上题）这个角也可能是________°。", "type": "fill", "a": "125", "why": "也可能是180°－55°＝125°（两空顺序可互换）。", "accept": ["55"]}, {"n": "15", "q": "太阳光照到地球的距离约为15000万千米，这条15000万千米的太阳光线是________（填线段、直线或射线）。", "type": "fill", "a": "线段", "why": "太阳到地球距离有限，有两个端点，是线段。"}, {"n": "15", "q": "（接上题）我的判断理由是：________。", "type": "open", "a": "有两个端点，长度有限", "why": "参考：太阳和地球是两个端点，距离有限，所以是线段。"}, {"n": "16", "q": "如果1平方米能种植4株牡丹，1公顷能种植________株。", "type": "fill", "a": "40000", "why": "1公顷＝10000平方米，10000×4＝40000（株）。"}, {"n": "16", "q": "（接上题）1平方千米能种植________株。", "type": "fill", "a": "4000000", "why": "1平方千米＝100公顷，40000×100＝4000000（株）。"}, {"n": "17", "q": "一个整数，四舍五入后得到的近似数是7万，这个整数最小是________。", "type": "fill", "a": "65000", "why": "最小是65000。"}, {"n": "17", "q": "（接上题）这个整数最大是________。", "type": "fill", "a": "74999", "why": "最大是74999。"}, {"n": "18", "q": "如图，∠1＝30°，则∠2＝________°。", "type": "fill", "a": "150", "why": "∠2＝180°－30°＝150°。", "img": "img/a18.jpg"}, {"n": "18", "q": "（接上题）∠3＝________°。", "type": "fill", "a": "30", "why": "∠3与∠1是对顶角，∠3＝30°。", "img": "img/a18.jpg"}, {"n": "18", "q": "（接上题）∠4＝________°。", "type": "fill", "a": "60", "why": "∠4＝180°－90°－30°＝60°。", "img": "img/a18.jpg"}, {"n": "18", "q": "（接上题）∠1＝∠________。", "type": "fill", "a": "3", "why": "∠1＝∠3。", "img": "img/a18.jpg"}, {"n": "18", "q": "（接上题）∠________＝∠4＋∠5。", "type": "fill", "a": "2", "why": "∠2＝∠4＋∠5（150°＝60°＋90°）。", "img": "img/a18.jpg"}, {"n": "19", "q": "右图是一张长方形纸折出的图形，已知∠2＝70°，∠1＝________°。", "type": "fill", "a": "55", "why": "折叠前后角相等，∠1＝(180°－70°)÷2＝55°。", "img": "img/a19.jpg"}, {"n": "20", "q": "列竖式计算：634×14＝________", "type": "fill", "a": "8876", "why": "634×14＝8876。"}, {"n": "20", "q": "列竖式计算：305×50＝________", "type": "fill", "a": "15250", "why": "305×50＝15250。"}, {"n": "20", "q": "列竖式计算：504×26＝________", "type": "fill", "a": "13104", "why": "504×26＝13104。"}, {"n": "20", "q": "列竖式计算：180×15＝________", "type": "fill", "a": "2700", "why": "180×15＝2700。"}, {"n": "21", "q": "按要求画一画（在纸上画好后，在答题区写出画法）：（1）以点A为顶点，已知射线为一条边，画一个120°的角。", "type": "open", "a": "用量角器以A为顶点、已知射线为一边，画出120°的角", "why": "参考：量角器中心与A重合，0°刻度线与已知射线重合，在120°处点一点，连成另一边。", "img": "img/a21.jpg"}, {"n": "21", "q": "按要求画一画（在纸上画好后，在答题区写出画法）：（2）过点O画一条直线与已知射线垂直。", "type": "open", "a": "过O作已知射线的垂线，标直角符号", "why": "参考：用三角板一条直角边与已知射线重合，平移使另一条直角边过O，沿边画直线并标直角符号。", "img": "img/a21.jpg"}, {"n": "22", "q": "学校开展节约用电活动，前5个月共节约用电530千瓦时。照这样计算，一年能节约用电多少千瓦时？（填得数）", "type": "fill", "a": "1272", "why": "530÷5×12＝1272（千瓦时）。"}, {"n": "23", "q": "涵谷关地处三门峡灵宝市，阳光小学组织学生去涵谷关进行研学活动。参加的学生一共有300人，教师30人，成人门票75元/人，学生门票38元/人，买门票一共需要多少钱？（填得数，单位：元）", "type": "fill", "a": "13650", "why": "300×38＋30×75＝11400＋2250＝13650（元）。"}, {"n": "24", "q": "李老师在游览涵谷关时，买了1个关公像和5个冰箱贴。（1）解决“一个关公像多少钱？”这个问题时，还需要知道哪几条信息？在下面的信息中画“√”：①李老师一共花了185元。②一个冰箱贴的价钱是23元。③李老师带了300元现金去买纪念品。④买两个以上的关公像可以送一只笔。（在答题区写序号）", "type": "open", "a": "①②", "why": "参考：需要知道总价185元和冰箱贴单价23元，即①②。"}, {"n": "24", "q": "（接上题）（2）根据你上面选择的信息，求出一个关公像多少钱？（填得数，单位：元）", "type": "fill", "a": "70", "why": "185－5×23＝185－115＝70（元）。"}, {"n": "25", "q": "滑梯的坡度建议控制在30度到50度之间（坡度是指滑道与地面的夹角）。（1）量一量，图左侧滑梯的坡度是（________）°。（在答题区写量得的度数）", "type": "open", "a": "约60°（量得55°～65°均可）", "why": "参考：用量角器量滑道与地面夹角，约60°。", "img": "img/a25.jpg"}, {"n": "25", "q": "（接上题）（2）滑梯的右侧还有一个滑道，请在纸上画出符合坡度建议的滑道示意图（用一条线段表示），并标记上坡度的度数。在答题区写你画的坡度。", "type": "open", "a": "画30°～50°之间的线段并标度数", "why": "参考：右侧画一条与地面夹角在30°～50°之间的线段，标明度数。", "img": "img/a25.jpg"}, {"n": "25", "q": "（接上题）（3）哪一侧的滑梯更平缓、更安全？（填“左侧”或“右侧”，与你画的右侧坡度比较）", "type": "open", "a": "右侧", "why": "参考：左侧约60°，右侧按30°～50°画，坡度更小，所以右侧更平缓、更安全。", "img": "img/a25.jpg"}, {"n": "26", "q": "华侨小学5名老师带20名四年级学生乘坐港珠澳大桥穿梭巴士，从珠海到香港进行传统文化交流，他们计划早上8:00过关去香港。票价：正价日间58元、夜间63元；优惠票日间39元、夜间32元。日间6:00～23:59，夜间0:00～5:59；优惠票适用于不足12岁或身高不足1.2米儿童、伤残人士和65岁及以上长者。这次他们买巴士票共需要多少钱？（填得数，单位：元）", "type": "fill", "a": "1070", "why": "早上8:00是日间：老师5×58＝290元，学生20×39＝780元，共1070元。"}]}, "advanced": {"title": "四年级数学全真卷（拔高篇）", "minutes": 60, "questions": [{"n": "1", "q": "手机芯片麒麟9005集成了约15300000000个晶体管，横线上的数可以改写为（　）。", "type": "choice", "opts": ["A. 1530亿", "B. 153亿", "C. 1530000万", "D. 153万"], "a": "B. 153亿", "why": "15300000000＝153亿。"}, {"n": "2", "q": "250×40的积的末尾有（　）个0。", "type": "choice", "opts": ["A. 2", "B. 3", "C. 4"], "a": "C. 4", "why": "250×40＝10000，末尾有4个0。"}, {"n": "3", "q": "钟面上，从3:00到4:00，分针旋转形成的角是（　）。", "type": "choice", "opts": ["A. 周角", "B. 平角", "C. 钝角", "D. 锐角"], "a": "A. 周角", "why": "分针转一整圈，是周角。"}, {"n": "4", "q": "下面说法正确的是（　）。①角的度量单位是1°。②线段比射线短，射线比直线短。③直角＋锐角＜平角。④两条直线不相交，那么一定平行。", "type": "choice", "opts": ["A. ①③", "B. ②③", "C. ①④", "D. ①③④"], "a": "A. ①③", "why": "②射线、直线无限长不能比；④须在同一平面内。①③正确。"}, {"n": "5", "q": "乐乐的作业本被弄脏了，算式里有一些数字看不清了。下面这些算式中，一定算错了的算式是（　）。", "type": "choice", "opts": ["A. 462×8□＝38346", "B. 366×□5＝5490", "C. 50□×2□＝5236"], "a": "C. 50□×2□＝5236", "why": "50□×2□最小500×20＝10000＞5236，一定算错。"}, {"n": "6", "q": "笑笑家到公路有四条笔直的小路，长度分别是300米、270米、230米、180米，其中有一条小路与公路是垂直的，这条小路的长度是（　）。", "type": "choice", "opts": ["A. 180米", "B. 230米", "C. 270米", "D. 无法确定"], "a": "A. 180米", "why": "垂线段最短，最短的180米是垂直小路。"}, {"n": "7", "q": "下面说法正确的是（　）。", "type": "choice", "opts": ["A. 小明画了一条长12厘米的射线", "B. 在同一平面内，两条直线不是互相平行就是互相垂直", "C. 钟面上6时整，分针与时针所成的角是平角", "D. 平角就是一条直线"], "a": "C. 钟面上6时整，分针与时针所成的角是平角", "why": "6时整夹角180°是平角；其余说法错误。"}, {"n": "8", "q": "用一副三角尺不能一次拼出（　）度的角。", "type": "choice", "opts": ["A. 150", "B. 135", "C. 75", "D. 20"], "a": "D. 20", "why": "一副三角尺拼出的角是15°的倍数，20°不能。"}, {"n": "9", "q": "下列问题中，不能用算式“1200－56×20”解决的是（　）。", "type": "choice", "opts": ["A. 王老师有1200元，买20个排球，每个排球56元，还剩下多少元？", "B. 小明家距学校1200米，若每分钟走56米，20分钟后，他离学校还有多远？", "C. 一块面积1200平方米的田地，面积减少56平方米后，20块这样的田地面积有多大？", "D. 小美要写1200个大字，如果每天写56个，20天后还差多少个能写完？"], "a": "C. 一块面积1200平方米的田地，面积减少56平方米后，20块这样的田地面积有多大？", "why": "C应列(1200－56)×20，其余都能用1200－56×20。"}, {"n": "10", "q": "在4和9之间添上（　）个0，这个数才能成为四亿零九。", "type": "choice", "opts": ["A. 5", "B. 6", "C. 7"], "a": "C. 7", "why": "四亿零九写作400000009，4和9之间有7个0。"}, {"n": "11", "q": "如图，图中A所指的数大约是（　）。", "type": "choice", "opts": ["A. 42800", "B. 44200", "C. 45800", "D. 48500"], "a": "C. 45800", "why": "A在4万和5万之间偏右，约45800。", "img": "img/b11.jpg"}, {"n": "12", "q": "一个数由4个千万、2个万、8个千组成，这个数写作：________。", "type": "fill", "a": "40028000", "why": "4个千万、2个万、8个千组成40028000。"}, {"n": "12", "q": "（接上题）省略万位后面的尾数约是________万。", "type": "fill", "a": "4003", "why": "千位是8，向万位进1，约4003万。"}, {"n": "13", "q": "60×150的积的末尾有________个0。", "type": "fill", "a": "3", "why": "60×150＝9000，末尾有3个0。"}, {"n": "13", "q": "（接上题）积是________位数。", "type": "fill", "a": "4", "why": "9000是四位数。"}, {"n": "14", "q": "将一副三角板如图摆放，那么∠1＝________°。", "type": "fill", "a": "105", "why": "∠1＝180°－30°－45°＝105°。", "img": "img/b14.jpg"}, {"n": "14", "q": "（接上题）∠2＝________°。", "type": "fill", "a": "30", "why": "∠2与30°角是对顶角，∠2＝30°。", "img": "img/b14.jpg"}, {"n": "15", "q": "2024年中国航天精彩上演，神舟十八号于北京时间4月25日20:59在酒泉卫星中心成功发射，于4月26日3:30和空间站成功对接。据统计，截至25日22:00，央视新闻客户端观看量约为4013000，各平台总观看量约为73942000，其中一条有关神舟十八号的短视频点击量达到了一亿九千六百八十三万次。（1）73942000读作：________。", "type": "fill", "a": "七千三百九十四万二千", "why": "73942000读作七千三百九十四万二千。"}, {"n": "15", "q": "（接上题）（2）一亿九千六百八十三万写作：________。", "type": "fill", "a": "196830000", "why": "一亿九千六百八十三万写作196830000。"}, {"n": "15", "q": "（接上题）把这个数改写成以“万”为单位的数是________万。", "type": "fill", "a": "19683", "why": "196830000＝19683万。"}, {"n": "15", "q": "（接上题）四舍五入到亿位约是________亿。", "type": "fill", "a": "2", "why": "千万位是9，向亿位进1，约2亿。"}, {"n": "16", "q": "你知道吗？光在真空中的速度可以达到每秒约299790000米，横线上的数读作________。", "type": "fill", "a": "二亿九千九百七十九万", "why": "299790000读作二亿九千九百七十九万。"}, {"n": "16", "q": "（接上题）把299790000改写成用“万”作单位的数写作________万。", "type": "fill", "a": "29979", "why": "299790000＝29979万。"}, {"n": "16", "q": "（接上题）省略亿位后面的尾数约是________亿。", "type": "fill", "a": "3", "why": "千万位是9，向亿位进1，约3亿。"}, {"n": "17", "q": "76□846≈76万，□里最大能填________。", "type": "fill", "a": "4", "why": "千位小于5才舍去，最大填4。"}, {"n": "17", "q": "要使□02×32的积是四位数，□里最大能填________。", "type": "fill", "a": "3", "why": "302×32＝9664是四位数，402×32是五位数，最大填3。"}, {"n": "18", "q": "用一副三角板拼出右图，则∠1＝________°。", "type": "fill", "a": "135", "why": "∠1＝180°－45°＝135°。", "img": "img/b18.jpg"}, {"n": "18", "q": "（接上题）∠2＝________°。", "type": "fill", "a": "150", "why": "∠2＝60°＋90°＝150°。", "img": "img/b18.jpg"}, {"n": "19", "q": "右图中，已知∠1＝65°，∠4＝25°，∠2＋∠3＝90°，∠3＋∠4＝90°，那么∠2＝________°。", "type": "fill", "a": "25", "why": "∠3＝90°－25°＝65°，∠2＝90°－65°＝25°。", "img": "img/b19.jpg"}, {"n": "19", "q": "（接上题）∠3＝________°。", "type": "fill", "a": "65", "why": "∠3＝90°－∠4＝90°－25°＝65°。", "img": "img/b19.jpg"}, {"n": "20", "q": "乐乐早上6:00起床，这时钟面上时针和分针所形成的角是________角。", "type": "fill", "a": "平", "why": "6:00夹角180°，是平角。"}, {"n": "20", "q": "下午5:00放学，这时钟面上时针和分针所形成的角是________角。", "type": "fill", "a": "钝", "why": "5:00夹角150°，是钝角。"}, {"n": "20", "q": "晚上9:00睡觉，这时钟面上时针和分针所形成的角是________角。", "type": "fill", "a": "直", "why": "9:00夹角90°，是直角。"}, {"n": "21", "q": "钟面上秒针从数字6走到数字9，秒针旋转了________°。", "type": "fill", "a": "90", "why": "秒针走15秒，每秒6°，共90°。"}, {"n": "21", "q": "时针走1大格，分针旋转了________°。", "type": "fill", "a": "360", "why": "时针走1大格是1小时，分针转一圈360°。"}, {"n": "22", "q": "用竖式计算：276×35＝________", "type": "fill", "a": "9660", "why": "276×35＝9660。"}, {"n": "22", "q": "用竖式计算：306×25＝________", "type": "fill", "a": "7650", "why": "306×25＝7650。"}, {"n": "22", "q": "用竖式计算：28×250＝________", "type": "fill", "a": "7000", "why": "28×250＝7000。"}, {"n": "22", "q": "用竖式计算：550×70＝________", "type": "fill", "a": "38500", "why": "550×70＝38500。"}, {"n": "23", "q": "修路队要修一条公路，平均每天修325米，修了15天后，还剩1350米没有修，这条公路全长多少米？（填得数）", "type": "fill", "a": "6225", "why": "325×15＋1350＝4875＋1350＝6225（米）。"}, {"n": "24", "q": "某市郊外的森林公园有128公顷森林，1公顷森林一年可滞尘32吨，这个公园的森林一年可滞尘多少吨？（填得数）", "type": "fill", "a": "4096", "why": "128×32＝4096（吨）。"}, {"n": "25", "q": "爸爸从济南市开车走高速到扬州市。汽车先开2小时行了196千米，照这样的速度，还要开4小时可以到达扬州市。爸爸开车一共行驶了多少千米？（填得数）", "type": "fill", "a": "588", "why": "196÷2×(2＋4)＝98×6＝588（千米）。"}, {"n": "26", "q": "从南昌西出发的G1374次“复兴号”智能动车3小时大约可行驶525千米，它每小时行驶多少千米？（1）这个问题要求的是________（填速度、路程或时间）。", "type": "fill", "a": "速度", "why": "每小时行驶多少千米，求的是速度。"}, {"n": "26", "q": "（接上题）可以用“________÷________”的数量关系来列式计算（第一空填速度、路程或时间）。", "type": "fill", "a": "路程", "why": "速度＝路程÷时间。"}, {"n": "26", "q": "（接上题）“路程÷________”（第二空填速度、路程或时间）。", "type": "fill", "a": "时间", "why": "速度＝路程÷时间。"}, {"n": "26", "q": "（接上题）（2）请根据上面的数量关系，解决这个问题：它每小时行驶多少千米？（填得数）", "type": "fill", "a": "175", "why": "525÷3＝175（千米/时）。"}, {"n": "26", "q": "（接上题）（3）票务信息：19:22南昌西出发，23:22到达上海虹桥，4小时整。从南昌西站到上海虹桥站的路线总长大约是多少千米？（填得数）", "type": "fill", "a": "700", "why": "175×4＝700（千米）。"}]}};
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let paper=DEFAULT,answers=[],cur=0,timer=null,left=0,custom=[];
+let paper=PAPERS.basic,answers=[],cur=0,timer=null,left=0,custom=[],selfEval={};
 try{custom=JSON.parse(localStorage.getItem("exam-custom")||"[]")}catch(e){custom=[]}
-$("count").textContent=DEFAULT.questions.length;
-const best=localStorage.getItem("exam-best"); if(best)$("best").textContent="历史最高分："+best+" 分";
-function norm(s){return String(s??"").trim().toLowerCase().replace(/\s+/g,"").replace(/。$/,"")}
-function isRight(q,v){if(v==null||v==="")return false;const a=norm(q.a),b=norm(v);if(a===b)return true;const na=parseFloat(a),nb=parseFloat(b);return !isNaN(na)&&!isNaN(nb)&&String(na)===a&&String(nb)===b&&na===nb}
+function showBest(){const b=localStorage.getItem("exam-best-basic"),a=localStorage.getItem("exam-best-advanced");
+ const t=[];if(b)t.push("基础篇最高分："+b+" 分");if(a)t.push("拔高篇最高分："+a+" 分");$("best").textContent=t.join("；")}
+showBest();
+function norm(s){let t=String(s??"").trim().toLowerCase().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\s+/g,"").replace(/[,，]/g,"").replace(/。$/,"");
+ t=t.replace(/^∠/,"").replace(/(°|度)$/,"");
+ if(/^(平|钝|直|锐|周)角$/.test(t))t=t[0];
+ t=t.replace(/(千米|公里|平方米|平方千米|公顷|千瓦时|株|吨|元|米|万|亿)$/,"");
+ return t}
+function isRight(q,v){if(v==null||String(v).trim()==="")return false;
+ const cand=[q.a].concat(q.accept||[]);
+ return cand.some(ans=>{const a=norm(ans),b=norm(v);if(a===b)return true;
+  const na=parseFloat(a),nb=parseFloat(b);return !isNaN(na)&&!isNaN(nb)&&String(na)===a&&String(nb)===b&&na===nb})}
 function saveCustom(){localStorage.setItem("exam-custom",JSON.stringify(custom));$("cList").textContent=custom.length?("已录入 "+custom.length+" 题："+custom.map((q,i)=>(i+1)+"."+q.q).join("；")):"尚未录入题目。"}
 saveCustom();
 $("showCustom").onclick=()=>{$("custom").hidden=!$("custom").hidden};
@@ -93,50 +81,72 @@ $("importJson").onclick=()=>{try{const arr=JSON.parse($("cJson").value);if(!Arra
 $("clearCustom").onclick=()=>{custom=[];saveCustom()};
 $("startCustom").onclick=()=>{if(!custom.length){$("cMsg").textContent="先录入至少1题。";return}
  start({title:$("cTitle").value.trim()||"我的试卷",minutes:Math.max(5,custom.length),questions:custom})};
-$("start").onclick=()=>start(DEFAULT);
-function start(p){paper=p;answers=new Array(p.questions.length).fill("");cur=0;left=p.minutes*60;
+$("startBasic").onclick=()=>start(PAPERS.basic);
+$("startAdv").onclick=()=>start(PAPERS.advanced);
+function start(p){if(p.minutes>=60&&!confirm("准备好纸、笔、量角器、三角板了吗？点确定开始计时60分钟。"))return;
+ paper=p;answers=new Array(p.questions.length).fill("");cur=0;left=p.minutes*60;selfEval={};
+ try{const sv=JSON.parse(localStorage.getItem("exam-save")||"null");
+  if(sv&&sv.title===p.title&&Array.isArray(sv.answers)&&sv.answers.length===p.questions.length&&sv.answers.some(v=>String(v).trim()!=="")&&confirm("发现上次未交卷的作答，要恢复吗？")){answers=sv.answers;left=Math.max(60,sv.left||left)}}catch(e){}
  $("home").hidden=$("custom").hidden=$("result").hidden=true;$("exam").hidden=false;$("paperTitle").textContent=p.title;
- clearInterval(timer);tick();timer=setInterval(tick,1000);render()}
+ clearInterval(timer);tick();timer=setInterval(tick,1000);render();window.scrollTo(0,0)}
 function tick(){const m=Math.floor(left/60),s=left%60;$("timer").textContent="⏱ "+m+":"+String(s).padStart(2,"0");
- $("timer").className=left<=60?"low":"";if(left--<=0){clearInterval(timer);grade(true)}}
-function render(){const q=paper.questions[cur],done=answers.filter(v=>v!=="").length;
- $("prog").textContent="第 "+(cur+1)+" / "+paper.questions.length+" 题 · 已答 "+done;
+ $("timer").className=left<=300?"low":"";if(left===600||left===300)$("timer").textContent+=" ⚠️";if(left--<=0){clearInterval(timer);grade(true)}}
+function render(){const q=paper.questions[cur],done=answers.filter(v=>String(v).trim()!=="").length;
+ $("prog").textContent="第 "+(cur+1)+" / "+paper.questions.length+" 空 · 已答 "+done;
  $("barFill").style.width=(done/paper.questions.length*100)+"%";
- $("sheet").innerHTML=paper.questions.map((_,i)=>'<button data-i="'+i+'" class="'+(answers[i]!==""?"done ":"")+(i===cur?"cur":"")+'">'+(i+1)+"</button>").join("");
- document.querySelectorAll("#sheet button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()});
- let h='<span class="tag">'+({choice:"单选",fill:"填空",tf:"判断"}[q.type])+'</span><h2>'+(cur+1)+". "+esc(q.q)+"</h2>";
- if(q.type==="fill"){h+='<input id="fillIn" value="'+esc(answers[cur])+'" placeholder="在这里填答案" autocomplete="off">'}
+ const seen={};$("sheet").innerHTML=paper.questions.map((qq,i)=>{const n=qq.n||(i+1);seen[n]=(seen[n]||0)+1;const total=paper.questions.filter(x=>(x.n||0)===n).length;const lab=total>1?n+"-"+seen[n]:n;return '<button data-i="'+i+'" title="原题'+esc(lab)+'" class="'+(String(answers[i]).trim()!==""?"done ":"")+(i===cur?"cur":"")+'">'+esc(lab)+"</button>"}).join("");
+ document.querySelectorAll("#sheet button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render();$("qcard").scrollIntoView()});
+ let h='<span class="tag">'+({choice:"单选",fill:"填空",tf:"判断",open:"画图/说明·自评"}[q.type])+'</span> <span class="tag">原题第'+esc(q.n||(cur+1))+'题</span><h2>'+esc(q.q)+"</h2>";
+ if(q.img)h+='<img class="qimg" src="'+esc(q.img)+'" alt="原题图（点图放大）" title="点图放大" onclick="window.open(this.src)">';
+ if(q.type==="fill"){h+='<input id="fillIn" value="'+esc(answers[cur])+'" placeholder="只填答案，单位可写可不写" autocomplete="off">'}
+ else if(q.type==="open"){h+='<textarea id="fillIn" rows="4" placeholder="在这里写画法/说明（画图题请在纸上画）">'+esc(answers[cur])+"</textarea>"}
  else{const opts=q.type==="tf"?["对","错"]:(q.opts||[]);
   h+=opts.map(o=>'<label class="opt'+(answers[cur]===o?" sel":"")+'"><input type="radio" name="opt" value="'+esc(o)+'"'+(answers[cur]===o?" checked":"")+">"+esc(o)+"</label>").join("")}
  $("qcard").innerHTML=h;
- const f=$("fillIn");if(f){f.oninput=()=>{answers[cur]=f.value;renderSheetOnly()};f.focus()}
- document.querySelectorAll('input[name=opt]').forEach(r=>r.onchange=()=>{answers[cur]=r.value;render()});
+ const f=$("fillIn");if(f){f.oninput=()=>{answers[cur]=f.value;renderSheetOnly()};}
+ document.querySelectorAll('input[name=opt]').forEach(r=>r.onchange=()=>{answers[cur]=r.value;saveProgress();render()});
  $("prev").disabled=cur===0;$("next").disabled=cur===paper.questions.length-1}
-function renderSheetOnly(){const done=answers.filter(v=>v!=="").length;
- $("prog").textContent="第 "+(cur+1)+" / "+paper.questions.length+" 题 · 已答 "+done;
+function saveProgress(){try{localStorage.setItem("exam-save",JSON.stringify({title:paper.title,answers,left}))}catch(e){}}
+function renderSheetOnly(){saveProgress();const done=answers.filter(v=>String(v).trim()!=="").length;
+ $("prog").textContent="第 "+(cur+1)+" / "+paper.questions.length+" 空 · 已答 "+done;
  $("barFill").style.width=(done/paper.questions.length*100)+"%";
- document.querySelectorAll("#sheet button").forEach((b,i)=>{b.className=(answers[i]!==""?"done ":"")+(i===cur?"cur":"")})}
-$("prev").onclick=()=>{if(cur>0){cur--;render()}};
-$("next").onclick=()=>{if(cur<paper.questions.length-1){cur++;render()}};
-$("submit").onclick=()=>{const blank=answers.filter(v=>v==="").length;
- if(blank&&!confirm("还有 "+blank+" 题没答，确定交卷吗？"))return;grade(false)};
-function grade(auto){clearInterval(timer);$("timer").textContent="";
- const qs=paper.questions,each=100/qs.length;let right=0;
- const rows=qs.map((q,i)=>{const ok=isRight(q,answers[i]);if(ok)right++;
-  return '<div class="card '+(ok?"right":"wrong")+'"><b>'+(i+1)+". "+esc(q.q)+"</b> "+(ok?"✅":"❌")+
-  "<p>你的答案："+esc(answers[i]||"（未答）")+"<br>正确答案：<b>"+esc(q.a)+"</b></p>"+
-  (q.why?'<p class="muted">解析：'+esc(q.why)+"</p>":"")+"</div>"}).join("");
- const score=Math.round(right*each);
- if(paper===DEFAULT){const b=+localStorage.getItem("exam-best")||0;if(score>b)localStorage.setItem("exam-best",score)}
- const wrongIdx=qs.map((q,i)=>isRight(q,answers[i])?-1:i).filter(i=>i>=0);
- $("exam").hidden=true;$("result").hidden=false;
- $("result").innerHTML='<div class="card" style="text-align:center"><div class="muted">'+(auto?"时间到，自动交卷 · ":"")+esc(paper.title)+'</div><div class="big">'+score+' 分</div><p>答对 '+right+" / "+qs.length+" 题"+(score>=90?"，太棒了！🏆":score>=60?"，及格了，错题再练练。":"，别灰心，看解析后重做错题。")+'</p>'+
- '<div class="row noprint" style="justify-content:center"><button id="again">再考一次</button>'+
- (wrongIdx.length?'<button class="ghost" id="redoWrong">只重做错题（'+wrongIdx.length+'）</button>':"")+
- '<button class="ghost" onclick="window.print()">打印成绩单</button><button class="ghost" id="backHome">回首页</button></div></div>'+rows;
- $("again").onclick=()=>start(paper);
- $("backHome").onclick=()=>{$("result").hidden=true;$("home").hidden=false;
-  const b=localStorage.getItem("exam-best");if(b)$("best").textContent="历史最高分："+b+" 分"};
- const rw=$("redoWrong");if(rw)rw.onclick=()=>start({title:paper.title+" · 错题重做",minutes:Math.max(5,wrongIdx.length),questions:wrongIdx.map(i=>qs[i])});
- window.scrollTo(0,0)}
+ document.querySelectorAll("#sheet button").forEach((b,i)=>{b.className=(String(answers[i]).trim()!==""?"done ":"")+(i===cur?"cur":"")})}
+$("prev").onclick=()=>{if(cur>0){cur--;render();$("qcard").scrollIntoView()}};
+$("next").onclick=()=>{if(cur<paper.questions.length-1){cur++;render();$("qcard").scrollIntoView()}};
+$("submit").onclick=()=>{const blank=answers.filter(v=>String(v).trim()==="").length;
+ if(!confirm(blank?("还有 "+blank+" 空没答，确定交卷吗？"):"全部答完了，确定交卷吗？"))return;grade(false)};
+window.addEventListener("beforeunload",e=>{if(!$("exam").hidden){e.preventDefault();e.returnValue=""}});
+function grade(auto){clearInterval(timer);localStorage.removeItem("exam-save");$("timer").textContent="";
+ const qs=paper.questions;
+ const earned=()=>qs.reduce((s,q,i)=>s+(q.type==="open"?(selfEval[i]?1:0):(isRight(q,answers[i])?1:0)),0);
+ const openIdx=qs.map((q,i)=>q.type==="open"?i:-1).filter(i=>i>=0);
+ const wrongIdx=()=>qs.map((q,i)=>(q.type==="open"?!selfEval[i]:!isRight(q,answers[i]))?i:-1).filter(i=>i>=0);
+ function draw(){
+  const right=earned(),score=Math.round(right/qs.length*100);
+  const key=paper===PAPERS.basic?"exam-best-basic":paper===PAPERS.advanced?"exam-best-advanced":null;
+  if(key&&openIdx.every(i=>i in selfEval)){const b=+localStorage.getItem(key)||0;if(score>b)localStorage.setItem(key,score)}
+  const rows=qs.map((q,i)=>{
+   if(q.type==="open"){const done=i in selfEval;
+    return '<div class="card '+(done?(selfEval[i]?"right":"wrong"):"")+'"><b>原题'+esc(q.n)+'：'+esc(q.q)+"</b> "+(done?(selfEval[i]?"✅ 自评做对":"❌ 自评做错"):"⏳ 待自评")+
+    (q.img?'<br><img class="qimg" src="'+esc(q.img)+'" alt="原题图">':"")+
+    "<p>你的作答："+esc(answers[i]||"（未答）")+"<br>参考答案：<b>"+esc(q.a)+"</b></p>"+
+    (q.why?'<p class="muted">解析：'+esc(q.why)+"</p>":"")+
+    '<div class="row noprint"><button class="ghost" data-self="'+i+'" data-v="1">我做对了</button><button class="ghost" data-self="'+i+'" data-v="0">我做错了</button></div></div>'}
+   const ok=isRight(q,answers[i]);
+   return '<div class="card '+(ok?"right":"wrong")+'"><b>原题'+esc(q.n||(i+1))+'：'+esc(q.q)+"</b> "+(ok?"✅":"❌")+
+   (q.img?'<br><img class="qimg" src="'+esc(q.img)+'" alt="原题图">':"")+
+   "<p>你的答案："+esc(answers[i]||"（未答）")+"<br>正确答案：<b>"+esc(q.a)+"</b></p>"+
+   (q.why?'<p class="muted">解析：'+esc(q.why)+"</p>":"")+"</div>"}).join("");
+  const pending=openIdx.filter(i=>!(i in selfEval)).length;const autoRight=qs.filter((q,i)=>q.type!=="open"&&isRight(q,answers[i])).length;const autoTotal=qs.filter(q=>q.type!=="open").length;
+  $("exam").hidden=true;$("result").hidden=false;
+  $("result").innerHTML='<div class="card" style="text-align:center"><div class="muted">'+(auto?"时间到，自动交卷 · ":"")+esc(paper.title)+'</div><div class="big">'+score+' 分</div><p>得分 '+right+" / "+qs.length+" 空"+(pending?"（还有 "+pending+" 道自评题未评，评完分数更新）":(score>=90?"，太棒了！🏆":score>=60?"，及格了，错题再练练。":"，别灰心，看解析后重做错题。"))+'</p>'+
+  '<div class="row noprint" style="justify-content:center"><button id="again">再考一次</button>'+
+  (wrongIdx().length?'<button class="ghost" id="redoWrong"'+(pending?' disabled title="先完成自评"':'')+'>只重做错题（'+wrongIdx().length+'）</button>':"")+
+  '<button class="ghost" onclick="window.print()">打印成绩单</button><button class="ghost" id="backHome">回首页</button></div></div>'+rows;
+  document.querySelectorAll("[data-self]").forEach(b=>b.onclick=()=>{selfEval[+b.dataset.self]=b.dataset.v==="1";draw()});
+  $("again").onclick=()=>start(paper);
+  $("backHome").onclick=()=>{$("result").hidden=true;$("home").hidden=false;showBest()};
+  const rw=$("redoWrong");if(rw)rw.onclick=()=>{const wi=wrongIdx();start({title:paper.title+" · 错题重做",minutes:Math.max(5,wi.length*2),questions:wi.map(i=>qs[i])})};
+ }
+ draw();window.scrollTo(0,0)}
 </script></body></html>
