@@ -6,8 +6,8 @@
    Bilingual: follows the page language toggle via 'langchange'. */
 (function () {
   'use strict';
-  var PACK_URL = 'https://payhip.com/b/F6XL5';   // Christmas pack $2.49 (50% off, was $4.99)
-  var MATH_URL = 'https://payhip.com/b/Cjq9R';   // Math workbook $6.99
+  var PACK_URL = 'https://payhip.com/b/F6XL5';   // Christmas pack $4.99
+  var MATH_URL = 'https://payhip.com/b/Cjq9R';   // Math workbook $3.99
   var SITE = 'play.msntyz.com/printable';
   var inCalendar = /\/calendar\//.test(location.pathname);
   var QR_SRC = (inCalendar ? '../img/qr-printable.png' : 'img/qr-printable.png');
@@ -19,8 +19,8 @@
       thanksP: 'Skip the generating: get full printable packs for home and classroom.',
       bundleH: '🎁 Get both packs',
       bundleP: '<strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> (54 pages, ages 4–8) + <strong>Math Quest Workbook</strong> (600 problems, ages 5–10, full answer key).',
-      bundlePack: 'Christmas Pack — $2.49 (50% off, was $4.99)',
-      bundleMath: 'Math Workbook — $6.99',
+      bundlePack: 'Christmas Pack — $4.99',
+      bundleMath: 'Math Workbook — $3.99',
       bundleNote: 'Two separate checkouts on Payhip, instant download.',
       subH: '📬 Free 10-page starter pack',
       subP: 'We are putting together a free 10-page printable starter pack. Join the list and we will email it to you first, plus one short email when new free sheets land. No spam, unsubscribe anytime.',
@@ -34,8 +34,8 @@
       thanksP: '不用自己生成：整套可打印活动包，家里和教室都能用。',
       bundleH: '🎁 两套一起拿',
       bundleP: '<strong>《糯糯和阿栗》圣诞亲子活动包</strong>（54 页，4–8 岁）+ <strong>数学练习册</strong>（600 题，5–10 岁，带全答案）。',
-      bundlePack: '圣诞活动包 — $2.49 (50% off, was $4.99)',
-      bundleMath: '数学练习册 — $6.99',
+      bundlePack: '圣诞活动包 — $4.99',
+      bundleMath: '数学练习册 — $3.99',
       bundleNote: 'Payhip 上两个链接分别下单，付款即下载。',
       subH: '📬 免费 10 页入门包',
       subP: '免费 10 页可打印入门包正在筹备。留下邮箱，上线第一时间发给你；以后有新免费打印页也会短邮件通知。不发垃圾邮件，随时退订。',

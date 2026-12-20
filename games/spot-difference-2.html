@@ -103,7 +103,7 @@ body.pics-in-view #lang-toggle,body.pics-in-view #site-sound-btn{transform:trans
   <div class="pack-card">
     <h2 data-i18n="pack-h">Activities for the kids, too</h2>
     <p data-i18n-html="pack-p">The <strong>Nuonuo &amp; Ali Christmas Activity Pack</strong> has 54 printable pages — mazes, word searches, spot-the-difference and coloring — for kids ages 4–8.</p>
-    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $2.49 (50% off, was $4.99)</a>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the 54-page pack — $4.99</a>
   </div>
 </main>
 <footer class="site">
@@ -440,7 +440,7 @@ try {
     var savedLv = parseInt(localStorage.getItem('spot2-level'), 10);
     if (savedLv >= 1 && savedLv <= 11) $('level').value = String(Math.min(savedLv, 6)); /* don't greet kids with ultra-hard */
     var savedScene = localStorage.getItem('spot2-scene');
-    if (savedScene && Spot2.SCENES[savedScene]) $('scene').value = savedScene;
+    var _now = new Date(); if (_now.getMonth() === 11 && _now.getDate() <= 26 && localStorage.getItem('spot2-season') !== 'christmas') { $('scene').value = 'christmas'; localStorage.setItem('spot2-season', 'christmas'); localStorage.setItem('spot2-scene', 'christmas'); } else if (savedScene && Spot2.SCENES[savedScene]) $('scene').value = savedScene;
   } catch (e) {}
   try {
     var q = new URLSearchParams(location.search);

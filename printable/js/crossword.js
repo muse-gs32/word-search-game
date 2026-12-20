@@ -53,18 +53,18 @@
             if (!isCJK) return;
             penalty += 6;
           }
-          var crossings = 0, ok = true;
+          var crossings = 0, ok = true, prevExisting = false;
           for (var k = 0; k < word.length; k++) {
             var rr = sr + dr * k, cc = sc + dc * k;
             var existing = cells[rr + ',' + cc];
             if (existing) {
               if (existing !== word[k]) { ok = false; break; }
-              crossings++;
+              if (prevExisting) { ok = false; break; } crossings++; prevExisting = true;
             } else {
               // perpendicular neighbours of a fresh cell must be empty,
               // otherwise we'd create accidental side-by-side words.
               // (CJK crosswords use dense grids: allowed, but penalized.)
-              var pr = dc, pc = dr;
+              prevExisting = false; var pr = dc, pc = dr;
               var side = (cells[(rr + pr) + ',' + (cc + pc)] ? 1 : 0) +
                          (cells[(rr - pr) + ',' + (cc - pc)] ? 1 : 0);
               if (side && !isCJK) { ok = false; break; }
