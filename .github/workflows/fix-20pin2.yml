@@ -1,0 +1,39 @@
+name: fix-20pin2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply follow-up fixes
+        run: |
+          python3 - <<'PY'
+          import os,re
+          for root,dirs,files in os.walk('.'):
+              dirs[:]=[d for d in dirs if d not in ('.git','.github')]
+              for f in files:
+                  if not f.endswith(('.html','.py')): continue
+                  p=os.path.join(root,f)
+                  s=open(p,encoding='utf-8',errors='ignore').read(); o=s
+                  for js in ('convert.js','games-common.js','crossword.js','spot2.js'):
+                      s=re.sub(re.escape(js)+r'(\?v=[^"\' ]*)?',js+'?v=20261220b',s)
+                  if p.endswith('printable/maze-generator.html'):
+                      s=re.sub(r'<h1[^>]*>[^<]*Maze Generator[^<]*</h1>','<h1>\U0001f384 Christmas Maze Generator</h1>',s)
+                      s=s.replace("'Maze Generator'","'\U0001f384 Christmas Maze Generator'")
+                      s=s.replace('"Maze Generator"','"\U0001f384 Christmas Maze Generator"')
+                  if 'games/blockbound' in p:
+                      s=s.replace('Blockbound Heroes / \u65b9\u5757\u8fdc\u5f81\u961f','Blockbound Heroes')
+                  if s!=o:
+                      open(p,'w',encoding='utf-8').write(s); print('changed',p)
+          PY
+      - name: Commit fixes
+        run: |
+          git config user.name "muse-gs32"
+          git config user.email "muse-gs32@users.noreply.github.com"
+          rm .github/workflows/fix-20pin2.yml
+          git add -A
+          git diff --cached --stat
+          git commit -m "Christmas maze heading, Blockbound title, cache-bust price scripts"
+          git push
