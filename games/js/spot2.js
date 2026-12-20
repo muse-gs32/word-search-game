@@ -116,11 +116,11 @@
     cells = shuffle(rng, cells).slice(0, cfg.objects);
     var pool = SCENE_SHAPES[scene] || SHAPES;
     var shapes = shuffle(rng, pool.concat(pool).concat(pool));
-    var objects = cells.map(function (cell, i) {
+    var objects = cells.map(function (cell, i) { var shape0 = shapes[i % shapes.length]; var yAdj = {star:1,moon:1,sun:1,bird:1,butterfly:1,balloon:1,kite:1,heart:1}[shape0] ? -2.4 : ({gift:1,cupcake:1,mushroom:1,apple:1,ball:1,flower:1}[shape0] ? 2.6 : 0); // flyers sit higher, grounded things lower
       return {
         x: 9 + cell[0] * 16.4 + (rng() - 0.5) * 4.4,
-        y: 11 + cell[1] * 19.5 + (rng() - 0.5) * 5,
-        shape: shapes[i % shapes.length],
+        y: Math.max(9, Math.min(91, 11 + cell[1] * 19.5 + (rng() - 0.5) * 4 + yAdj)),
+        shape: shape0,
         hue: HUES[Math.floor(rng() * HUES.length)],
         scale: 1, flip: false, rot: 0,
         dots: 2 + Math.floor(rng() * 3),       // 2-4
@@ -158,16 +158,16 @@
       else if (type === 'shift') { after.x = before.x + (before.x > 50 ? -1.6 : 1.6); after.y = before.y + (before.y > 50 ? -1.4 : 1.4); }
       diffs.push({ index: idx, type: type, before: before, after: after });
     }
-    return { level: level, scene: scene, size: cfg.size, objects: objects, diffs: diffs };
+    return { level: level, scene: scene, size: Math.round(cfg.size * 0.72), objects: objects, diffs: diffs }; // 0.72: smaller scene-blended objects, not big hard stickers
   }
 
   /* ---------- drawing ---------- */
   function hsl(h, s, l) { return 'hsl(' + ((h % 360) + 360) % 360 + ',' + s + '%,' + l + '%)'; }
 
   function drawShape(ctx, o, r, decorate) {
-    var main = hsl(o.hue, 78, 55), dark = hsl(o.hue, 70, 36), light = hsl(o.hue, 85, 74);
-    ctx.lineWidth = Math.max(2, r * 0.07); ctx.strokeStyle = 'rgba(60,40,20,.55)';
-    function fillStroke(path) { ctx.fillStyle = main; ctx.fill(path); ctx.stroke(path); }
+    var main = hsl(o.hue, 68, 54), dark = hsl(o.hue, 62, 36), light = hsl(o.hue, 78, 72);
+    ctx.lineWidth = Math.max(1.5, r * 0.055); ctx.strokeStyle = 'rgba(60,40,20,.38)'; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    function fillStroke(path) { ctx.fillStyle = main; ctx.fill(path); ctx.stroke(path); } function rrect(p2, x2, y2, w2, h2, rad) { if (p2.roundRect) p2.roundRect(x2, y2, w2, h2, rad); else p2.rect(x2, y2, w2, h2); }
     var p;
     switch (o.shape) {
       case 'balloon':
@@ -204,8 +204,8 @@
         ctx.fillStyle = light; ctx.fillRect(-r, -r * 0.3, r * 2, r * 0.6);
         ctx.restore(); ctx.stroke(p); break;
       case 'gift':
-        p = new Path2D(); p.rect(-r * 0.75, -r * 0.35, r * 1.5, r * 1.1); fillStroke(p);
-        p = new Path2D(); p.rect(-r * 0.85, -r * 0.68, r * 1.7, r * 0.36);
+        p = new Path2D(); rrect(p, -r * 0.75, -r * 0.35, r * 1.5, r * 1.1, r * 0.16); fillStroke(p);
+        p = new Path2D(); rrect(p, -r * 0.85, -r * 0.68, r * 1.7, r * 0.36, r * 0.14);
         ctx.fillStyle = dark; ctx.fill(p); ctx.stroke(p);
         ctx.fillStyle = hsl(48, 95, 58); ctx.fillRect(-r * 0.13, -r * 0.68, r * 0.26, r * 1.43); break;
       case 'apple':
@@ -228,7 +228,7 @@
         ctx.fillStyle = '#222'; ctx.fill(); break;
       case 'mushroom':
         p = new Path2D(); p.arc(0, r * 0.05, r * 0.92, Math.PI, 0); p.closePath(); fillStroke(p);
-        p = new Path2D(); p.rect(-r * 0.3, r * 0.02, r * 0.6, r * 0.72);
+        p = new Path2D(); rrect(p, -r * 0.3, r * 0.02, r * 0.6, r * 0.72, r * 0.18);
         ctx.fillStyle = '#fff3dd'; ctx.fill(p); ctx.stroke(p); break;
       case 'heart':
         p = new Path2D();
@@ -317,13 +317,13 @@
       if (cur.gone) return;
       var x = cur.x / 100 * W, y = cur.y / 100 * H, r = puzzle.size * cur.scale;
       ctx.save();
-      ctx.beginPath(); ctx.arc(x, y, r * 1.1, 0, 7);
-      ctx.fillStyle = 'rgba(255,253,247,.58)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(90,65,35,.22)'; ctx.lineWidth = 2; ctx.stroke();
+      var halo = ctx.createRadialGradient(x, y - r * 0.15, r * 0.1, x, y, r * 1.18); halo.addColorStop(0, 'rgba(255,250,235,.34)'); halo.addColorStop(0.62, 'rgba(255,250,235,.15)'); halo.addColorStop(1, 'rgba(255,250,235,0)'); ctx.beginPath(); ctx.arc(x, y, r * 1.18, 0, 7);
+      ctx.fillStyle = halo; ctx.fill(); ctx.beginPath(); ctx.ellipse(x, y + r * 0.88, r * 0.72, r * 0.2, 0, 0, 7); ctx.fillStyle = 'rgba(60,35,15,.18)'; ctx.fill();
+      // no hard sticker outline: the halo fades into the scene and a contact shadow grounds each object
       ctx.translate(x, y);
       ctx.rotate(cur.rot * Math.PI / 180);
       if (cur.flip) ctx.scale(-1, 1);
-      drawShape(ctx, cur, r, puzzle.level >= 7);
+      ctx.globalAlpha = 0.95; ctx.shadowColor = 'rgba(50,30,10,.35)'; ctx.shadowBlur = r * 0.22; ctx.shadowOffsetY = r * 0.12; drawShape(ctx, cur, r, puzzle.level >= 7);
       ctx.restore();
     });
     if (rings) {
