@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spot the Difference 2 Online — 11 Levels, 30 Scenes, Free Game</title>
-<meta name="description" content="Play Spot the Difference 2 online free: 30 scenes from market and library to space station and candy house, 11 difficulty levels from 3 big differences for toddlers to the ultra-hard Tianzhouyue special with 18 subtle changes. Tap each difference, no sign-up.">
+<title>Spot the Difference 2 Online — 10 Levels, 30 Scenes, Free Game</title>
+<meta name="description" content="Play Spot the Difference 2 online free: 30 scenes from market and library to space station and candy house, 10 difficulty levels from 3 big differences for toddlers to 14 subtle differences for adults. Tap each difference, no sign-up.">
 <link rel="canonical" href="https://play.msntyz.com/games/spot-difference-2.html">
-<meta property="og:title" content="Spot the Difference 2 Online — 11 Levels, 30 Scenes">
-<meta property="og:description" content="From toddler-easy to the ultra-hard Tianzhouyue special: 11 levels of spot-the-difference, played online.">
+<meta property="og:title" content="Spot the Difference 2 Online — 10 Levels, 30 Scenes">
+<meta property="og:description" content="From toddler-easy to adult-hard: 10 levels of spot-the-difference, played online.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://play.msntyz.com/games/spot-difference-2.html">
 <meta property="og:image" content="https://play.msntyz.com/favicon-512.png">
@@ -55,7 +55,7 @@ body.pics-in-view #lang-toggle,body.pics-in-view #site-sound-btn{transform:trans
 <main>
   <button class="btn ghost lang-toggle" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
   <h1 data-i18n="h1">Spot the Difference 2</h1>
-  <p class="lede" data-i18n="lede">Eleven difficulty levels and 30 scenes, played right here: level 1 hides 3 big changes for little kids, each level adds more, smaller and sneakier differences, and the final Tianzhouyue special (the hardest) hides 18 subtle changes. Tap each difference — on either picture — and find them all. Wrong taps count as misses!</p>
+  <p class="lede" data-i18n="lede">Ten difficulty levels and 30 scenes, played right here: level 1 hides 3 big changes for little kids, each level adds more, smaller and sneakier differences. Tap each difference — on either picture — and find them all. Wrong taps count as misses!</p>
   <div class="streak-bar" id="streak" aria-live="polite"></div>
 
   <div class="game-controls">
@@ -111,12 +111,12 @@ body.pics-in-view #lang-toggle,body.pics-in-view #site-sound-btn{transform:trans
   <a href="../printable/">play.msntyz.com/printable</a></p>
 </footer>
 <script src="js/games-common.js?v=20261220b"></script>
-<script src="js/spot2.js?v=20261220c"></script>
+<script src="js/spot2.js?v=20261220d"></script>
 <script>
 window.I18N = Games.mergeI18N({
   en: {
     h1: 'Spot the Difference 2',
-    lede: 'Eleven difficulty levels and 30 scenes, played right here: level 1 hides 3 big changes for little kids, each level adds more, smaller and sneakier differences, and the final Tianzhouyue special (the hardest) hides 18 subtle changes. Tap each difference — on either picture — and find them all. Wrong taps count as misses!',
+    lede: 'Ten difficulty levels and 30 scenes, played right here: level 1 hides 3 big changes for little kids, each level adds more, smaller and sneakier differences. Tap each difference — on either picture — and find them all. Wrong taps count as misses!',
     scene: 'Scene', level: 'Difficulty level',
     found: 'Found', misses: 'Misses', hint: '💡 Hint (counts as a miss)', next: 'Next level →',
     pic1: 'Picture 1', pic2: 'Picture 2 — what changed?',
@@ -125,7 +125,7 @@ window.I18N = Games.mergeI18N({
   },
   zh: {
     h1: '找不同2',
-    lede: '11档难度、30个场景，直接在线玩：1级藏3处大不同，幼儿能玩；每升一级，不同处更多、更小、更隐蔽；最后的田周月专供档藏18处超细微不同。点出每处不同——点哪张图都行——全部找出来。点错算一次失误！',
+    lede: '10档难度、30个场景，直接在线玩：1级藏3处大不同，幼儿能玩；每升一级，不同处更多、更小、更隐蔽。点出每处不同——点哪张图都行——全部找出来。点错算一次失误！',
     scene: '场景', level: '难度等级',
     found: '已找到', misses: '失误', hint: '💡 提示（算一次失误）', next: '下一级 →',
     pic1: '图一', pic2: '图二 — 哪里变了？',
@@ -133,7 +133,7 @@ window.I18N = Games.mergeI18N({
     'share-text': '我找出了找不同2（{level}）全部 {n} 处不同，用时 {time}！在线玩：'
   }
 });
-/* ?lang=zh / ?lang=en deep links (e.g. the Tianzhouyue special) */
+/* ?lang=zh / ?lang=en deep links */
 try {
   var qLang = new URLSearchParams(location.search).get('lang');
   if (qLang === 'zh' || qLang === 'en') localStorage.setItem('play-lang', qLang);
@@ -150,11 +150,11 @@ try {
       'Level 6 — 8 differences', 'Level 7 — 9 sneaky differences',
       'Level 8 — 10 sneaky differences', 'Level 9 — 12 subtle differences',
       'Level 10 — 14 subtle differences (adults)',
-      '🔥 Tianzhouyue special — 18 ultra-subtle differences'],
+      ],
     zh: ['1级 — 3处大不同（幼儿）', '2级 — 4处不同', '3级 — 5处不同', '4级 — 6处不同',
       '5级 — 7处不同', '6级 — 8处不同', '7级 — 9处隐蔽不同', '8级 — 10处隐蔽不同',
       '9级 — 12处细微不同', '10级 — 14处细微不同（成人）',
-      '🔥 田周月专供 — 18处超细微不同']
+      ]
   };
   var TYPE_TEXT = {
     en: { gone: 'vanished', swap: 'turned into something else', color: 'changed colour',
@@ -178,8 +178,8 @@ try {
 
   function lang() { return pageLang() === 'zh' ? 'zh' : 'en'; }
   function levelShort(lv) {
-    return lv === 11 ? (lang() === 'zh' ? '田周月专供' : 'Tianzhouyue special')
-      : (lang() === 'zh' ? lv + '级' : 'Level ' + lv);
+    return (lang() === 'zh' ? lv + '级' : 'Level ' + lv);
+      
   }
   function zone(o) {
     var col = o.x < 36 ? 0 : (o.x > 64 ? 2 : 1);
@@ -225,7 +225,7 @@ try {
     ssel.value = Spot2.SCENES[scur] ? scur : 'market';
     var lsel = $('level'), lcur = lsel.value || '5';
     lsel.innerHTML = '';
-    for (var lv = 1; lv <= 11; lv++) {
+    for (var lv = 1; lv <= 10; lv++) {
       var o2 = document.createElement('option');
       o2.value = lv; o2.textContent = LEVEL_LABELS[lang()][lv - 1];
       lsel.appendChild(o2);
@@ -330,7 +330,7 @@ try {
     if (isDaily) Games.recordDaily('spot2');
     $('winText').textContent = Games.fill(t('win-time'), { time: Games.fmtTime(sec) }) +
       (best.isNew ? t('new-best') : '');
-    $('nextBtn').hidden = puzzle.level >= 11;
+    $('nextBtn').hidden = puzzle.level >= 10;
     $('winBox').hidden = false;
     $('winBox').dataset.share = Games.fill(t('share-text'), {
       level: levelShort(puzzle.level), time: Games.fmtTime(sec), n: puzzle.diffs.length
@@ -406,7 +406,7 @@ try {
   $('newBtn').addEventListener('click', newFree);
   $('againBtn').addEventListener('click', newFree);
   $('nextBtn').addEventListener('click', function () {
-    if (puzzle.level < 11) { $('level').value = String(puzzle.level + 1); newFree(); }
+    if (puzzle.level < 10) { $('level').value = String(puzzle.level + 1); newFree(); }
   });
   $('scene').addEventListener('change', scenePicked);
   $('scene').addEventListener('input', scenePicked);
@@ -438,14 +438,14 @@ try {
   $('level').value = '3';
   try {
     var savedLv = parseInt(localStorage.getItem('spot2-level'), 10);
-    if (savedLv >= 1 && savedLv <= 11) $('level').value = String(Math.min(savedLv, 6)); /* don't greet kids with ultra-hard */
+    if (savedLv >= 1 && savedlv <= 10) $('level').value = String(Math.min(savedLv, 6)); /* don't greet kids with ultra-hard */
     var savedScene = localStorage.getItem('spot2-scene');
     var _now = new Date(); if (_now.getMonth() === 11 && _now.getDate() <= 26 && localStorage.getItem('spot2-season') !== 'christmas') { $('scene').value = 'christmas'; localStorage.setItem('spot2-season', 'christmas'); localStorage.setItem('spot2-scene', 'christmas'); } else if (savedScene && Spot2.SCENES[savedScene]) $('scene').value = savedScene;
   } catch (e) {}
   try {
     var q = new URLSearchParams(location.search);
     var qlv = parseInt(q.get('level'), 10);
-    if (qlv >= 1 && qlv <= 11) $('level').value = String(qlv);
+    if (qlv >= 1 && qlv <= 10) $('level').value = String(qlv);
     if (q.get('scene') && Spot2.SCENES[q.get('scene')]) $('scene').value = q.get('scene');
   } catch (e) {}
   newFree();

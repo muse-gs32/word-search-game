@@ -3,10 +3,10 @@ const fs = require('fs');
 const path = require('path');
 const Spot2 = require('../games/js/spot2.js');
 
-// 30 scenes, 11 levels with the promised difference counts
+// 30 scenes, 10 levels with the promised difference counts
 assert.strictEqual(Object.keys(Spot2.SCENES).length, 30, '30 scenes');
-const counts = [null, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 18];
-for (let lv = 1; lv <= 11; lv++) {
+const counts = [null, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14];
+for (let lv = 1; lv <= 10; lv++) {
   assert.strictEqual(Spot2.LEVELS[lv].diffs, counts[lv], `level ${lv} diff count`);
   for (const scene of Object.keys(Spot2.SCENES)) {
     for (const seed of [1, 42, 987654]) {
