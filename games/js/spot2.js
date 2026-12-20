@@ -1,5 +1,5 @@
-/* Spot the Difference 2 (online game) — 11 difficulty levels.
-   Level 1-10 plus the ultra-hard "Tianzhouyue special" level.
+/* Spot the Difference 2 (online game) — 10 difficulty levels.
+   Level 1-10, from toddler-easy to adult-hard.
    Base scenes are AI illustrations; every difference is a code-drawn
    sticker object whose parameters change in a recorded, verifiable way. */
 (function () {
@@ -17,8 +17,6 @@
     { diffs: 10, objects: 22, size: 36, types: ['nearcolor', 'dots', 'stripes', 'microSize'] },
     { diffs: 12, objects: 24, size: 34, types: ['nearcolor', 'dots', 'stripes', 'microRotate', 'shift'] },
     { diffs: 14, objects: 26, size: 32, types: ['nearcolor', 'microSize', 'dots', 'stripes', 'shift', 'flip'] },
-    // 田周月专供: dense scene, 18 subtle differences, nothing vanishes or swaps.
-    { diffs: 18, objects: 30, size: 30, types: ['nearcolor', 'microSize', 'dots', 'stripes', 'shift', 'microRotate'] }
   ];
 
   // 30 scenes. img + [emoji, English name, Chinese name]

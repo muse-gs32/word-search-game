@@ -65,7 +65,7 @@
     'Daily Sudoku': '每日数独', 'Maze Challenge': '迷宫闯关',
     'Spot the Difference': '找不同', 'Color by Sums': '按算式涂色',
     'Word Scramble': '单词乱序闯关',
-    'Spot the Difference 2 · 11 levels · 30 scenes': '找不同2 · 11档难度 · 30场景',
+    'Spot the Difference 2 · 10 levels · 30 scenes': '找不同2 · 10档难度 · 30场景',
     'Cozy Memories': '温馨回忆'
   };
 

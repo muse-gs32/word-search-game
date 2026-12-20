@@ -161,7 +161,7 @@ h1,h2{{font-family:Georgia,'Times New Roman',serif}}
 <a href="games/spot-difference.html">Spot the Difference</a>
 <a href="games/color-by-number.html">Color by Sums</a>
 <a href="games/word-scramble.html">Word Scramble</a>
-<a href="games/spot-difference-2.html">Spot the Difference 2 · 11 levels · 30 scenes</a>
+<a href="games/spot-difference-2.html">Spot the Difference 2 · 10 levels · 30 scenes</a>
 </nav>
 </section>
 </main>
