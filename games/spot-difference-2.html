@@ -111,7 +111,7 @@ body.pics-in-view #lang-toggle,body.pics-in-view #site-sound-btn{transform:trans
   <a href="../printable/">play.msntyz.com/printable</a></p>
 </footer>
 <script src="js/games-common.js?v=20261220b"></script>
-<script src="js/spot2.js?v=20261220b"></script>
+<script src="js/spot2.js?v=20261220c"></script>
 <script>
 window.I18N = Games.mergeI18N({
   en: {
@@ -351,7 +351,7 @@ try {
     var x = (e.clientX - rect.left) / rect.width * 100;
     var y = (e.clientY - rect.top) / rect.height * 100;
     /* hit radius ~1.6 object radii, in canvas px (1000x750) */
-    var radius = puzzle.size * 1.6;
+    var radius = puzzle.size * 1.9; // smaller blended objects, keep taps forgiving
     var hit = null, bestDist = Infinity, refound = false;
     puzzle.diffs.forEach(function (d) {
       if (found[d.index]) {
