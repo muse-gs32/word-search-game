@@ -438,7 +438,7 @@ try {
   $('level').value = '3';
   try {
     var savedLv = parseInt(localStorage.getItem('spot2-level'), 10);
-    if (savedLv >= 1 && savedlv <= 10) $('level').value = String(Math.min(savedLv, 6)); /* don't greet kids with ultra-hard */
+    if (savedLv >= 1 && savedLv <= 10) $('level').value = String(Math.min(savedLv, 6)); /* don't greet kids with ultra-hard */
     var savedScene = localStorage.getItem('spot2-scene');
     var _now = new Date(); if (_now.getMonth() === 11 && _now.getDate() <= 26 && localStorage.getItem('spot2-season') !== 'christmas') { $('scene').value = 'christmas'; localStorage.setItem('spot2-season', 'christmas'); localStorage.setItem('spot2-scene', 'christmas'); } else if (savedScene && Spot2.SCENES[savedScene]) $('scene').value = savedScene;
   } catch (e) {}
