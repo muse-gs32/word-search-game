@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Blockbound Heroes</title>
+<title>Blockbound Heroes / 方块远征队</title>
 <meta name="description" content="Tap matching blocks to unleash skills — longer chains hit harder. 点同色方块释放技能，连得越多越强。">
-<meta property="og:title" content="Blockbound Heroes">
+<meta property="og:title" content="Blockbound Heroes / 方块远征队">
 <meta property="og:description" content="Tap matching blocks to unleash skills — longer chains hit harder. 点同色方块释放技能，连得越多越强。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="og.png">
@@ -79,6 +79,10 @@ h1.title{margin:0;font-size:clamp(26px,6.2vw,58px);letter-spacing:.02em;color:#f
 #hud{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:.7vw;padding:1vh 1.2vw;pointer-events:none}
 #hud>*{pointer-events:auto}
 .hudPill{background:rgba(43,33,24,.72);color:#fff;border-radius:999px;padding:.32em .9em;font-weight:900;font-size:clamp(12px,2vw,17px)}
+#hud{flex-wrap:wrap}
+.dailyBadge{display:inline-block;background:var(--gold);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:.35em 1em;font-weight:1000;box-shadow:0 3px 0 var(--ink)}
+#dailyBadgeTeam{display:none;margin:4px auto 10px;text-align:center;width:fit-content}
+#hudDaily{display:none;background:var(--gold);color:var(--ink);border:2px solid var(--ink);white-space:nowrap}
 #hud .spacer{flex:1}
 .hudBtn{padding:.35em .8em;border-radius:999px;font-size:clamp(12px,2vw,16px)}
 #bossBarWrap{position:absolute;top:8.5vh;left:50%;transform:translateX(-50%);width:min(62%,640px);z-index:29;display:none;text-align:center}
@@ -125,6 +129,11 @@ h1.title{margin:0;font-size:clamp(26px,6.2vw,58px);letter-spacing:.02em;color:#f
 .block.noimg .bFallback{display:block}
 .block .bName{font-weight:1000;font-size:12px;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.55);text-align:center;line-height:1.15;pointer-events:none;white-space:nowrap}
 .block.chain3{animation:chainGlow .55s ease-in-out infinite alternate}
+.block.chroma{background:linear-gradient(120deg,#ff5f6d,#ffc371,#7bf1a8,#3da9fc,#b388ff)!important;animation:chromaHue 1.1s linear infinite}
+@keyframes chromaHue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+.unit.shieldedUnit .shieldBar{height:8px;top:-24px;border:2px solid #2b2118;background:rgba(0,0,0,.45)}
+.unit.shieldedUnit .shieldBar>div{background:linear-gradient(90deg,#3da9fc,#7ee8fa)}
+.unit.shieldedUnit .uName{top:-42px}
 @keyframes chainGlow{from{box-shadow:0 0 4px 2px rgba(255,197,61,.5),0 4px 0 rgba(0,0,0,.55)}to{box-shadow:0 0 20px 7px rgba(255,197,61,.95),0 4px 0 rgba(0,0,0,.55);transform:scale(1.045)}}
 .block.tutGlow{outline:5px solid #fff;animation:chainGlow .45s ease-in-out infinite alternate}
 .block .finger{position:absolute;top:-4px;right:2px;font-size:clamp(20px,3.4vw,32px);animation:fingerTap .6s ease-in-out infinite;pointer-events:none}
@@ -171,9 +180,9 @@ h1.title{margin:0;font-size:clamp(26px,6.2vw,58px);letter-spacing:.02em;color:#f
  #units .unit.hero:nth-child(3){margin-left:-30px}
 }
 @media (max-height:480px){.teamPreview img{max-height:24vh}h1.title{font-size:clamp(22px,7vh,40px)}}
-button{min-height:44px!important}</style>
+</style>
 </head>
-<body><a href="../" style="position:fixed;left:10px;top:10px;z-index:9999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">← Games Hall</a>
+<body>
 <div id="app">
   <!-- HOME -->
   <section id="home" class="screen on">
@@ -192,9 +201,9 @@ button{min-height:44px!important}</style>
         <button id="stageBtn" data-i18n="stages">🗺 关卡</button>
         <button id="teamBtn" data-i18n="team">👥 阵容</button>
         <button id="endlessBtn" data-i18n="endless">♾ 无尽</button>
-        <button id="howBtn" data-i18n="how">❓ 怎么玩</button>
+        <button id="howBtn" data-i18n="how">❓ 怎么玩</button><button id="shopBtn">🪙 远征商店</button><button id="dailyBtn">📅 每日一战</button>
       </div>
-      <div class="aiNote" data-i18n="aiShort">美术由 AI 生成 · AI-generated art</div>
+      <div id="coinBar" style="font-weight:900"></div><div class="aiNote" data-i18n="aiShort">美术由 AI 生成 · AI-generated art</div>
     </div>
   </section>
 
@@ -210,11 +219,13 @@ button{min-height:44px!important}</style>
     <div class="backRow"><button class="backHome" data-i18n="back">← 返回</button><h2 data-i18n="chooseTeam">选 3 名英雄排位</h2>
       <button id="teamStartBtn" class="primaryBtn" data-i18n="startBattle">▶ 开始战斗</button></div>
     <p class="hint" data-i18n="teamHint">点英雄加入队伍；前排先挨打，后排更安全（但敌方刺客会切后排）。用 ←→ 调整站位。</p>
+    <p id="dailyBadgeTeam" class="dailyBadge"></p>
     <div id="assistRow"></div>
     <div class="slots" id="slots"></div>
     <div class="heroGrid" id="heroGrid"></div>
   </section>
 
+  <section id="shop" class="screen panelScreen"><div class="backRow"><button class="backHome" data-i18n="back">← 返回</button><h2 id="shopTitleEl">🪙 远征商店</h2></div><p class="hint" id="shopHintEl">远征币只买新选择：遗物入池 / 新阵型 / 皮肤 / 无尽词缀，不卖攻击倍率。</p><div id="shopList"></div></section>
   <!-- BATTLE -->
   <section id="battle" class="screen">
     <div id="field">
@@ -222,6 +233,7 @@ button{min-height:44px!important}</style>
       <div id="tint"></div><div id="weather"></div>
       <div id="hud">
         <span class="hudPill" id="hudStage">Stage 1</span>
+        <span class="hudPill" id="hudDaily"></span>
         <span class="hudPill" id="hudWave">Wave 1/3</span>
         <span class="hudPill" id="hudTime">0:00</span>
         <span class="spacer"></span>
@@ -285,7 +297,7 @@ const STAGES=[
  {n:8, comp:{normal:6,archer:4,heavy:2,assassin:2},hp:920,atk:54,bg:'img/bg2.jpg',tint:'#cfe8ff',weather:'snow',normalImg:'boar'},
  {n:9, comp:{normal:6,archer:3,heavy:2,assassin:2,shaman:1},hp:980,atk:60,bg:'img/bg3.jpg',tint:'#141c4d',normalImg:'skeleton'},
  {n:10,comp:{normal:6,archer:4,heavy:3,assassin:2,shaman:1},hp:950,atk:64,bg:'img/bg2.jpg',tint:'#8a2b12',normalImg:'boar'},
- {n:11,comp:{},hp:950,atk:64,bg:'img/bg2.jpg',tint:'#7a1d08',normalImg:'skeleton',boss:true}
+ {n:11,comp:{},hp:0,atk:0,bg:'img/bg2.jpg',tint:'#7a1d08',normalImg:'skeleton',boss:true}
 ];
 /* Boss tuning: HP/ATK/enrage unchanged. Punish spending every block as a 1-chain:
    slam 160->300, charge-shield blast 200->650, and an uninterrupted blast melts
@@ -296,11 +308,11 @@ const BOSS={hp:26000,atk:65,spd:1.6,slamEvery:18,slamDmg:300,blastDmg:650,summon
 function queueUnits(q){return q.reduce((s,b)=>s+b.chain,0);}
 /* add one generated block: merges into last block if same hero & chain<3 (cap).
    Returns 'merged'|'added'|'discarded' (queue full = 8 cells). */
-function addBlockToQueue(q,hero){
+function addBlockToQueue(q,hero,chroma){
   const last=q[q.length-1];
   if(queueUnits(q)>=QUEUE_CELLS)return 'discarded';
-  if(last&&last.hero===hero&&last.chain<3){last.chain++;return 'merged';}
-  q.push({hero:hero,chain:1});return 'added';
+  if(last&&last.hero===hero&&last.chain<3){last.chain++;if(chroma)last.chroma=true;return 'merged';}
+  q.push({hero:hero,chain:1,chroma:!!chroma});return 'added';
 }
 /* pity: hero missing 7 straight generations is forced; after 4 straight of same hero, force a change */
 function pickNextHero(team,genState,rng){
@@ -324,6 +336,7 @@ function mergeAdjacent(q){
   while(changed){changed=false;
     for(let i=0;i<q.length-1;i++){
       if(q[i].hero===q[i+1].hero&&q[i].chain<3){
+        if(q[i+1].chroma)q[i].chroma=true;
         const total=q[i].chain+q[i+1].chain;
         q[i].chain=Math.min(3,total);
         if(total>3)q[i+1].chain=total-3;else q.splice(i+1,1);
@@ -379,23 +392,30 @@ const STR={
   bossSummon:'Boss 召唤了小怪！',bossEnrage:'🔥 Boss 狂暴了！',bossInterrupted:'💥 打断成功！Boss 眩晕！',
   endlessOver:w=>'无尽模式结束 · 到达第 '+w+' 波',newRecord:'🏆 新纪录！',
   upgradeTitle:'⭐ 选择强化',upSpeed:'方块生成加速',upSpeedD:'生成间隔 -0.2 秒',upChain:'3 消强化',upChainD:'3 消技能伤害/治疗 +25%',
-  upHealShield:'治疗带盾',upHealShieldD:'牧师技能额外给全队护盾',upAtk:'全队攻击 +15%',upAtkD:'普攻与技能都变强',upHeal:'全队回复 40%',upHealD:'立刻治疗并复活？不，只治疗存活者',
+  upHealShield:'治疗带盾',upHealShieldD:'任何治疗给被治疗者加8%护盾（按其最大生命计）',upAtk:'全队攻击 +15%',upAtkD:'普攻与技能都变强',upHeal:'全队回复 40%',upHealD:'立刻治疗并复活？不，只治疗存活者',
   paused:'⏸ 已暂停',resume:'▶ 继续',quitBattle:'🏠 放弃本局',
-  howTitle:'❓ 怎么玩',howBody:'<p>小队自动战斗，你只点底部方块。</p><p>🟧 点方块 = 对应英雄放技能<br>🟧🟧 相邻同色自动合并，2 消约 3.4 倍<br>🟧🟧🟧 3 消封顶约 6.5 倍，带质变效果；点掉中间块，两边同色也会合并</p><p>方块每 1.5 秒生成 1 块，队列 8 格，满了新块会被丢弃——别囤太久！</p><p>6 名英雄选 3 名排前/中/后排，打通 10 关 + Boss，解锁无尽模式。无抽卡、无体力、无付费墙。</p>',
+  howTitle:'❓ 怎么玩',howBody:'<p>小队自动战斗，你只点底部方块。</p><p>🟧 点方块 = 对应英雄放技能<br>🟧🟧 相邻同色自动合并，2 消约 3.4 倍<br>🟧🟧🟧 3 消封顶约 6.5 倍，带质变效果；点掉中间块，两边同色也会合并</p><p>方块每 1.5 秒生成 1 块，队列 8 格，满了新块会被丢弃——别囤太久！</p><p>6 名英雄选 3 名排前/中/后排，打通 10 关 + Boss，解锁无尽模式。无抽卡、无体力、无付费墙。</p><p>🪙 <b>远征币与商店：</b>通关、无尽波次、每日一战得远征币；商店只买新选择——遗物入池、新阵型（三角阵/一字阵）、皮肤、无尽词缀，不卖攻击倍率。购买词缀不会自动装备，可随时切回默认阵型/无皮肤/无词缀。</p><p>🎁 <b>战前遗物：</b>每局开打前三选一，如溢疗护盾（溢疗转盾：已有护盾计入最大生命50%上限，溢疗本身最多补到50%；牧师3消额外盾可超上限）、首击必暴（首个伤害命中必暴，多段技能只翻倍首个命中、全队血量-10%）、棱镜方块（开局队列多3块）。</p><p>📅 <b>每日一战：</b>每天一关（不超过已解锁进度），胜利 +40🪙，不推进通关进度。</p><p>♾ <b>无尽词缀（奖励翻倍）：</b>🛡️敌人带盾——盾条在血条上方，盾先吸收伤害，打碎盾才掉血（Boss不带盾）；🌈方块变色——彩虹方块随机出现，点击释放技能的同时治疗最低血队友（连锁越高治疗越多）。</p>',
   aboutTitle:'ⓘ 关于',aboutBody:'<p><b>方块远征队 / Blockbound Heroes</b></p><p>🤖 <b>AI 披露：</b>本游戏的角色与背景美术由 AI 图像生成工具制作，音效与音乐由 WebAudio 程序合成，代码由 AI 辅助编写。所有角色均为原创设计。</p><p>免费游玩，可自愿支持。存档保存在本机浏览器（localStorage），无账号、无追踪。</p>',
   close:'关闭',soundHint:'🔊 声音默认开启，点右上角喇叭可关闭',endlessLocked:'通关 Boss 后解锁无尽模式',
   heroNames:{knight:'铁壁骑士',berserker:'狂战士',archer:'神射手',mage:'元素法师',priest:'牧师',assassin:'刺客'},
-  heroRoles:{knight:'坦克 · 护盾嘲讽',berserker:'爆发 · 斩杀',archer:'持续 · 连射暴击',mage:'群伤 · 减速眩晕',priest:'治疗 · 净化',assassin:'切后排 · 必暴'},
+  heroRoles:{knight:'坦克 · 护盾嘲讽',berserker:'爆发 · 斩杀',archer:'持续 · 连射暴击',mage:'群伤 · 减速眩晕',priest:'治疗 · 群疗',assassin:'切后排 · 必暴'},
   heroSkills:{knight:'技能：打击前排 70/240/455%，给自己护盾；3 消全队大护盾+嘲讽 3 秒。被动减伤 20%。',
    berserker:'技能：单体 140/470/910%；3 消对残血（<30%）+50%。半血以下攻击 +25%。',
    archer:'技能：总 140/470/910% 分 3/5/8 箭随机目标；3 消减速 30%。普攻 15% 暴击×2。',
    mage:'技能：全体 85/290/560%；2 消减速，3 消眩晕 1.2 秒。普攻溅射 35%。',
-   priest:'技能：治疗最低血队友 70/235%，3 消全队各 170%+净化。普攻奶最低血 12。',
-   assassin:'技能：切后排单体 155/530/1950%；3 消打最低血目标必暴击。'},
+   priest:'技能：治疗最低血队友 70/235%，3 消全队各治疗170%，全队各+8%最大生命护盾。普攻奶最低血 12。',
+   assassin:'技能：切后排单体 155/530/975%；3 消打最低血目标必暴击。'},
   enemyNames:{normal:'小怪',archer:'弓手',heavy:'重甲',assassin:'刺客',shaman:'萨满',boss:'熔甲巨魔王'},
-  hp:'生命',atk:'攻击',spd:'攻击间隔',perSec:'秒/次',recommended:'推荐阵容提示：带治疗 + 群伤会稳很多。'},
+  hp:'生命',atk:'攻击',spd:'攻速',perSec:'/秒',recommended:'推荐阵容提示：带治疗 + 群伤会稳很多。',
+  shopBtn:'🪙 远征商店',shopTitle:'🪙 远征商店',shopHint:'远征币只买新选择：遗物入池 / 新阵型 / 皮肤 / 无尽词缀，不卖攻击倍率。购买词缀不会自动装备，需手动装备；可随时切回默认阵型/无皮肤/无词缀。',
+  coinLabel:'🪙 远征币 ',dailyBtn:(n,done)=>done?'📅 每日一战 · 第 '+n+' 关 · ✅ 今日已完成':'📅 每日一战 · 第 '+n+' 关 · +40🪙',
+  dailyBadge:'📅每日一战 +40🪙 不推进进度',dailyDoneMsg:'今日每日一战已完成，明天再来',dailyWinNote:'📅 每日完成 · 不推进进度/不写星级',dailyWinNoteCleared:'📅 每日完成 · 不推进进度（本关已通关，星级照常记录）',dailyNoNextNote:'每日一战不推进进度、不解锁下一关，所以这里没有「下一关」按钮；想推进请从主页/关卡正常挑战本关。',dailyBossNote:'每日一战不推进进度、不解锁无尽模式，所以这里没有无尽入口；想解锁请从主页/关卡正常挑战 Boss。',relicTitle:'战前遗物三选一',relicBack:'↩ 返回阵容 / 取消',stageLocked:s=>'🔒 第 '+s+' 关未解锁，先通关前一关',dailyOnly:s=>'📅 每日一战只能进入每日关卡（第 '+s+' 关）',inPool:'已入池',equip:'装备',equipped:'使用中',
+  insufficient:'远征币不足，通关/无尽/每日一战可获得',earnCoins:n=>'🪙 +'+n+' 远征币',
+  affixShielded:'🛡️ 词缀：敌人带盾（盾先吸收伤害，Boss不带盾）· 奖励翻倍',affixChroma:'🌈 词缀：彩虹方块（点击治疗最低血队友）· 奖励翻倍',
+  phoenixBanner:'🔥 不死鸟羽复活！',firstCritBanner:'🗡️ 首击必暴！',chromaHeal:'🌈 彩虹方块治疗！',
+  defaultLine:'➖ 阵型：默认一字排（前/中/后）',defaultSkin:'🚫 皮肤：无皮肤',defaultAffix:'🚫 无尽词缀：无词缀'},
  en:{tagline:'Tap matching blocks to unleash skills — longer chains hit harder.',stages:'🗺 Stages',team:'👥 Team',endless:'♾ Endless',how:'❓ How to Play',
-  aiShort:'AI-generated art',back:'← Back',chooseStage:'Choose a Stage',
+  aiShort:'AI-generated art · 美术由 AI 生成',back:'← Back',chooseStage:'Choose a Stage',
   stageHint:'Full heal between stages, unlimited retries. Clear stages to unlock heroes & features.',chooseTeam:'Pick 3 Heroes & Positions',startBattle:'▶ Start Battle',
   teamHint:'Tap a hero to add them. Front row takes hits first; back row is safer (but enemy assassins dive the back). Use ←→ to reorder.',
   retreat:'Retreat',blocks:'BLOCKS',start:'▶ Start',continueStage:s=>'▶ Continue · Stage '+s,
@@ -420,36 +440,89 @@ const STR={
   bossSummon:'The Boss summoned minions!',bossEnrage:'🔥 The Boss is enraged!',bossInterrupted:'💥 Interrupted! Boss stunned!',
   endlessOver:w=>'Endless run over · reached Wave '+w,newRecord:'🏆 New record!',
   upgradeTitle:'⭐ Choose an Upgrade',upSpeed:'Faster Blocks',upSpeedD:'Block interval −0.2s',upChain:'3-Chain Power',upChainD:'3-chain skills +25%',
-  upHealShield:'Heals Grant Shields',upHealShieldD:'Priest skills also shield the party',upAtk:'Party ATK +15%',upAtkD:'Basics and skills hit harder',upHeal:'Heal Party 40%',upHealD:'Heal all living heroes now',
+  upHealShield:'Heals Grant Shields',upHealShieldD:'Any heal grants the healed hero an 8% shield (of their max HP)',upAtk:'Party ATK +15%',upAtkD:'Basics and skills hit harder',upHeal:'Heal Party 40%',upHealD:'Heal all living heroes now',
   paused:'⏸ Paused',resume:'▶ Resume',quitBattle:'🏠 Quit Battle',
-  howTitle:'❓ How to Play',howBody:'<p>Your party fights automatically — you tap the blocks below.</p><p>🟧 Tap a block = that hero uses a skill<br>🟧🟧 Adjacent matching blocks merge; 2-chain ≈ 3.4×<br>🟧🟧🟧 3-chain caps at ~6.5× with bonus effects; tapping a middle block merges matching neighbours</p><p>A new block arrives every 1.5s. The queue holds 8 cells; overflow blocks are discarded — do not hoard forever!</p><p>Pick 3 of 6 heroes, set front/mid/back, clear 10 stages + the Boss, then Endless. No gacha, no stamina, no paywall.</p>',
-  aboutTitle:'ⓘ About',aboutBody:'<p><b>Blockbound Heroes</b></p><p>🤖 <b>AI disclosure:</b> Character and background art in this game was made with AI image-generation tools; sound effects and music are synthesized with WebAudio; code was written with AI assistance. All characters are original designs.</p><p>Free to play, support if you like. Saves live in your browser (localStorage). No account, no tracking.</p>',
+  howTitle:'❓ How to Play',howBody:'<p>Your party fights automatically — you tap the blocks below.</p><p>🟧 Tap a block = that hero uses a skill<br>🟧🟧 Adjacent matching blocks merge; 2-chain ≈ 3.4×<br>🟧🟧🟧 3-chain caps at ~6.5× with bonus effects; tapping a middle block merges matching neighbours</p><p>A new block arrives every 1.5s. The queue holds 8 cells; overflow blocks are discarded — do not hoard forever!</p><p>Pick 3 of 6 heroes, set front/mid/back, clear 10 stages + the Boss, then Endless. No gacha, no stamina, no paywall.</p><p>🪙 <b>Expedition Coins &amp; Shop:</b> earn coins from clearing stages, Endless waves, and the Daily Battle. The shop sells new choices only — relics for the pool, formations (Triangle/Column), skins, Endless affixes — never ATK multipliers. Buying an affix does not auto-equip it, and you can always switch back to the default formation / no skin / no affix.</p><p>🎁 <b>Pre-battle relics:</b> pick 1 of 3 before each battle, e.g. Overheal Shield (overheal becomes shield: existing shield counts toward the 50%-of-max-HP cap and overheal itself only tops shield up to 50%; the Priest 3-chain bonus shield can exceed the cap), First-Strike Crit (first damaging hit crits — multi-hit skills double only the first hit — party HP −10%), Prism Block (+3 opening blocks).</p><p>📅 <b>Daily Battle:</b> one stage per day (never beyond your unlocked progress); victory pays +40🪙 and does not advance stage progress.</p><p>♾ <b>Endless affixes (double rewards):</b> 🛡️ Shielded enemies — a shield bar above their HP absorbs damage first; break it before HP drops (Bosses are not shielded). 🌈 Chroma blocks — rainbow blocks appear at random; tapping one casts the skill and heals your lowest-HP ally (bigger chain, bigger heal).</p>',
+  aboutTitle:'ⓘ About',aboutBody:'<p><b>Blockbound Heroes / 方块远征队</b></p><p>🤖 <b>AI disclosure:</b> Character and background art in this game was made with AI image-generation tools; sound effects and music are synthesized with WebAudio; code was written with AI assistance. All characters are original designs.</p><p>Free to play, support if you like. Saves live in your browser (localStorage). No account, no tracking.</p>',
   close:'Close',soundHint:'🔊 Sound is on by default — tap the speaker (top right) to mute',endlessLocked:'Clear the Boss to unlock Endless',
   heroNames:{knight:'Ironwall Knight',berserker:'Berserker',archer:'Sharpshooter',mage:'Elemental Mage',priest:'Priest',assassin:'Assassin'},
-  heroRoles:{knight:'Tank · Shield & Taunt',berserker:'Burst · Execute',archer:'Sustained · Crit Arrows',mage:'AoE · Slow & Stun',priest:'Healer · Cleanse',assassin:'Backline · Guaranteed Crit'},
+  heroRoles:{knight:'Tank · Shield & Taunt',berserker:'Burst · Execute',archer:'Sustained · Crit Arrows',mage:'AoE · Slow & Stun',priest:'Healer · Party Heal',assassin:'Backline · Guaranteed Crit'},
   heroSkills:{knight:'Skill: hit front enemy 70/240/455% + self shield; 3-chain big party shield + taunt 3s. Passive −20% damage taken.',
    berserker:'Skill: single target 140/470/910%; 3-chain +50% vs targets below 30% HP. +25% ATK below half HP.',
    archer:'Skill: 140/470/910% total split into 3/5/8 arrows at random targets; 3-chain slows 30%. Basics crit 15% ×2.',
    mage:'Skill: all enemies 85/290/560%; 2-chain slows, 3-chain stuns 1.2s. Basics splash 35%.',
-   priest:'Skill: heal lowest-HP ally 70/235%; 3-chain heals all 170% + cleanse. Basics heal lowest ally for 12.',
-   assassin:'Skill: dive the back row for 155/530/1950%; 3-chain targets lowest HP and always crits.'},
+   priest:'Skill: heal lowest-HP ally 70/235%; 3-chain heals all allies for 170% and grants each ally a shield equal to 8% of their max HP. Basics heal lowest ally for 12.',
+   assassin:'Skill: dive the back row for 155/530/975%; 3-chain targets lowest HP and always crits.'},
   enemyNames:{normal:'Minion',archer:'Archer',heavy:'Heavy Armor',assassin:'Assassin',shaman:'Shaman',boss:'Molten Troll King'},
-  hp:'HP',atk:'ATK',spd:'Speed',perSec:'s',recommended:'Tip: a healer + AoE makes this much safer.'}
+  hp:'HP',atk:'ATK',spd:'Speed',perSec:'s',recommended:'Tip: a healer + AoE makes this much safer.',
+  shopBtn:'🪙 Expedition Shop',shopTitle:'🪙 Expedition Shop',shopHint:'Expedition Coins buy new choices only: relics for the pool / formations / skins / Endless affixes — never ATK multipliers. Buying an affix does not auto-equip it; equip it manually. You can always switch back to the default formation / no skin / no affix.',
+  coinLabel:'🪙 Expedition Coins ',dailyBtn:(n,done)=>done?'📅 Daily Battle · Stage '+n+' · ✅ Done today':'📅 Daily Battle · Stage '+n+' · +40🪙',
+  dailyBadge:'📅 Daily Battle +40🪙 · No progress',dailyDoneMsg:'Daily Battle already done today — come back tomorrow',dailyWinNote:'📅 Daily complete · No progress / no stars recorded',dailyWinNoteCleared:'📅 Daily complete · No progress (stage already cleared, stars recorded as usual)',dailyNoNextNote:'Daily Battle does not advance progress or unlock the next stage, so there is no “Next Stage” button here. To progress, play this stage normally from Home/Stages.',dailyBossNote:'Daily Battle does not advance progress or unlock Endless, so there is no Endless entry here. To unlock it, fight the Boss normally from Home/Stages.',relicTitle:'Pick 1 of 3 Relics',relicBack:'↩ Back to Team / Cancel',stageLocked:s=>'🔒 Stage '+s+' is locked — clear the previous stage first',dailyOnly:s=>'📅 Daily Battle only enters the daily stage (Stage '+s+')',inPool:'In pool',equip:'Equip',equipped:'Equipped',
+  insufficient:'Not enough Expedition Coins — clear stages, Endless, or the Daily Battle',earnCoins:n=>'🪙 +'+n+' Expedition Coins',
+  affixShielded:'🛡️ Affix: Shielded enemies (shield absorbs first; Bosses are not shielded) · double rewards',affixChroma:'🌈 Affix: Rainbow blocks (tap to heal your lowest-HP ally) · double rewards',
+  phoenixBanner:'🔥 Phoenix Feather revival!',firstCritBanner:'🗡️ First-strike crit!',chromaHeal:'🌈 Rainbow block heal!',
+  defaultLine:'➖ Formation: Default line (front/mid/back)',defaultSkin:'🚫 Skin: None',defaultAffix:'🚫 Endless affix: None'}
 };
-let LANG='en';
+let LANG='zh';
 function t(k){const v=STR[LANG][k];return v!==undefined?v:k;}
 
 /* ===== Save ===== */
 const SAVE_KEY='blockbound_save_v1';
 let save={lang:'zh',sound:true,soundSet:false,cleared:0,team:['knight','archer','mage'],stars:{},
-  fails:{},assist:false,assistUnlocked:false,endlessBest:0,speed2:false,seenHow:false};
-try{const raw=localStorage.getItem(SAVE_KEY);if(raw)save=Object.assign(save,JSON.parse(raw));}catch(e){}
+  fails:{},assist:false,assistUnlocked:false,endlessBest:0,speed2:false,seenHow:false,coins:0,owned:{relics:[],formations:[],skins:[],affixes:[]},formation:'line',skin:'none',affix:'none',dailyDone:''};
+try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const parsed=JSON.parse(raw);
+  if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))save=Object.assign(save,parsed);}}catch(e){}
+function normalizeSave(){
+  const num=(v,d)=>{v=Number(v);return Number.isFinite(v)?v:d;};
+  save.lang=save.lang==='en'?'en':'zh';
+  save.sound=save.sound!==false;save.soundSet=!!save.soundSet;
+  save.cleared=Math.max(0,Math.min(11,Math.floor(num(save.cleared,0))));
+  save.coins=Math.max(0,Math.floor(num(save.coins,0)));
+  save.endlessBest=Math.max(0,Math.floor(num(save.endlessBest,0)));
+  save.assist=!!save.assist;save.assistUnlocked=!!save.assistUnlocked;
+  save.speed2=!!save.speed2;save.seenHow=!!save.seenHow;
+  save.dailyDone=typeof save.dailyDone==='string'?save.dailyDone:'';
+  const plain=o=>(o&&typeof o==='object'&&!Array.isArray(o))?o:{};
+  save.stars=plain(save.stars);save.fails=plain(save.fails);
+  Object.keys(save.stars).forEach(k=>{save.stars[k]=Math.max(0,Math.min(3,Math.floor(num(save.stars[k],0))));});
+  Object.keys(save.fails).forEach(k=>{save.fails[k]=Math.max(0,Math.floor(num(save.fails[k],0)));});
+  save.owned=plain(save.owned);
+  const valid={relics:['phoenix','prism','banner'],formations:['triangle','column'],skins:['gold','frost'],affixes:['shielded','chroma']};
+  Object.keys(valid).forEach(cat=>{
+    const arr=Array.isArray(save.owned[cat])?save.owned[cat]:[];
+    save.owned[cat]=[...new Set(arr.filter(id=>valid[cat].includes(id)))];});
+  if(!['line','triangle','column'].includes(save.formation)||
+     (save.formation!=='line'&&!save.owned.formations.includes(save.formation)))save.formation='line';
+  if(!['none','gold','frost'].includes(save.skin)||
+     (save.skin!=='none'&&!save.owned.skins.includes(save.skin)))save.skin='none';
+  if(!['none','shielded','chroma'].includes(save.affix)||
+     (save.affix!=='none'&&!save.owned.affixes.includes(save.affix)))save.affix='none';
+  const team=Array.isArray(save.team)?[...new Set(save.team.filter(id=>HEROES[id]))]:[];
+  save.team=team.length===3?team:['knight','archer','mage'];
+}
+normalizeSave();
 if(!save.soundSet)save.sound=true; /* sound defaults ON until the player toggles it */
-LANG=save.lang==='zh'?'zh':'en';
+LANG=save.lang==='en'?'en':'zh';
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 function heroUnlocked(id){return save.cleared>=HEROES[id].unlockStage;}
 function stageUnlocked(n){return n===1||save.cleared>=n-1;}
 function endlessUnlocked(){return save.cleared>=11;}
+function maxUnlockedStage(){return Math.min(11,save.cleared+1);}
+function clampPendingStage(stage){ /* pendingStage never points past unlocked progress */
+  if(stage==='endless')return endlessUnlocked()?'endless':maxUnlockedStage();
+  const n=Math.floor(Number(stage));
+  return Number.isFinite(n)?Math.max(1,Math.min(maxUnlockedStage(),n)):maxUnlockedStage();}
+function canEnterStage(stage){ /* single unlock gate for openTeam/startBattle */
+  if(stage==='endless')return endlessUnlocked();
+  const n=Number(stage);
+  return Number.isInteger(n)&&n>=1&&n<=11&&stageUnlocked(n);}
+function rejectLockedStage(stage,msg){ /* locked/invalid entry: refuse, drop any daily snapshot, and always land safely back home */
+  pendingStage=clampPendingStage(stage);relicPick=null;skipRelic=false;dailyMode=false;dailySnap=null;
+  AudioSys.error();
+  showModal('<h2>🔒</h2><p>'+(msg||(stage==='endless'?t('endlessLocked'):t('stageLocked')(stage)))+'</p>'+
+    '<div class="btnRow"><button class="primaryBtn" id="rejectHomeBtn">'+t('home')+'</button></div>');
+  $('rejectHomeBtn').onclick=goHome;
+  return false;}
 
 /* ===== Audio: WebAudio synth SFX + procedural BGM, default ON (starts on first tap) ===== */
 const AudioSys={ctx:null,master:null,bgmGain:null,bgmTimer:null,step:0,mode:'lobby',lastHit:0,
@@ -522,8 +595,8 @@ if(selTeam.length!==3)selTeam=['knight','archer','mage'];
 function fmtTime(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function aliveHeroes(){return G.heroes.filter(h=>h.alive);}
 function aliveEnemies(){return G.enemies.filter(e=>e.alive);}
-function frontHero(){const a=aliveHeroes();return a.length?a.reduce((m,h)=>h.x>m.x?h:m):null;}
-function backHero(){const a=aliveHeroes();return a.length?a.reduce((m,h)=>h.x<m.x?h:m):null;}
+function frontHero(){const a=aliveHeroes();return a.length?a.reduce((m,h)=>h.slot<m.slot?h:m):null;}
+function backHero(){const a=aliveHeroes();return a.length?a.reduce((m,h)=>h.slot>m.slot?h:m):null;}
 function lowestHero(){const a=aliveHeroes();return a.length?a.reduce((m,h)=>h.hp/h.max<m.hp/m.max?h:m):null;}
 function frontEnemy(){const a=aliveEnemies().filter(e=>e.x<94);return a.length?a.reduce((m,e)=>e.x<m.x?e:m):null;}
 function backEnemy(){const a=aliveEnemies().filter(e=>e.x<94);if(!a.length)return null;
@@ -545,7 +618,92 @@ function makeUnitEl(kind,img,emoji,name,widthCss){
   el.querySelector('img').onerror=function(){el.classList.add('noimg');};
   $('units').appendChild(el);return el;
 }
+
+/* ===== v2 meta: expedition coins / relics / formations / skins / affixes / daily ===== */
+const RELICS=[
+ {id:'overheal',icon:'💚',zh:'溢疗护盾',en:'Overheal Shield',descZh:'治疗溢出部分转护盾（已有护盾计入50%上限，溢疗本身最多补到最大生命50%；牧师3消额外+8%护盾可超上限）',descEn:'Overhealing becomes shield (existing shield counts toward the 50% cap; overheal itself only tops shield up to 50% of max HP; the Priest 3-chain bonus +8% shield can exceed the cap)',base:true},
+ {id:'firstcrit',icon:'🗡️',zh:'首击必暴',en:'First-Strike Crit',descZh:'首个伤害命中必暴×2，多段技能只翻倍首个命中（有刺客时由刺客触发），但全队血量-10%',descEn:'First damaging hit crits ×2 — multi-hit skills double only the first hit (Assassin triggers it if present), party HP −10%',base:true},
+ {id:'aegis',icon:'🛡️',zh:'远征壁垒',en:'Expedition Aegis',descZh:'开局前排大护盾',descEn:'Front hero starts with a big shield',base:true},
+ {id:'phoenix',icon:'🔥',zh:'不死鸟羽',en:'Phoenix Feather',descZh:'首位倒下英雄半血复活一次',descEn:'First fallen hero revives at half HP, once',price:60},
+ {id:'prism',icon:'🔷',zh:'棱镜方块',en:'Prism Block',descZh:'开局队列多3块（每名英雄1块）',descEn:'+3 opening blocks (1 per hero)',price:80},
+ {id:'banner',icon:'🚩',zh:'战旗',en:'War Banner',descZh:'全队开局护盾+方块加速生成',descEn:'Party starts shielded + faster blocks',price:100}];
+const SHOP=[
+ {cat:'relics',id:'phoenix',price:60,labelZh:'🔥 遗物入池：不死鸟羽',labelEn:'🔥 Relic pool: Phoenix Feather'},
+ {cat:'relics',id:'prism',price:80,labelZh:'🔷 遗物入池：棱镜方块',labelEn:'🔷 Relic pool: Prism Block'},
+ {cat:'relics',id:'banner',price:100,labelZh:'🚩 遗物入池：战旗',labelEn:'🚩 Relic pool: War Banner'},
+ {cat:'formations',id:'triangle',price:50,labelZh:'🔺 阵型：三角阵（前排更靠前）',labelEn:'🔺 Formation: Triangle (front pushes up)'},
+ {cat:'formations',id:'column',price:50,labelZh:'➖ 阵型：一字阵（站位拉开）',labelEn:'➖ Formation: Column (spread out)'},
+ {cat:'skins',id:'gold',price:70,labelZh:'✨ 皮肤：金辉（英雄金色光环）',labelEn:'✨ Skin: Gold Aura'},
+ {cat:'skins',id:'frost',price:70,labelZh:'❄️ 皮肤：霜语（英雄冰蓝光环）',labelEn:'❄️ Skin: Frost Aura'},
+ {cat:'affixes',id:'shielded',price:90,labelZh:'🛡️ 无尽词缀：敌人带盾，盾先吸收伤害，Boss不带盾（奖励翻倍，购买后手动装备）',labelEn:'🛡️ Endless affix: Shielded enemies, shield absorbs first, Bosses are not shielded (double rewards; equip manually after buying)'},
+ {cat:'affixes',id:'chroma',price:90,labelZh:'🌈 无尽词缀：彩虹方块，点击治疗最低血队友（奖励翻倍，购买后手动装备）',labelEn:'🌈 Endless affix: Rainbow blocks heal your lowest-HP ally on tap (double rewards; equip manually after buying)'}];
+let relicPick=null,skipRelic=false,dailyMode=false,dailySnap=null; /* dailySnap={date,stage} frozen at Daily entry; whole run (retry/team/pause/relic-back/victory) reuses it across midnight */
+function relicPool(){return RELICS.filter(r=>r.base||save.owned.relics.includes(r.id));}
+function coinText(){$('coinBar').textContent=t('coinLabel')+save.coins;}
+function dailyStageNum(){const raw=1+(new Date().getDate()%11);
+  return Math.min(raw,Math.min(11,save.cleared+1));}
+function dailyDoneToday(){return save.dailyDone===new Date().toDateString();}
+function startDailySnap(){dailySnap={date:new Date().toDateString(),stage:dailyStageNum()};return dailySnap;}
+function clearDaily(){dailyMode=false;dailySnap=null;}
+function dailyBadgeHtml(){return '<p><span class="dailyBadge">'+t('dailyBadge')+'</span></p>';}
+function renderShop(){coinText();
+ const defaults=[
+  {cat:'formations',id:'line',label:t('defaultLine')},
+  {cat:'skins',id:'none',label:t('defaultSkin')},
+  {cat:'affixes',id:'none',label:t('defaultAffix')}];
+ const eqOf=it=>(it.cat==='formations'&&save.formation===it.id)||
+   (it.cat==='skins'&&save.skin===it.id)||(it.cat==='affixes'&&save.affix===it.id);
+ const row=(label,btn)=>'<div style="display:flex;justify-content:space-between;gap:8px;margin:8px 0"><span>'+label+'</span>'+btn+'</div>';
+ $('shopList').innerHTML='<p style="font-weight:900">🪙 '+save.coins+'</p>'+
+  defaults.map((it,i)=>row(it.label,'<button data-default="'+i+'" '+(eqOf(it)?'disabled':'')+'>'+(eqOf(it)?t('equipped'):t('equip'))+'</button>')).join('')+
+  SHOP.map((it,i)=>{
+   const owned=save.owned[it.cat].includes(it.id),eq=eqOf(it);
+   let btn;
+   if(it.cat==='relics'&&owned)btn='<button data-shop="'+i+'" disabled>'+t('inPool')+'</button>';
+   else if(eq)btn='<button data-shop="'+i+'" disabled>'+t('equipped')+'</button>';
+   else btn='<button data-shop="'+i+'">'+(owned?t('equip'):it.price+'🪙')+'</button>';
+   return row(LANG==='zh'?it.labelZh:it.labelEn,btn);}).join('');
+ document.querySelectorAll('[data-default]').forEach(b=>b.onclick=()=>{const it=defaults[+b.dataset.default];
+  if(it.cat==='formations')save.formation=it.id;
+  if(it.cat==='skins')save.skin=it.id;
+  if(it.cat==='affixes')save.affix=it.id;
+  persist();renderShop();});
+ document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{const it=SHOP[+b.dataset.shop];
+  if(save.owned[it.cat].includes(it.id)){
+   if(it.cat==='formations')save.formation=it.id;
+   if(it.cat==='skins')save.skin=it.id;
+   if(it.cat==='affixes')save.affix=it.id;}
+  else if(save.coins>=it.price){save.coins-=it.price;save.owned[it.cat].push(it.id);
+   /* affixes are NOT auto-equipped on purchase; formations/skins equip right away */
+   if(it.cat==='formations')save.formation=it.id;
+   if(it.cat==='skins')save.skin=it.id;}
+  else{alert(t('insufficient'));return;}
+  persist();renderShop();});}
+function pickRelic(stageNum){const pool=relicPool().slice().sort(()=>Math.random()-0.5).slice(0,3);
+ const wasDaily=dailyMode; /* cancel must restore the exact pre-relic mode so Daily can restart as Daily */
+ showModal('<h2>'+t('relicTitle')+'</h2>'+pool.map(r=>'<button class="bigBtn" data-relic="'+r.id+'" style="display:block;margin:8px auto">'+r.icon+' '+(LANG==='zh'?r.zh:r.en)+' — '+(LANG==='zh'?r.descZh:r.descEn)+'</button>').join('')+
+  '<button id="relicBackBtn" style="display:block;margin:14px auto 4px">'+t('relicBack')+'</button>');
+ document.querySelectorAll('[data-relic]').forEach(b=>b.onclick=()=>{relicPick=b.dataset.relic;skipRelic=true;startBattle(stageNum);skipRelic=false;});
+ $('relicBackBtn').onclick=()=>{AudioSys.click();relicPick=null;skipRelic=false;
+   openTeam(wasDaily&&dailySnap?dailySnap.stage:stageNum,wasDaily);};}
+function applyRelic(){G.relic=relicPick||null;G.firstCritUsed=false;
+ if(!relicPick)return;const r=RELICS.find(x=>x.id===relicPick);
+ /* overheal: no opening shield — healHero converts overflow to shield */
+ if(relicPick==='aegis'&&G.heroes[0])G.heroes[0].shield+=350;
+ if(relicPick==='firstcrit')G.heroes.forEach(h=>{h.max=Math.round(h.max*0.9);h.hp=Math.min(h.hp,h.max);});
+ if(relicPick==='banner'){G.heroes.forEach(h=>h.shield+=80);G.blockInterval=1.2;}
+ if(relicPick==='prism')G.heroes.forEach(h=>addBlockToQueue(G.queue,h.id));
+ showBanner(r.icon+' '+(LANG==='zh'?r.zh:r.en));relicPick=null;}
 function startBattle(stageNum){
+  if(dailyMode&&(!dailySnap||stageNum!==dailySnap.stage))
+    return rejectLockedStage(stageNum,t('dailyOnly')(dailySnap?dailySnap.stage:dailyStageNum())); /* stale/mismatched Daily never silently becomes a normal run */
+  if(!canEnterStage(stageNum))return rejectLockedStage(stageNum); /* locked: refuse + prompt, pending clamped */
+  if(!dailyMode)dailySnap=null; /* normal/endless battle: no daily snapshot may leak into it */
+  pendingStage=clampPendingStage(stageNum);
+  if(!skipRelic){
+    relicPick=null; /* new game / tutorial: never carry a stale relic pick */
+    if(!(stageNum===1&&save.cleared<1)){pickRelic(stageNum);return;}
+  }
   closeModal();
   const endless=stageNum==='endless';
   const stage=endless?STAGES[9]:STAGES[stageNum-1];
@@ -557,7 +715,7 @@ function startBattle(stageNum){
     speed:1,paused:false,over:false,timers:[],particles:[],dmgBy:{},lastKiller:null,slamKills:0,
     upgrades:{chainMul:1,healShield:false,atkMul:1},endlessWave:0,bombersLeft:stage.bomber||0,
     tutorialStep:-1,holdCombat:false,tutReady:false,tauntUntil:0,tauntHero:null,assist:save.assist&&save.assistUnlocked,
-    totalEnemyHp:0,kills:0};
+    totalEnemyHp:0,kills:0,coinsEarned:0,relic:null,firstCritUsed:false};
   team.forEach(h=>G.genState.since[h]=0);
   $('units').innerHTML='';$('fx').innerHTML='';
   const bg=$('bgImg');bg.style.opacity=1;bg.src=endless?'img/bg3.jpg':stage.bg;
@@ -565,17 +723,17 @@ function startBattle(stageNum){
   buildWeather(endless?null:stage.weather);
   $('bossBarWrap').style.display='none';showPrompt('');
   /* heroes: slot0 front (rightmost), slot2 back */
-  const xs=[30,21,12],bots=[12.5,15.5,18.5];
+  const xs=save.formation==='triangle'?[34,20,20]:save.formation==='column'?[32,21,10]:[30,21,12],bots=save.formation==='triangle'?[15,10,21]:[12.5,15.5,18.5];
   team.forEach((id,i)=>{const d=HEROES[id];
     const el=makeUnitEl('hero',d.img,d.emoji,t('heroNames')[id],'clamp(62px,13vw,126px)');
     G.heroes.push({id:id,slot:i,x:xs[i],bottom:bots[i],hp:d.hp,max:d.hp,atk:d.atk,spd:d.spd,
       cd:0.4+i*0.25,alive:true,shield:0,el:el,lunge:0,flash:0,phase:Math.random()*6.28});});
-  showScreen('battle');
+  applyRelic();if(save.skin!=='none')G.heroes.forEach(h=>h.el.style.filter=save.skin==='gold'?'drop-shadow(0 0 12px gold)':'drop-shadow(0 0 12px #7fd4ff)');showScreen('battle');
   AudioSys.mode='battle';if(save.sound)AudioSys.startBgm('battle');
   const isTutorial=!endless&&stageNum===1&&save.cleared<1;
   if(isTutorial){startTutorial();}
   else{
-    team.forEach(id=>addBlockToQueue(G.queue,id)); /* opening: 1 block per hero */
+    team.forEach((id,i)=>addBlockToQueue(G.queue,id,endless&&save.affix==='chroma'&&i===1)); /* opening: 1 per hero; chroma affix shows a rainbow block right away */
     if(endless){nextEndlessWave();}
     else if(stage.boss){G.waves=[['boss']];startWave(0);
       showBanner(t('bossName'));AudioSys.bossWarn();}
@@ -599,7 +757,12 @@ function endlessComp(w){
   return comp;
 }
 function nextEndlessWave(){
-  G.endlessWave++;G.phase='fight';const w=G.endlessWave;
+  G.endlessWave++;
+  if(G.endlessWave>1){const earnWave=5*(save.affix!=='none'?2:1); /* affix = double rewards */
+    save.coins+=earnWave;G.coinsEarned=(G.coinsEarned||0)+earnWave;persist();coinText();}
+  G.phase='fight';const w=G.endlessWave;
+  if(save.affix==='shielded')showBanner(t('affixShielded'));
+  else if(save.affix==='chroma')showBanner(t('affixChroma'));
   if(w%10===0){G.spawnQueue=['bossReplica'];showBanner(t('bossName'));AudioSys.bossWarn();}
   else{const comp=endlessComp(w);G.spawnQueue=[];
     Object.keys(comp).forEach(ty=>{for(let i=0;i<comp[ty];i++)G.spawnQueue.push(ty);});
@@ -627,16 +790,18 @@ function spawnEnemy(type,opts){
     type=realType;
   }
   if(G.assist)atk=Math.round(atk*0.85);
+  const affixShield=(G.endless&&save.affix==='shielded'&&!isBoss)?Math.round(hp*0.35):0;
   if(opts.hp)hp=opts.hp;if(opts.atk!==undefined)atk=opts.atk;
   const lane=G.enemies.length%3;
   const width=isBoss?'clamp(150px,27vw,270px)':type==='heavy'||opts.elite?'clamp(74px,14vw,132px)':'clamp(54px,11vw,104px)';
-  const name=isBoss?t('bossName'):t('enemyNames')[type]||'';
-  const el=makeUnitEl('enemy'+(isBoss?' bossUnit':'')+(opts.elite||opts._elite?' eliteUnit':''),ENEMY_IMG[visual],ENEMY_EMOJI[visual],name,width);
+  const name=(isBoss?t('bossName'):t('enemyNames')[type]||'')+(affixShield>0?' 🛡️':'');
+  const el=makeUnitEl('enemy'+(isBoss?' bossUnit':'')+(opts.elite||opts._elite?' eliteUnit':'')+(affixShield>0?' shieldedUnit':''),ENEMY_IMG[visual],ENEMY_EMOJI[visual],name,width);
   const e={type:type,visual:visual,x:opts.x||97,bottom:11.5+lane*3.2,hp:hp,max:hp,atk:atk,spd:spd,
     range:range,walk:walk,cd:0.8+Math.random()*0.5,alive:true,el:el,lane:lane,isBoss:isBoss,
     elite:!!opts.elite||!!opts._elite,slowUntil:0,slowMul:1,stunUntil:0,lunge:0,flash:0,phase:Math.random()*6.28,
     healCd:2,summoned:{},slamTimer:BOSS.slamEvery,slamWarned:false,shieldPhaseDone:false,shieldMelted:false,
-    shieldUntil:0,enraged:false,bomber:false,fuse:-1,stopX:opts.stopX||null};
+    shieldUntil:0,enraged:false,bomber:false,fuse:-1,stopX:opts.stopX||null,
+    shield:affixShield,shieldMax:affixShield};
   if(G.stage.bomber&&type==='normal'&&G.bombersLeft>0&&!G.endless){e.bomber=true;G.bombersLeft--;}
   G.enemies.push(e);G.totalEnemyHp+=hp;
   if(isBoss){$('bossBarWrap').style.display='block';$('bossName').textContent=t('bossName');
@@ -680,11 +845,22 @@ function damageEnemy(e,dmg,opts){
       burst(e.x,e.bottom+16,'#ffc53d',22,'💥');}
     else{dmg*=0.1;grey=true;}}
   if(e.type==='heavy'&&opts.chain===1){dmg*=0.5;grey=true;}        /* 1-chain scratches armor */
+  let bossShieldReduced=false;
   if(e.isBoss&&G.time<e.shieldUntil){
     if(opts.chain===3){e.shieldUntil=0;e.stunUntil=G.time+2.5;showPrompt(t('bossInterrupted'));
       showBanner('💥');burst(e.x,e.bottom+16,'#ffc53d',24,'⭐');}
-    else{dmg*=0.1;grey=true;}}
+    else{dmg*=0.1;grey=true;bossShieldReduced=true;}}
+  /* firstcrit relic: first damaging skill hit crits x2 (Assassin triggers if present);
+     a hit reduced by the Boss charge shield does NOT consume it */
+  if(G.relic==='firstcrit'&&!G.firstCritUsed&&!bossShieldReduced&&opts.hero&&!opts.crit&&
+     (opts.hero==='assassin'||!G.team.includes('assassin'))){
+    G.firstCritUsed=true;dmg*=2;opts.crit=true;showBanner(t('firstCritBanner'));}
   dmg=Math.max(1,Math.round(dmg));
+  if(e.shield>0){ /* shielded affix: shield absorbs before HP */
+    const absorbed=Math.min(e.shield,dmg);e.shield-=absorbed;dmg-=absorbed;e.flash=0.09;
+    dmgNum(e.x+(Math.random()*4-2),e.bottom+18,'🛡️-'+absorbed,'#7ee8fa',18);
+    burst(e.x,e.bottom+12,'#7ee8fa',6);
+    if(dmg<=0)return 0;}
   e.hp-=dmg;e.flash=0.09;
   dmgNum(e.x+(Math.random()*4-2),e.bottom+15,(opts.crit?'💥':'')+dmg,
     grey?'#b8b8b8':opts.crit?'#ffc53d':opts.color||'#ffffff',opts.crit?27:opts.big?26:19);
@@ -719,7 +895,7 @@ function damageHero(h,dmg,source,opts){
   G.dmgBy[source]=(G.dmgBy[source]||0)+dmg;G.lastKiller=source;
   if(dmg>0){dmgNum(h.x,h.bottom+15,'-'+dmg,'#ff8fa3',19);AudioSys.hurt();}
   burst(h.x,h.bottom+10,'#ef476f',5);
-  if(h.hp<=0){h.hp=0;h.alive=false;G.lastDeadHero=h.id;h.el.classList.add('dead');
+  if(h.hp<=0&&G.relic==='phoenix'&&!G.phoenixUsed){G.phoenixUsed=true;h.hp=Math.round(h.max/2);showBanner(t('phoenixBanner'));}else if(h.hp<=0){h.hp=0;h.alive=false;G.lastDeadHero=h.id;h.el.classList.add('dead');
     burst(h.x,h.bottom+10,'#ffffff',14,'💫');
     if(!aliveHeroes().length)schedule(1.0,defeat);}
 }
@@ -727,6 +903,10 @@ function healHero(h,amount,shieldToo){
   if(!h.alive)return;amount=Math.round(amount);
   const before=h.hp;h.hp=Math.min(h.max,h.hp+amount);
   if(h.hp>before)dmgNum(h.x,h.bottom+16,'+'+(h.hp-before),'#7bf1a8',20);
+  const overflow=amount-(h.hp-before);
+  if(overflow>0&&G.relic==='overheal'){ /* overheal relic: overflow -> shield (capped) */
+    const add=Math.min(overflow,Math.max(0,Math.round(h.max*0.5)-h.shield));
+    if(add>0){h.shield+=add;dmgNum(h.x,h.bottom+19,'🛡+'+add,'#7ee8fa',17);}}
   burst(h.x,h.bottom+11,'#7bf1a8',7,'✚');
   if(shieldToo||G.upgrades.healShield){h.shield+=Math.round(h.max*0.08);}
 }
@@ -745,7 +925,8 @@ function generateBlock(){
     team.forEach(h=>{G.genState.since[h]=(h===hero)?0:(G.genState.since[h]||0)+1;});
     G.genState.last=hero;
   }else hero=pickNextHero(team,G.genState,Math.random);
-  const res=addBlockToQueue(G.queue,hero);
+  const chroma=G.endless&&save.affix==='chroma'&&Math.random()<0.4;
+  const res=addBlockToQueue(G.queue,hero,chroma);
   if(res==='discarded'){const q=$('queue');q.classList.remove('fullFlash');void q.offsetWidth;
     q.classList.add('fullFlash');}
   renderQueue();
@@ -755,14 +936,14 @@ function renderQueue(){
   q.innerHTML='';
   G.queue.forEach((b,i)=>{
     const d=HEROES[b.hero],hero=G.heroes.find(h=>h.id===b.hero);
-    const btn=document.createElement('button');btn.className='block chain'+b.chain;
+    const btn=document.createElement('button');btn.className='block chain'+b.chain+(b.chroma?' chroma':'');
     btn.style.background='linear-gradient(180deg,'+d.color+','+d.color+'cc)';
     btn.style.gridColumn='span '+b.chain;
     if(hero&&!hero.alive)btn.style.filter='grayscale(1) opacity(.55)';
     if(G.tutorialStep>=0&&G.tutorialStep<4&&G.tutReady)btn.classList.add('tutGlow');
     btn.setAttribute('aria-label',t('heroNames')[b.hero]+' x'+b.chain);
     btn.innerHTML='<img src="'+d.img+'" alt=""><div class="bFallback">'+d.emoji+'</div>'+
-      '<div class="bName">'+t('heroNames')[b.hero]+(b.chain>1?' ×'+b.chain:'')+'</div>'+
+      '<div class="bName">'+(b.chroma?'🌈 ':'')+t('heroNames')[b.hero]+(b.chain>1?' ×'+b.chain:'')+'</div>'+
       ((G.tutorialStep>=0&&G.tutorialStep<4&&G.tutReady)?'<div class="finger">👆</div>':'');
     btn.querySelector('img').onerror=function(){btn.classList.add('noimg');};
     btn.addEventListener('pointerdown',ev=>{ev.preventDefault();clickBlock(i);});
@@ -784,6 +965,9 @@ function clickBlock(i){
   AudioSys.chain(b.chain);
   if(b.chain===3)showBanner(t('chain3'));else if(b.chain===2)showBanner(t('chain2'));
   castSkill(hero,b.chain);
+  if(b.chroma&&G&&!G.over){ /* chroma affix: rainbow block also heals lowest-HP ally, 5% max HP per chain */
+    const low=lowestHero();
+    if(low){healHero(low,low.max*0.05*b.chain,false);showPrompt(t('chromaHeal'));}}
 }
 function castSkill(h,chain){
   h.lunge=0.22;AudioSys.skill();
@@ -794,26 +978,26 @@ function castSkill(h,chain){
   const base=effAtk(h)*pct*mul, big=chain===3;
   const col=HEROES[h.id].color;
   if(h.id==='knight'){
-    const e=frontEnemy();if(e){projectile(h,e,'⚔️',col);damageEnemy(e,base,{chain:chain,big:big,color:col});}
+    const e=frontEnemy();if(e){projectile(h,e,'⚔️',col);damageEnemy(e,base,{chain:chain,big:big,color:col,hero:h.id});}
     if(chain<3)addShield(h,h.max*(chain===1?0.10:0.20));
     else{aliveHeroes().forEach(a=>addShield(a,a.max*0.35));
       G.tauntUntil=G.time+3;G.tauntHero=h;burst(h.x,h.bottom+14,'#ffc53d',14,'📣');}
   }else if(h.id==='berserker'){
     const e=frontEnemy();if(e){projectile(h,e,'🪓',col);
       let dmg=base;if(chain===3&&e.hp<e.max*0.3)dmg*=1.5;
-      damageEnemy(e,dmg,{chain:chain,big:big,color:col});}
+      damageEnemy(e,dmg,{chain:chain,big:big,color:col,hero:h.id});}
   }else if(h.id==='archer'){
     const arrows=[3,5,8][chain-1];
     for(let i=0;i<arrows;i++)schedule(i*0.13,()=>{
       const pool=aliveEnemies();if(!pool.length||!h.alive)return;
       const e=pool[(Math.random()*pool.length)|0];
       projectile(h,e,'➶',col);
-      damageEnemy(e,base/arrows,{chain:chain,color:col});
+      damageEnemy(e,base/arrows,{chain:chain,color:col,hero:h.id});
       if(chain===3){e.slowUntil=G.time+3;e.slowMul=0.7;}
     });
   }else if(h.id==='mage'){
     aliveEnemies().slice().forEach(e=>{projectile(h,e,'🔮',col);
-      damageEnemy(e,base,{chain:chain,big:big,color:col});
+      damageEnemy(e,base,{chain:chain,big:big,color:col,hero:h.id});
       if(chain===2){e.slowUntil=G.time+2;e.slowMul=0.8;}
       if(chain===3)e.stunUntil=G.time+1.2;});
     burst(62,26,col,big?26:12,'✨');
@@ -826,7 +1010,7 @@ function castSkill(h,chain){
     const e=chain===3?lowestEnemy():backEnemy();
     if(e){const ox=h.x;h.x=e.x-7;setTimeout(()=>{if(G)h.x=ox;},260);
       projectile(h,e,'🗡️',col);
-      damageEnemy(e,base*(chain===3?2:1),{chain:chain,big:big,crit:chain===3,color:col});}
+      damageEnemy(e,base*(chain===3?2:1),{chain:chain,big:big,crit:chain===3,color:col,hero:h.id});}
   }
   checkWaveClear();
 }
@@ -846,7 +1030,7 @@ function tutorialCast(h,chain){
   G.tutReady=false;
   const base=effAtk(h)*HEROES[h.id].skillPct[chain-1]/100; /* real damage, same formula as battle */
   if(G.tutorialStep===0){
-    const e=frontEnemy();if(e){projectile(h,e,'⚔️');damageEnemy(e,base,{chain:chain,big:true,color:'#ffc53d'});}
+    const e=frontEnemy();if(e){projectile(h,e,'⚔️');damageEnemy(e,base,{chain:chain,big:true,color:'#ffc53d',hero:h.id});}
     addShield(h,h.max*0.10);
     G.tutorialStep=1;tutShow(t('tutWait'));
     schedule(0.9,()=>{addBlockToQueue(G.queue,'archer');renderQueue();});
@@ -855,13 +1039,13 @@ function tutorialCast(h,chain){
     const targets=aliveEnemies().slice(),arrows=5;
     for(let i=0;i<arrows;i++)schedule(i*0.13,()=>{
       const e=targets[i%targets.length];if(!e||!e.alive)return;
-      projectile(h,e,'➶');damageEnemy(e,base/arrows,{chain:chain});});
+      projectile(h,e,'➶');damageEnemy(e,base/arrows,{chain:chain,hero:h.id});});
     G.tutorialStep=2;tutShow(t('tutWait'));
     schedule(1.1,()=>{[52,60,68,76,84,90].forEach(x=>spawnEnemy('normal',{visual:'slime',hp:250,atk:0,x:x+8,stopX:x-6}));});
     [1.5,2.4,3.3].forEach((d,i)=>schedule(d,()=>{addBlockToQueue(G.queue,'mage');
       if(i===2){G.tutReady=true;tutShow(t('tut3'));}renderQueue();}));
   }else if(G.tutorialStep===2){
-    aliveEnemies().slice().forEach(e=>{projectile(h,e,'🔮');damageEnemy(e,base,{chain:chain,big:true,color:'#ffc53d'});});
+    aliveEnemies().slice().forEach(e=>{projectile(h,e,'🔮');damageEnemy(e,base,{chain:chain,big:true,color:'#ffc53d',hero:h.id});});
     burst(62,24,'#ffc53d',30,'⭐');
     $('field').classList.remove('shake');void $('field').offsetWidth;$('field').classList.add('shake');
     G.tutorialStep=3;tutShow(t('tutWait'));
@@ -888,8 +1072,8 @@ function heroBasic(h){
   projectile(h,e,h.id==='archer'?'➶':h.id==='mage'?'🔮':h.id==='priest'?'✨':'⚔️');
   let dmg=effAtk(h),crit=false;
   if(h.id==='archer'&&Math.random()<0.15){dmg*=2;crit=true;}
-  damageEnemy(e,dmg,{crit:crit,color:HEROES[h.id].color});
-  if(h.id==='mage')aliveEnemies().filter(o=>o!==e).forEach(o=>damageEnemy(o,dmg*0.35,{}));
+  damageEnemy(e,dmg,{crit:crit,color:HEROES[h.id].color,hero:h.id});
+  if(h.id==='mage')aliveEnemies().filter(o=>o!==e).forEach(o=>damageEnemy(o,dmg*0.35,{hero:h.id}));
   if(h.id==='priest'){const low=lowestHero();if(low&&low.hp<low.max)healHero(low,12,false);}
   return true;
 }
@@ -1028,7 +1212,7 @@ function renderUnits(now){
     const pct=Math.max(0,u.hp/u.max*100);
     u.el.querySelector('.hpBar').style.width=pct+'%';
     const sh=u.el.querySelector('.shieldBar>div');
-    if(sh)sh.style.width=Math.min(100,(u.shield||0)/u.max*100)+'%';
+    if(sh)sh.style.width=Math.min(100,(u.shield||0)/(u.shieldMax||u.max)*100)+'%';
     const st=u.el.querySelector('.stunStars');
     if(st)st.style.display=(u.stunUntil&&G.time<u.stunUntil)?'block':'none';
     if(u.isBoss&&u.alive)$('bossBar').style.width=pct+'%';
@@ -1044,6 +1228,8 @@ function renderUnits(now){
 function updateHud(){
   if(!G)return;
   $('hudStage').textContent=G.endless?t('endlessName'):t('stageName')(G.stageNum);
+  const hd=$('hudDaily');hd.textContent=t('dailyBadge');
+  hd.style.display=(dailyMode&&dailySnap&&!G.endless)?'inline-block':'none';
   $('hudWave').textContent=G.endless?t('waveN')(G.endlessWave):
     (G.tutorialStep>=0?t('wave')(1,1):t('wave')(G.waveIdx+1,Math.max(1,G.waves.length)));
   $('hudTime').textContent='⏱ '+fmtTime(G.time);
@@ -1074,40 +1260,56 @@ function unlockMessages(before,after){
 }
 function victory(){
   if(!G||G.over)return;G.over=true;AudioSys.victory();AudioSys.coin();
-  const n=G.stageNum,before=save.cleared;
-  save.cleared=Math.max(save.cleared,n);
-  save.fails[n]=0;
+  const n=G.stageNum,before=save.cleared,wasDaily=dailyMode&&!!dailySnap,snapDate=wasDaily?dailySnap.date:null;
+  if(!wasDaily)save.cleared=Math.max(save.cleared,n); /* daily victory never advances/skips cleared */
+  const alreadyCleared=n<=before;
+  if(!wasDaily||alreadyCleared)save.fails[n]=0; /* daily frontier win leaves uncleared-stage records untouched */
   const stars=Math.max(1,aliveHeroes().length);
-  save.stars[n]=Math.max(save.stars[n]||0,stars);persist();
+  if(!wasDaily||alreadyCleared)save.stars[n]=Math.max(save.stars[n]||0,stars); /* no stars for an uncleared stage via Daily */
+  const earn=(wasDaily?40:10+n*2)*(G.endless&&save.affix!=='none'?2:1);
+  save.coins+=earn;G.coinsEarned=(G.coinsEarned||0)+earn;
+  if(wasDaily)save.dailyDone=snapDate; /* snapshot day, even if victory lands after midnight: today stays playable */
+  clearDaily();
+  const rawNext=n<11?n+1:null;
+  /* hide Next when it would skip past unlocked progress (e.g. Daily frontier win: next > cleared+1) */
+  const next=(rawNext&&stageUnlocked(rawNext)&&!(wasDaily&&rawNext>save.cleared+1))?rawNext:null;
+  pendingStage=clampPendingStage(next||n);persist();coinText();
   const unlocks=unlockMessages(before,save.cleared);
+  const dailyFrontier=wasDaily&&!alreadyCleared; /* frontier Daily writes no stars/cleared: hide star row, explain below */
   aliveHeroes().forEach(h=>burst(h.x,h.bottom+16,'#ffc53d',16,'⭐'));
-  const next=n<11?n+1:null;
-  showModal('<h2>'+t('victory')+'</h2><div class="resultStars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>'+
+  showModal('<h2>'+t('victory')+'</h2>'+(dailyFrontier?'':'<div class="resultStars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>')+
     '<p>'+t('stageName')(n)+' · '+t('timeUsed')(fmtTime(G.time))+'</p>'+
+    '<p>'+t('earnCoins')(earn)+'</p>'+
+    (wasDaily?'<p>'+t(dailyFrontier?'dailyWinNote':'dailyWinNoteCleared')+'</p>':'')+
+    (wasDaily&&rawNext&&!next?'<p style="font-size:13px">'+t('dailyNoNextNote')+'</p>':'')+
+    (dailyFrontier&&n===11?'<p style="font-size:13px">'+t('dailyBossNote')+'</p>':'')+
     unlocks.map(u=>'<p>'+t('unlockedNew')(u)+'</p>').join('')+
     (n===11?'<p>'+t('aiShort')+'</p>':'')+
     '<div class="btnCol">'+
     (next?'<button class="primaryBtn" id="resNext">'+t('nextStage')+' ('+t('stageName')(next)+')</button>':'')+
-    (n===11?'<button class="primaryBtn" id="resEndless">'+t('endless')+'</button>':'')+
+    (n===11&&endlessUnlocked()?'<button class="primaryBtn" id="resEndless">'+t('endless')+'</button>':'')+ /* Daily Boss win must not unlock Endless */
     '<button id="resTeam">'+t('changeTeam')+'</button>'+
     '<button id="resHome">'+t('home')+'</button></div>');
-  if(next)$('resNext').onclick=()=>{pendingStage=next;openTeam(next);};
-  if(n===11)$('resEndless').onclick=()=>startBattle('endless');
+  if(next)$('resNext').onclick=()=>{closeModal();openTeam(next);};
+  if(n===11&&endlessUnlocked())$('resEndless').onclick=()=>{closeModal();startBattle('endless');};
   $('resTeam').onclick=()=>openTeam(n);
   $('resHome').onclick=goHome;
   refreshHome();
 }
 function defeat(){
   if(!G||G.over)return;G.over=true;AudioSys.defeat();
+  const wasDaily=dailyMode&&!!dailySnap; /* Daily defeat: retry/change-team below must restart as Daily on the snapshot (same as relic-back) */
+  dailyMode=false;pendingStage=clampPendingStage(G.endless?'endless':G.stageNum); /* dailySnap intentionally kept */
   if(G.endless){
     const w=G.endlessWave,isRecord=w>save.endlessBest;
     save.endlessBest=Math.max(save.endlessBest,w);persist();
     showModal('<h2>♾ '+t('endlessOver')(w)+'</h2>'+
       (isRecord?'<p>'+t('newRecord')+'</p>':'<p>'+t('bestWave')(save.endlessBest)+'</p>')+
       '<p>'+t('timeUsed')(fmtTime(G.time))+'</p>'+
+      ((G.coinsEarned||0)>0?'<p>'+t('earnCoins')(G.coinsEarned)+'</p>':'')+ /* hide +0 coins on defeat */
       '<div class="btnCol"><button class="primaryBtn" id="resRetry">'+t('retry')+'</button>'+
       '<button id="resTeam">'+t('changeTeam')+'</button><button id="resHome">'+t('home')+'</button></div>');
-    $('resRetry').onclick=()=>startBattle('endless');
+    $('resRetry').onclick=()=>{closeModal();startBattle('endless');};
     $('resTeam').onclick=()=>openTeam('endless');
     $('resHome').onclick=goHome;refreshHome();return;
   }
@@ -1135,9 +1337,11 @@ function defeat(){
   else if(topSource==='archer'||topSource==='shaman')tip=t('tipArcher');
   else tip=t('tipSave3');
   showModal('<h2>'+t('defeat')+'</h2>'+
+    (wasDaily?dailyBadgeHtml():'')+
     '<p>💀 <b>'+t('causeTitle')+'</b>'+cause+'</p>'+
     '<p>📏 <b>'+t('gapTitle')+'</b>'+gap+'</p>'+
     '<p>💡 <b>'+t('tipTitle')+'</b>'+tip+'</p>'+
+    ((G.coinsEarned||0)>0?'<p>'+t('earnCoins')(G.coinsEarned)+'</p>':'')+ /* hide +0 coins on defeat */
     (save.assistUnlocked?'<div class="switchRow"><span>'+t('assistTitle')+'</span>'+
       '<button id="assistToggle">'+(save.assist?t('assistOn'):t('assistOff'))+'</button></div>'+
       '<p style="font-size:13px">'+t('assistDesc')+'</p>':'')+
@@ -1146,8 +1350,8 @@ function defeat(){
   const at=$('assistToggle');
   if(at)at.onclick=()=>{save.assist=!save.assist;persist();
     at.textContent=save.assist?t('assistOn'):t('assistOff');AudioSys.click();};
-  $('resRetry').onclick=()=>startBattle(n);
-  $('resTeam').onclick=()=>openTeam(n);
+  $('resRetry').onclick=()=>{closeModal();dailyMode=wasDaily;startBattle(n);};
+  $('resTeam').onclick=()=>openTeam(n,wasDaily);
   $('resHome').onclick=goHome;
 }
 /* ===== Screens / UI ===== */
@@ -1158,7 +1362,8 @@ function showScreen(id){
 }
 function showModal(html){$('modalBox').innerHTML=html;$('modalWrap').classList.add('on');}
 function closeModal(){$('modalWrap').classList.remove('on');}
-function goHome(){closeModal();G=null;showScreen('home');refreshHome();}
+function goHome(){closeModal();clearDaily();relicPick=null;G=null;
+  pendingStage=Math.min(11,save.cleared+1);showScreen('home');refreshHome();coinText();}
 function refreshSoundBtns(){
   $('soundBtn').textContent=save.sound?'🔊':'🔇';
   $('battleSoundBtn').textContent=save.sound?'🔊':'🔇';
@@ -1168,7 +1373,11 @@ function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
   $('langBtn').textContent=LANG==='zh'?'EN':'中文';
   $('gameTitle').textContent=LANG==='zh'?'方块远征队':'Blockbound Heroes';
-  refreshHome();refreshSoundBtns();
+  $('shopTitleEl').textContent=t('shopTitle');$('shopHintEl').textContent=t('shopHint');
+  refreshHome();refreshSoundBtns();coinText();
+  if($('shop').classList.contains('on'))renderShop();
+  if($('team').classList.contains('on'))renderTeam();
+  if(G&&$('battle').classList.contains('on'))updateHud();
 }
 function refreshHome(){
   const nextStage=Math.min(11,save.cleared+1);
@@ -1178,8 +1387,12 @@ function refreshHome(){
     return '<div class="pv"><img src="'+d.img+'" alt="" onerror="this.outerHTML=\'<div style=font-size:64px>'+d.emoji+'</div>\'">'+
       '<div class="pvName">'+t('heroNames')[id]+'</div></div>';}).join('');
   $('endlessBtn').textContent=t('endless')+(endlessUnlocked()?'':' 🔒');
+  $('shopBtn').textContent=t('shopBtn');
+  $('dailyBtn').textContent=t('dailyBtn')(dailyStageNum(),dailyDoneToday());
+  coinText();
 }
 function openStages(){
+  clearDaily();closeModal();
   const grid=$('stageGrid');grid.innerHTML='';
   for(let n=1;n<=11;n++){
     const btn=document.createElement('button');
@@ -1201,14 +1414,25 @@ function openStages(){
   grid.appendChild(eb);
   showScreen('stages');
 }
-function openTeam(stage){
-  closeModal();
-  pendingStage=stage;
+function openTeam(stage,isDaily){
+  if(isDaily){
+    if(!dailySnap){ /* fresh Daily entry: freeze date+stage now; a stale stage with no snapshot is refused */
+      if(stage!==dailyStageNum())return rejectLockedStage(stage,t('dailyOnly')(dailyStageNum()));
+      dailySnap={date:new Date().toDateString(),stage:stage};}
+    else if(stage!==dailySnap.stage)return rejectLockedStage(stage,t('dailyOnly')(dailySnap.stage)); /* snapshot wins across midnight */
+  }
+  if(!canEnterStage(stage))return rejectLockedStage(stage); /* locked: refuse + prompt, pending clamped */
+  closeModal();relicPick=null;
+  dailyMode=!!isDaily;
+  if(!dailyMode)dailySnap=null;
+  pendingStage=clampPendingStage(stage);
   selTeam=selTeam.filter(id=>heroUnlocked(id));
   if(selTeam.length!==3)selTeam=['knight','archer','mage'];
   renderTeam();showScreen('team');
 }
 function renderTeam(){
+  const db=$('dailyBadgeTeam');db.textContent=t('dailyBadge');
+  db.style.display=(dailyMode&&dailySnap)?'block':'none';
   $('assistRow').innerHTML=save.assistUnlocked?
     '<div class="switchRow"><span>'+t('assistTitle')+' · '+t('assistDesc')+'</span>'+
     '<button id="assistToggleTeam">'+(save.assist?t('assistOn'):t('assistOff'))+'</button></div>':'';
@@ -1246,7 +1470,10 @@ function renderTeam(){
   $('teamStartBtn').textContent=selTeam.length===3?t('startBattle'):t('needThree');
 }
 /* ===== Wiring ===== */
-$('startBtn').onclick=()=>{AudioSys.click();
+$('shopBtn').onclick=()=>{clearDaily();renderShop();showScreen('shop');};
+$('dailyBtn').onclick=()=>{if(dailyDoneToday()){alert(t('dailyDoneMsg'));return;}
+  const snap=startDailySnap();openTeam(snap.stage,true);};
+coinText();$('startBtn').onclick=()=>{AudioSys.click();clearDaily();relicPick=null;
   const n=Math.min(11,save.cleared+1);pendingStage=n;
   if(save.cleared===0)startBattle(1);else openTeam(n);};
 $('stageBtn').onclick=()=>{AudioSys.click();openStages();};
@@ -1265,6 +1492,7 @@ $('battleSoundBtn').onclick=toggleSound;
 document.querySelectorAll('.backHome').forEach(b=>b.onclick=goHome);
 $('teamStartBtn').onclick=()=>{if(selTeam.length===3)startBattle(pendingStage);};
 $('speedBtn').onclick=()=>{
+  if(!G)return;
   if(save.cleared<3){AudioSys.error();showPrompt('🔒 '+t('unlockAfter')(3)+' · '+t('speed2'));return;}
   G.speed=G.speed===1?2:1;updateHud();AudioSys.click();};
 $('pauseBtn').onclick=()=>{
@@ -1273,8 +1501,9 @@ $('pauseBtn').onclick=()=>{
     '<button class="primaryBtn" id="pauseResume">'+t('resume')+'</button>'+
     '<button id="pauseTeam">'+t('changeTeam')+'</button>'+
     '<button id="pauseQuit">'+t('quitBattle')+'</button></div>');
-  $('pauseResume').onclick=()=>{closeModal();G.paused=false;};
-  $('pauseTeam').onclick=()=>{const s=G.stageNum;G=null;openTeam(s);};
+  $('pauseResume').onclick=()=>{closeModal();if(!G)return;G.paused=false;};
+  $('pauseTeam').onclick=()=>{closeModal();if(!G){goHome();return;}
+    const s=G.stageNum,wasDaily=dailyMode;G=null;openTeam(s,wasDaily);}; /* pause change-team keeps Daily, like relic-back */
   $('pauseQuit').onclick=goHome;};
 $('retreatBtn').onclick=()=>$('pauseBtn').click();
 document.addEventListener('keydown',e=>{
