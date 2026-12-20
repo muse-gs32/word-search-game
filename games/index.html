@@ -39,7 +39,7 @@
 <main>
   <button class="btn ghost lang-toggle" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
   <h1 data-i18n="h1">Free mini games</h1>
-  <p class="lede" data-i18n="lede">Nine free games to play right in your browser — new: Mow Rush and Blockbound Heroes, plus daily puzzle challenges. No sign-up, no download.</p>
+  <p class="lede" data-i18n="lede">Ten free games to play right in your browser — new: Homelab Tycoon, plus Mow Rush and Blockbound Heroes, plus daily puzzle challenges. No sign-up, no download.</p>
   <div class="streak-bar" id="streak" aria-live="polite"></div>
 
   <div class="cards">
@@ -55,7 +55,7 @@
       <h3 data-i18n="g-block-h">Blockbound Heroes 🆕</h3>
       <p data-i18n="g-block-p">Your party fights on its own — you tap the blocks. Chain 2 or 3 matching blocks for much bigger skills across 10 stages and a boss.</p>
       <p class="card-meta" data-i18n="meta-block">Ages 7+ · 10 stages + boss</p>
-      <a class="btn" href="blockbound/" data-i18n="play">Play</a>
+      <a class="btn" href="blockbound/" data-i18n="play">Play</a></div><div class="card hall-card"><div class="icon">🖥️</div><h3 data-i18n="g-homelab-h">Homelab Tycoon 🆕</h3><p data-i18n="g-homelab-p">Click to earn compute, buy laptops, Raspberry Pis, NAS boxes and server racks, unlock services, automate, and prestige.</p><p class="card-meta" data-i18n="meta-homelab">Idle game · Saves in your browser</p><a class="btn" href="homelab/" data-i18n="play">Play</a>
     </div>
     <div class="card hall-card">
       <div class="icon">🔢</div>
@@ -137,7 +137,7 @@
 window.I18N = Games.mergeI18N({
   en: {
     h1: 'Free mini games',
-    lede: 'Nine free games to play right in your browser — new: Mow Rush and Blockbound Heroes, plus daily puzzle challenges. No sign-up, no download.',
+    lede: 'Ten free games to play right in your browser — new: Homelab Tycoon, plus Mow Rush and Blockbound Heroes, plus daily puzzle challenges. No sign-up, no download.',
     play: 'Play', 'meta-sudoku': 'Ages 7+ · 5–10 min', 'meta-maze': 'Ages 4+ · 2–5 min', 'meta-spot': 'Ages 4+ · 3–6 min', 'meta-color': 'Ages 5+ · sums within 10–100', 'meta-scramble': 'Ages 6+ · 3–5 min', 'meta-ws': 'Ages 5+ · 3–8 min', 'today-done': '✓ Daily done today', 'today-todo': '📅 Daily challenge waiting',
     'g-sudoku-h': 'Daily Sudoku',
     'g-sudoku-p': 'Fill the grid so every row, column and box holds 1–9. Notes mode, mistake counter and a guaranteed single solution.',
@@ -154,7 +154,7 @@ window.I18N = Games.mergeI18N({
     'g-ws-today': 'Daily puzzle on the home page',
     'g-spot2-h': 'Spot the Difference 2',
     'g-spot2-p': '30 scenes and 10 difficulty levels — from 3 big differences for toddlers to 14 subtle differences for adults. Tap each difference online.',
-    'g-mow-h': 'Mow Rush', 'g-mow-p': 'Drag the mower and clear 30 lawns — or jump straight into the Hell Lawn. Level 1 is a warm-up; the Hell Lawn regrows.', 'meta-mow': 'Ages 6+ · 30 lawns + Hell Lawn', 'g-block-h': 'Blockbound Heroes', 'g-block-p': 'Your party fights on its own — you tap the blocks. Chain 2 or 3 matching blocks for much bigger skills across 10 stages and a boss.', 'meta-block': 'Ages 7+ · 10 stages + boss',
+    'g-mow-h': 'Mow Rush', 'g-mow-p': 'Drag the mower and clear 30 lawns — or jump straight into the Hell Lawn. Level 1 is a warm-up; the Hell Lawn regrows.', 'meta-mow': 'Ages 6+ · 30 lawns + Hell Lawn','g-homelab-h':'Homelab Tycoon 🆕','g-homelab-p':'Click to earn compute, buy laptops, Raspberry Pis, NAS boxes and server racks, unlock services, automate, and prestige.','meta-homelab':'Idle game · Saves in your browser', 'g-homelab-h':'机房大亨 🆕','g-homelab-p':'养一排发光的服务器机柜：挂机产算力、买设备、解锁服务、自动化、声望重开。','meta-homelab':'挂机游戏 · 存档保存在浏览器','g-block-h': 'Blockbound Heroes', 'g-block-p': 'Your party fights on its own — you tap the blocks. Chain 2 or 3 matching blocks for much bigger skills across 10 stages and a boss.', 'meta-block': 'Ages 7+ · 10 stages + boss',
     'meta-spot2': 'Ages 3+ · 10 levels · 30 scenes',
     'g-spot2-today': '👆 Play online · new puzzle every time',
     'nav-spot2': 'Spot the Difference 2',
@@ -163,7 +163,7 @@ window.I18N = Games.mergeI18N({
   },
   zh: {
     h1: '免费小游戏',
-    lede: '九个免费小游戏，浏览器里直接玩——新上割草冲冲冲和Blockbound Heroes，还有每日益智挑战。免注册、免下载。',
+    lede: '十个免费小游戏，浏览器里直接玩——新上机房大亨，还有割草冲冲冲和Blockbound Heroes，还有每日益智挑战。免注册、免下载。',
     play: '开始玩', 'meta-sudoku': '7岁+ · 5–10分钟', 'meta-maze': '4岁+ · 2–5分钟', 'meta-spot': '4岁+ · 3–6分钟', 'meta-color': '5岁+ · 10以内到100以内', 'meta-scramble': '6岁+ · 3–5分钟', 'meta-ws': '5岁+ · 3–8分钟', 'today-done': '✓ 今日挑战已完成', 'today-todo': '📅 今日挑战等你来',
     'g-sudoku-h': '每日数独',
     'g-sudoku-p': '每行、每列、每个宫格都填入 1–9。带笔记模式、错误计数，保证唯一解。',
@@ -180,7 +180,7 @@ window.I18N = Games.mergeI18N({
     'g-ws-today': '每日一题在首页',
     'g-spot2-h': '找不同2',
     'g-spot2-p': '30个场景、10档难度——1级3处大不同幼儿能玩，10级14处细微不同成人挑战。在线点出每一处。',
-    'g-mow-h': '割草冲冲冲', 'g-mow-p': '拖着割草机清30块草坪，或直接挑战地狱草坪。第1关热身，地狱草坪的草会再生。', 'meta-mow': '6岁+ · 30关+地狱草坪', 'g-block-h': 'Blockbound Heroes', 'g-block-p': '小队自动战斗，你只点方块。连2消3消技能大得多，10关加Boss。', 'meta-block': '7岁+ · 10关+Boss',
+    'g-mow-h': '割草冲冲冲', 'g-mow-p': '拖着割草机清30块草坪，或直接挑战地狱草坪。第1关热身，地狱草坪的草会再生。', 'meta-mow': '6岁+ · 30关+地狱草坪', 'g-homelab-h':'机房大亨 🆕','g-homelab-p':'养一排发光的服务器机柜：挂机产算力、买设备、解锁服务、自动化、声望重开。','meta-homelab':'挂机游戏 · 存档保存在浏览器','g-block-h': 'Blockbound Heroes', 'g-block-p': '小队自动战斗，你只点方块。连2消3消技能大得多，10关加Boss。', 'meta-block': '7岁+ · 10关+Boss',
     'meta-spot2': '3岁+ · 10档难度 · 30场景',
     'g-spot2-today': '👆 在线玩 · 每次都是新题',
     'nav-spot2': '找不同2',
