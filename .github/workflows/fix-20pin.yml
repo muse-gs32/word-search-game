@@ -1,0 +1,63 @@
+name: fix-20pin
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply 20pin fixes
+        run: |
+          python3 - <<'PY'
+          import os
+          R=[
+           ("<s>$4.99</s> <strong>$2.49 (50% off)</strong>","<strong>$4.99</strong>"),
+           ("<s>$4.99</s> $2.49 (50% off)","$4.99"),
+           ("$2.49 (50% off, was $4.99)","$4.99"),
+           ("$2.49\uff085\u6298\uff0c\u539f\u4ef7 $4.99\uff09","$4.99"),
+           ("2.49","4.99"),
+           ("6.99","3.99"),
+           ("var scene = SCENE_KEYS[Games.hashSeed(Games.dailySeed('spot-scene')) % SCENE_KEYS.length];","var _now = new Date(); var scene = (_now.getMonth() === 11 && _now.getDate() <= 26) ? 'christmas' : SCENE_KEYS[Games.hashSeed(Games.dailySeed('spot-scene')) % SCENE_KEYS.length];"),
+           ("var theme = THEMES[Games.hashSeed(Games.dailySeed('scramble-theme')) % THEMES.length];","var _now = new Date(); var theme = (_now.getMonth() === 11 && _now.getDate() <= 26) ? 'christmas' : THEMES[Games.hashSeed(Games.dailySeed('scramble-theme')) % THEMES.length];"),
+           ("if (savedScene && Spot2.SCENES[savedScene]) $('scene').value = savedScene;","var _now = new Date(); if (_now.getMonth() === 11 && _now.getDate() <= 26 && localStorage.getItem('spot2-season') !== 'christmas') { $('scene').value = 'christmas'; localStorage.setItem('spot2-season', 'christmas'); localStorage.setItem('spot2-scene', 'christmas'); } else if (savedScene && Spot2.SCENES[savedScene]) $('scene').value = savedScene;"),
+           ('<label for="entries"','<div id="entries-wrap" hidden><label for="entries"'),
+           ('<textarea id="entries" rows="10"></textarea>','<textarea id="entries" rows="10"></textarea></div>'),
+           ("answerShown = !answerShown;","answerShown = !answerShown; $('entries-wrap').hidden = !answerShown;"),
+           ("var crossings = 0, ok = true;","var crossings = 0, ok = true, prevExisting = false;"),
+           ("crossings++;","if (prevExisting) { ok = false; break; } crossings++; prevExisting = true;"),
+           ("var pr = dc, pc = dr;","prevExisting = false; var pr = dc, pc = dr;"),
+           ("let LANG='zh';","let LANG='en';"),
+           ("LANG=save.lang==='en'?'en':'zh';","LANG=save.lang==='zh'?'zh':'en';"),
+           ("Games Hall \u6e38\u620f\u5927\u5385","Games Hall"),
+           ("AI-generated art \u00b7 \u7f8e\u672f\u7531 AI \u751f\u6210","AI-generated art"),
+          ]
+          for root,dirs,files in os.walk('.'):
+              dirs[:]=[d for d in dirs if d not in ('.git','.github')]
+              for f in files:
+                  if not f.endswith(('.html','.js','.py','.json','.txt','.xml')): continue
+                  p=os.path.join(root,f)
+                  s=open(p,encoding='utf-8',errors='ignore').read(); o=s
+                  for a,b in R: s=s.replace(a,b)
+                  if 'games/blockbound' not in p:
+                      s=s.replace('\u65b9\u5757\u8fdc\u5f81\u961f \u00b7 Blockbound','Blockbound Heroes')
+                      s=s.replace('\u65b9\u5757\u8fdc\u5f81\u961f Blockbound','Blockbound Heroes')
+                      s=s.replace('\u65b9\u5757\u8fdc\u5f81\u961f','Blockbound Heroes')
+                  if p.endswith('printable/maze-generator.html'):
+                      s=s.replace('Maze Generator \u2014','Christmas Maze Generator \u2014')
+                      s=s.replace('>Maze Generator<','>\U0001f384 Christmas Maze Generator<')
+                      s=s.replace('A brand-new maze every click.','\U0001f384 Help Santa find his way to the Christmas tree! A brand-new Christmas maze every click.')
+                      s=s.replace('value="Maze"','value="Christmas Maze"')
+                      s=s.replace('Start at the top-left corner. Find your way to the star.','\U0001f385 Start at the top-left corner. Help Santa reach the Christmas tree star.')
+                  if s!=o:
+                      open(p,'w',encoding='utf-8').write(s); print('changed',p)
+          PY
+      - name: Commit fixes
+        run: |
+          git config user.name "muse-gs32"
+          git config user.email "muse-gs32@users.noreply.github.com"
+          rm .github/workflows/fix-20pin.yml
+          git add -A
+          git diff --cached --stat
+          git commit -m "Fix prices, seasonal defaults, crossword, Blockbound and Christmas maze"
+          git push
