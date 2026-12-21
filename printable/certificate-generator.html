@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate Generator — Free Printable Award Certificates</title>
+<meta name="description" content="Make free printable award certificates for kids: star student, reading, math, kindness, perfect attendance and more. Paste a class list and print one landscape certificate per name. No sign-up, names never leave your browser.">
+<link rel="canonical" href="https://play.msntyz.com/printable/certificate-generator.html">
+<meta property="og:title" content="Certificate Generator — Free Printable Award Certificates"><meta property="og:image" content="https://play.msntyz.com/favicon-512.png"><meta name="twitter:card" content="summary">
+<meta property="og:description" content="Pick an award, paste the names, print one certificate per child. Free, no sign-up, no watermark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/certificate-generator.html">
+<link rel="stylesheet" href="css/style.css?v=20261217e">
+<style>
+.cert{position:relative;max-width:920px;margin:18px auto;background:#fffdf7;aspect-ratio:297/210;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:Georgia,'Times New Roman','Songti SC','SimSun',serif;color:#33302a}
+.cert-frame{position:absolute;inset:14px;border:3px solid var(--c1,#b8860b);pointer-events:none}
+.cert-frame::after{content:"";position:absolute;inset:5px;border:1.5px solid var(--c1,#b8860b)}
+.cert-stars .cert-frame{border-style:double;border-width:7px}
+.cert-confetti .cert-frame{border-style:dotted;border-width:5px}
+.cert-corner{position:absolute;font-size:1.5rem;color:var(--c1,#b8860b);line-height:1;z-index:2}
+.cert-corner.tl{top:16px;left:20px}.cert-corner.tr{top:16px;right:20px}
+.cert-corner.bl{bottom:16px;left:20px}.cert-corner.br{bottom:16px;right:20px}
+.cert-inner{position:relative;z-index:1;padding:5% 9%;width:100%}
+.cert-school{font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;color:#8a7a5c;min-height:1.2em}
+.cert-title{font-weight:700;color:var(--c2,#8a6508);line-height:1.15;margin:.15em 0}
+.cert-title-lg{font-size:2.5rem}.cert-title-md{font-size:2rem}.cert-title-sm{font-size:1.6rem}
+.cert-rule{width:120px;border-top:2px solid var(--c1,#b8860b);margin:10px auto}
+.cert-presented{font-style:italic;color:#6f6154;font-size:1.05rem}
+.cert-name{font-weight:700;line-height:1.2;margin:.18em auto .1em;max-width:92%;
+  border-bottom:2px solid #d8c9a3;padding-bottom:.12em;word-break:break-word}
+.cert-name-xl{font-size:2.9rem}.cert-name-lg{font-size:2.3rem}
+.cert-name-md{font-size:1.8rem}.cert-name-sm{font-size:1.4rem}
+.cert-name-blank{color:transparent}
+.cert-reason{font-size:1.12rem;color:#4a4234;max-width:85%;margin:.35em auto}
+.cert-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:4%}
+.cert-foot .slot{flex:1;max-width:34%}
+.cert-foot .slot .line{border-top:1.5px solid #b9a888;padding-top:5px;font-size:.92rem;color:#6f6154}
+.cert-foot .slot .val{font-size:1.05rem;min-height:1.5em}
+.cert-seal{flex:0 0 auto;width:84px;height:84px;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 35% 32%,#ffe9a8,#e3b93e 55%,#b8860b);
+  display:flex;align-items:center;justify-content:center;color:#7a5806;font-size:2rem;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),inset 0 0 0 6px rgba(122,88,6,.35)}
+.cert-seal::before,.cert-seal::after{content:"";position:absolute;top:70px;width:20px;height:44px;
+  background:var(--c2,#8a6508);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);z-index:-1}
+.cert-seal::before{left:14px;transform:rotate(14deg)}
+.cert-seal::after{right:14px;transform:rotate(-14deg)}
+.cert-gold{--c1:#b8860b;--c2:#8a6508}
+.cert-navy{--c1:#2b4c8c;--c2:#1e3563}
+.cert-burgundy{--c1:#8c2b3e;--c2:#631e2c}
+.cert-teal{--c1:#1f7a6d;--c2:#14564d}
+.cert-pink{--c1:#c2547d;--c2:#93395c}
+.cert-bw{--c1:#555;--c2:#333}
+.cert-bw .cert-seal{background:radial-gradient(circle at 35% 32%,#eee,#bbb 55%,#888);color:#444}
+textarea#names{width:100%;min-height:110px;font-size:1rem;line-height:1.5}
+@media print{
+  @page{size:landscape;margin:10mm}
+  .print-area{padding:0}
+  .cert{max-width:none;width:100%;height:182mm;aspect-ratio:auto;margin:0;
+    page-break-after:always;break-after:page;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cert:last-child{page-break-after:auto;break-after:auto}
+}
+@media (max-width:640px){
+  .cert-title-lg{font-size:1.5rem}.cert-title-md{font-size:1.25rem}.cert-title-sm{font-size:1.05rem}
+  .cert-name-xl{font-size:1.7rem}.cert-name-lg{font-size:1.4rem}
+  .cert-name-md{font-size:1.15rem}.cert-name-sm{font-size:.95rem}
+  .cert-reason{font-size:.85rem}.cert-presented{font-size:.8rem}
+  .cert-seal{width:52px;height:52px;font-size:1.2rem}
+  .cert-seal::before,.cert-seal::after{top:42px;width:13px;height:28px}
+  .cert-foot .slot .val{font-size:.8rem}.cert-foot .slot .line{font-size:.7rem}
+  .cert-corner{font-size:1rem}
+}
+h1,h2{font-family:Georgia,'Times New Roman',serif}
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}</style><nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="../games/">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="../about.html">About</a></nav>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="word-scramble-generator.html">Word Scramble</a>
+    <a href="scavenger-hunt-generator.html">Treasure Hunt</a>
+    <a href="party-invitation-generator.html">Invitations</a>
+    <a href="color-by-number-generator.html">Color by Sums</a>
+    <a href="photo-coloring-generator.html">Photo Coloring</a>
+    <a href="lunchbox-notes-generator.html">Lunchbox Notes</a>
+    <a href="spot-difference-generator.html">Spot the Difference</a>
+    <a href="math-worksheet-generator.html">Math Worksheets</a>
+    <a href="multiplication-chart-generator.html">Times Table</a>
+    <a href="clock-worksheet-generator.html">Telling Time</a>
+    <a href="pinyin-practice-generator.html">Pinyin Practice</a>
+    <a href="scissor-skills-generator.html">Scissor Skills</a>
+    <a href="routine-chart-generator.html">Routine Chart</a>
+    <a href="birthday-decorations-generator.html">Birthday Decor</a>
+    <a href="travel-activity-pack-generator.html">Travel Pack</a>
+    <a href="chore-chart-generator.html">Chore Chart</a>
+    <a href="name-tracing-generator.html">Name Tracing</a>
+    <a href="name-coloring-generator.html">Name Coloring</a>
+    <a href="flashcard-generator.html">Flashcards</a>
+    <a href="certificate-generator.html">Certificates</a>
+    <a href="calendar/">Calendar</a>
+    <a href="../games/">🎮 Games</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header>
+<main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
+  <h1 class="no-print" data-i18n="h1">Certificate Generator</h1>
+  <p class="lede no-print" data-i18n="lede">Make printable award certificates for the whole class in one go. Pick an award — star student, reading champion, kindness, perfect attendance — paste the names, and print one landscape certificate per child. No sign-up, no watermark, and the names never leave your browser.</p>
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="preset" data-i18n="preset">Award</label>
+        <select id="preset">
+          <option value="achievement" selected>Certificate of Achievement</option>
+          <option value="star">Star Student</option>
+          <option value="reading">Reading Champion</option>
+          <option value="math">Math Whiz</option>
+          <option value="kindness">Kindness Award</option>
+          <option value="attendance">Perfect Attendance</option>
+          <option value="improved">Most Improved</option>
+          <option value="participation">Certificate of Participation</option>
+          <option value="custom">Custom award…</option>
+        </select>
+      </div>
+      <div>
+        <label for="border" data-i18n="border">Border</label>
+        <select id="border">
+          <option value="classic" selected>Classic double frame</option>
+          <option value="stars">Stars</option>
+          <option value="confetti">Confetti dots</option>
+        </select>
+      </div>
+      <div>
+        <label for="color" data-i18n="color">Color</label>
+        <select id="color">
+          <option value="gold" selected>Gold</option>
+          <option value="navy">Navy</option>
+          <option value="burgundy">Burgundy</option>
+          <option value="teal">Teal</option>
+          <option value="pink">Pink</option>
+          <option value="bw">Black &amp; white (save ink)</option>
+        </select>
+      </div>
+      <div>
+        <label for="seal" data-i18n="seal">Gold seal</label>
+        <select id="seal">
+          <option value="on" selected>Show seal</option>
+          <option value="off">No seal</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="title" data-i18n="title">Certificate title</label>
+        <input type="text" id="title" maxlength="80">
+      </div>
+      <div>
+        <label for="school" data-i18n="school">School / class (optional)</label>
+        <input type="text" id="school" maxlength="80" placeholder="Sunshine Primary School">
+      </div>
+    </div>
+    <label for="reason" data-i18n="reason">Reason line — say exactly what it is for</label>
+    <input type="text" id="reason" maxlength="160">
+    <div class="row">
+      <div>
+        <label for="date" data-i18n="date">Date</label>
+        <input type="text" id="date" maxlength="40">
+      </div>
+      <div>
+        <label for="signer" data-i18n="signer">Signed by</label>
+        <input type="text" id="signer" maxlength="60">
+      </div>
+    </div>
+    <label for="names" data-i18n="names">Names — one per line, up to 40 (leave empty for a blank certificate to fill in by hand)</label>
+    <textarea id="names" rows="5" spellcheck="false" placeholder="Emma Wilson&#10;Liam Chen&#10;王小明"></textarea>
+    <div class="actions">
+      <button class="btn" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+    </div>
+    <p class="note" id="status" aria-live="polite"></p>
+  </div>
+  <section class="print-area" id="print-area">
+    <div id="sheet"></div>
+  </section>
+  <h2 class="no-print" data-i18n="how-h">How to use it</h2>
+  <p class="no-print" data-i18n="how-p">Certificates print landscape, one per page, sized for A4 and US Letter — leave the orientation as it is and tick “Background graphics” so the frame and seal print. Thick paper or card stock (160–250 gsm) feels like a real award and survives the trip home in a school bag. A specific reason beats a generic one: “for reading twenty books this term” is the certificate a child pins above the bed. Sign in pen after printing.</p>
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want ready-made Christmas activities too?</h2>
+    <p data-i18n="pack-p">The Nuonuo and Ali Christmas Family Activity Pack has 54 bilingual pages of parent-child activities to print at home.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the Christmas activity pack — $4.99</a>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a></p>
+</footer>
+<script src="js/certificates.js?v=20261221a"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var CT = window.Certificates;
+  var I18N = {
+    en: { h1:'Certificate Generator',
+      lede:'Make printable award certificates for the whole class in one go. Pick an award — star student, reading champion, kindness, perfect attendance — paste the names, and print one landscape certificate per child. No sign-up, no watermark, and the names never leave your browser.',
+      preset:'Award', border:'Border', color:'Color', seal:'Gold seal',
+      title:'Certificate title', school:'School / class (optional)',
+      reason:'Reason line — say exactly what it is for',
+      date:'Date', signer:'Signed by',
+      names:'Names — one per line, up to 40 (leave empty for a blank certificate to fill in by hand)',
+      print:'Print / Save as PDF',
+      presets:{achievement:'Certificate of Achievement',star:'Star Student',reading:'Reading Champion',math:'Math Whiz',kindness:'Kindness Award',attendance:'Perfect Attendance',improved:'Most Improved',participation:'Certificate of Participation',custom:'Custom award…'},
+      borders:{classic:'Classic double frame',stars:'Stars',confetti:'Confetti dots'},
+      colors:{gold:'Gold',navy:'Navy',burgundy:'Burgundy',teal:'Teal',pink:'Pink',bw:'Black & white (save ink)'},
+      seals:{on:'Show seal',off:'No seal'},
+      dateLabel:'Date', signerLabel:'Signature',
+      status:function(n){ return n ? n + ' certificate(s) ready — one landscape page each. Tick “Background graphics” when printing.' : 'One blank certificate — print it and fill in the name by hand, or type names above.'; },
+      'how-h':'How to use it',
+      'how-p':'Certificates print landscape, one per page, sized for A4 and US Letter — leave the orientation as it is and tick “Background graphics” so the frame and seal print. Thick paper or card stock (160–250 gsm) feels like a real award and survives the trip home in a school bag. A specific reason beats a generic one: “for reading twenty books this term” is the certificate a child pins above the bed. Sign in pen after printing.',
+      'pack-h':'Want ready-made Christmas activities too?',
+      'pack-p':'The Nuonuo and Ali Christmas Family Activity Pack has 54 bilingual pages of parent-child activities to print at home.',
+      'pack-btn':'Get the Christmas activity pack — $4.99' },
+    zh: { h1:'奖状生成器',
+      lede:'一次给全班做好可打印的奖状。选好奖项——明星学员、阅读之星、友善奖、全勤奖——粘贴名单，每个孩子一张横版奖状。免注册、无水印，名单不离开你的浏览器。',
+      preset:'奖项', border:'边框', color:'颜色', seal:'金色印章',
+      title:'奖状标题', school:'学校 / 班级（可选）',
+      reason:'获奖理由——写清具体因为什么',
+      date:'日期', signer:'颁奖人',
+      names:'名单——一行一个，最多 40 个（留空则打印一张空白奖状手写填写）',
+      print:'打印 / 存为 PDF',
+      presets:{achievement:'成就奖状',star:'明星学员',reading:'阅读之星',math:'数学之星',kindness:'友善奖',attendance:'全勤奖',improved:'进步奖',participation:'参与奖状',custom:'自定义奖项…'},
+      borders:{classic:'经典双线框',stars:'星星',confetti:'彩点'},
+      colors:{gold:'金色',navy:'藏青',burgundy:'酒红',teal:'青绿',pink:'粉色',bw:'黑白（省墨）'},
+      seals:{on:'显示印章',off:'不要印章'},
+      dateLabel:'日期', signerLabel:'颁奖人签字',
+      status:function(n){ return n ? '共 ' + n + ' 张奖状，每张一页横版。打印时勾选“背景图形”。' : '一张空白奖状——打印后手写名字，或在上面输入名单。'; },
+      'how-h':'怎么用',
+      'how-p':'奖状横版打印，一页一张，适配 A4 和美式 Letter——方向不用改，勾选“背景图形”边框和印章才会印出来。用厚纸或卡纸（160–250 克）更有奖状的感觉，塞书包带回家也不易皱。理由写具体比写笼统好：“本学期读完二十本书”才是孩子愿意贴在床头的奖状。打印后用笔签字。',
+      'pack-h':'还想要现成的圣诞亲子活动？',
+      'pack-p':'《糯糯和阿栗圣诞亲子活动包》54 页中英双语亲子活动，在家打印就能玩。',
+      'pack-btn':'圣诞亲子活动包 $4.99' }
+  };
+  var lang = 'en';
+  var titleDirty = false, reasonDirty = false, dateDirty = false, signerDirty = false;
+  function todayText() {
+    var d = new Date();
+    if (lang === 'zh') return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+    return d.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+  }
+  function applyPreset() {
+    var p = CT.preset($('preset').value, lang);
+    if (!titleDirty) $('title').value = p.title;
+    if (!reasonDirty) $('reason').value = p.reason;
+  }
+  function certHtml(name) {
+    var t = I18N[lang];
+    var border = $('border').value;
+    var corner = border === 'stars' ? '★' : border === 'confetti' ? '●' : '❦';
+    var title = CT.clean($('title').value, 80) || CT.preset($('preset').value, lang).title;
+    var reason = CT.clean($('reason').value, CT.MAX_LINE);
+    var school = CT.clean($('school').value, 80);
+    var date = CT.clean($('date').value, 40);
+    var signer = CT.clean($('signer').value, 60);
+    var seal = $('seal').value === 'on' ? '<div class="cert-seal">★</div>' : '';
+    return '<div class="cert cert-' + $('color').value + ' cert-' + border + '">' +
+      '<div class="cert-frame"></div>' +
+      '<span class="cert-corner tl">' + corner + '</span><span class="cert-corner tr">' + corner + '</span>' +
+      '<span class="cert-corner bl">' + corner + '</span><span class="cert-corner br">' + corner + '</span>' +
+      '<div class="cert-inner">' +
+      '<div class="cert-school">' + CT.escapeHtml(school) + '</div>' +
+      '<div class="cert-title ' + CT.titleSizeClass(title) + '">' + CT.escapeHtml(title) + '</div>' +
+      '<div class="cert-rule"></div>' +
+      '<div class="cert-presented">' + t.presented + '</div>' +
+      (name
+        ? '<div class="cert-name ' + CT.nameSizeClass(name) + '">' + CT.escapeHtml(name) + '</div>'
+        : '<div class="cert-name cert-name-xl cert-name-blank">Name</div>') +
+      (reason ? '<div class="cert-reason">' + CT.escapeHtml(reason) + '</div>' : '') +
+      '<div class="cert-foot">' +
+      '<div class="slot"><div class="val">' + CT.escapeHtml(date) + '</div><div class="line">' + t.dateLabel + '</div></div>' +
+      seal +
+      '<div class="slot"><div class="val">' + CT.escapeHtml(signer) + '</div><div class="line">' + t.signerLabel + '</div></div>' +
+      '</div></div></div>';
+  }
+  I18N.en.presented = CT.PRESENTED.en;
+  I18N.zh.presented = CT.PRESENTED.zh;
+  function render() {
+    var names = CT.parseNames($('names').value);
+    $('sheet').innerHTML = (names.length ? names : [null]).map(certHtml).join('');
+    $('status').textContent = I18N[lang].status(names.length);
+  }
+  function fillSelect(id, map) {
+    var sel = $(id);
+    for (var i = 0; i < sel.options.length; i++) {
+      if (map[sel.options[i].value]) sel.options[i].textContent = map[sel.options[i].value];
+    }
+  }
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    fillSelect('preset', t.presets); fillSelect('border', t.borders);
+    fillSelect('color', t.colors); fillSelect('seal', t.seals);
+    if (!dateDirty) $('date').value = todayText();
+    if (!signerDirty) $('signer').value = lang === 'zh' ? '班主任' : 'Class Teacher';
+    applyPreset();
+    render();
+    document.dispatchEvent(new Event('langchange'));
+  }
+  $('preset').addEventListener('change', function () {
+    titleDirty = false; reasonDirty = false; applyPreset(); render();
+  });
+  $('title').addEventListener('input', function () { titleDirty = true; render(); });
+  $('reason').addEventListener('input', function () { reasonDirty = true; render(); });
+  $('date').addEventListener('input', function () { dateDirty = true; render(); });
+  $('signer').addEventListener('input', function () { signerDirty = true; render(); });
+  ['school','names'].forEach(function (id) { $(id).addEventListener('input', render); });
+  ['border','color','seal'].forEach(function (id) { $(id).addEventListener('change', render); });
+  $('print').addEventListener('click', function () { window.print(); });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh'; applyLang();
+  });
+  applyLang();
+})();
+</script>
+<script src="js/print-texture.js?v=20261217d"></script>
+<script src="js/nav-i18n.js?v=20261221a"></script>
+<script src="js/convert.js?v=20261220b"></script>
+<script src="../js/site-sound.js?v=20261218b"></script>
+</body>
+</html>
