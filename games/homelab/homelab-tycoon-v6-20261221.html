@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机房大亨 Homelab Tycoon — Free Idle Server Game</title>
+<meta name="description" content="Homelab Tycoon: a free idle game. Click to earn compute, buy laptops, Raspberry Pis, NAS and server racks, unlock services, automate, and prestige. No sign-up, saves in your browser.">
+<link rel="canonical" href="https://play.msntyz.com/games/homelab/">
+<meta property="og:title" content="机房大亨 Homelab Tycoon — Free Idle Server Game">
+<meta property="og:description" content="养一排发光的服务器机柜：挂机产算力、买设备、解锁服务、自动化、声望重开。免费网页版，无需注册。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/games/homelab/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://play.msntyz.com/games/homelab/img/homelab-cover-20261221.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0a0f1e;--panel:#131a30;--panel2:#1a2340;--line:#2a3560;--txt:#e8ecff;--mut:#9aa6d6;--acc:#37e0a0;--acc2:#ffb340;--bad:#ff6b7a}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(rgba(6,10,24,.72),rgba(6,10,24,.92)),url(img/homelab-bg-20261221.jpg) center top/cover fixed no-repeat,#0a0f1e;color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--acc)}
+.topnav{display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px;background:rgba(0,0,0,.35)}
+.topnav a{color:#cfe3ff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.topnav a:hover{background:rgba(255,255,255,.12)}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 60px}
+h1{margin:10px 0 2px;font-size:clamp(26px,5vw,40px);letter-spacing:.5px}
+h1 .en{color:var(--acc);font-size:.55em;display:block;letter-spacing:2px;text-transform:uppercase}
+.lede{color:var(--mut);margin:6px 0 14px;max-width:760px;line-height:1.55}
+#lang-toggle{position:fixed;top:12px;right:12px;z-index:99;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:rgba(19,26,48,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat .k{color:var(--mut);font-size:13px}
+.stat .v{font-size:24px;font-weight:800;color:var(--acc)}
+.stat .v.amber{color:var(--acc2)}
+.layout{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:14px;align-items:start}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}
+.panel{background:rgba(19,26,48,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:14px}
+.panel h2{margin:2px 0 10px;font-size:18px}
+.rack-stage{position:relative;text-align:center;padding:8px 0 4px}
+.cat{font-size:34px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.cat small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+#rack-btn{background:none;border:none;cursor:pointer;padding:6px;border-radius:18px;position:relative;-webkit-tap-highlight-color:transparent}
+#rack-btn:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+#rack-btn:active .rack{transform:scale(.985)}
+.rack{transition:transform .06s;margin:0 auto;width:min(300px,80vw);background:linear-gradient(180deg,#232c52,#141b38);border:2px solid #3a4785;border-radius:14px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.15)}
+.unit{display:flex;align-items:center;gap:8px;background:#0d1330;border:1px solid #2c3870;border-radius:8px;padding:7px 9px;margin:6px 0}
+.unit .vents{flex:1;height:14px;border-radius:3px;background:repeating-linear-gradient(90deg,#26315f 0 4px,transparent 4px 8px)}
+.led{width:9px;height:9px;border-radius:50%;background:#233;flex:none}
+.led.on{background:var(--acc);box-shadow:0 0 8px var(--acc);animation:blink 1.6s infinite}
+.led.amber.on{background:var(--acc2);box-shadow:0 0 8px var(--acc2)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.unit .nm{font-size:12px;color:var(--mut);min-width:64px;text-align:left;white-space:nowrap;overflow:hidden}
+.click-hint{color:var(--mut);font-size:14px;margin-top:8px}
+.float{position:absolute;font-weight:800;color:var(--acc);pointer-events:none;animation:rise 1s ease-out forwards;text-shadow:0 2px 6px #000;z-index:5}
+@keyframes rise{to{transform:translateY(-70px);opacity:0}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);color:#06251a;border-color:var(--acc)}
+.shop{display:grid;gap:8px}
+[hidden]{display:none!important}
+.item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:56px;font:inherit}
+.item:hover:not(:disabled){border-color:var(--acc)}
+.item:disabled{opacity:.45;cursor:not-allowed}
+.item .ic{font-size:26px;flex:none;width:38px;text-align:center}
+.item .mid{flex:1;min-width:0}
+.item .nm{font-weight:800}
+.item .ds{color:var(--mut);font-size:13px;line-height:1.4}
+.item .own{font-size:22px;font-weight:800;color:var(--mut);min-width:44px;text-align:right}
+.item .cost{font-weight:800;color:var(--acc2);white-space:nowrap}
+.item .cost.cant{color:var(--bad)}
+.neg{color:var(--bad);font-weight:800}
+.pos{color:var(--acc);font-weight:700}
+.item.done{opacity:.65}
+.badge{display:inline-block;background:rgba(55,224,160,.15);color:var(--acc);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;margin-left:6px}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ach{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;opacity:.45}
+.ach.got{opacity:1;border-color:var(--acc2)}
+.ach .ic{font-size:24px}
+.ach .nm{font-weight:800;font-size:14px}
+.ach .ds{color:var(--mut);font-size:12px;line-height:1.4}
+.big-btn{background:var(--acc);color:#06251a;border:none;border-radius:12px;padding:13px 20px;min-height:48px;font-weight:800;font-size:16px;cursor:pointer}
+.big-btn:disabled{opacity:.45;cursor:not-allowed}
+.ghost-btn{background:none;color:var(--mut);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;font:inherit}
+.note{color:var(--mut);font-size:13px;line-height:1.6}
+#toasts{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:200;display:grid;gap:8px;width:min(92vw,420px)}
+.toast{background:#1d2a52;border:1px solid var(--acc2);border-radius:12px;padding:11px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:pop .25s ease-out}
+@keyframes pop{from{transform:translateY(10px);opacity:0}}
+.modal-bg{position:fixed;inset:0;background:rgba(4,6,16,.72);z-index:300;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;max-width:440px;width:100%;padding:22px;text-align:center}
+.modal .big{font-size:34px;font-weight:900;color:var(--acc)}
+footer{color:var(--mut);font-size:13px;margin-top:26px;line-height:1.7}
+.goal-bar{background:linear-gradient(90deg,rgba(55,224,160,.18),rgba(255,179,64,.14));border:1px solid var(--line);border-radius:12px;padding:9px 14px;margin:0 0 12px;font-weight:700}
+.tab .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bad);margin-left:6px;vertical-align:2px}
+.item .bar{height:5px;background:#0d1330;border-radius:99px;margin-top:5px;overflow:hidden}
+.item .bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(55,224,160,.0)}50%{box-shadow:0 0 0 3px rgba(55,224,160,.35)}}
+.item.can{border-color:var(--acc);animation:pulse 1.6s infinite}
+.cat{font-size:48px;margin-bottom:0;position:relative;z-index:2}
+@media(max-width:820px){
+ .lede{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .stats{grid-template-columns:repeat(4,1fr);position:sticky;top:52px;z-index:60;background:rgba(10,15,30,.92);padding:6px 0}
+ .stat{padding:7px 8px}.stat .v{font-size:17px}.stat .k{font-size:11px}
+ h1{font-size:26px}
+ .topnav{padding:4px 170px 4px 4px}.topnav a{font-size:13px;padding:8px 8px}
+}
+@media(prefers-reduced-motion:reduce){.led.on,.float,.toast,.item.can{animation:none}}
+
+.hero{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.55);margin:8px 0 4px;position:relative}
+.hero img{display:block;width:100%;height:clamp(150px,28vw,280px);object-fit:cover;object-position:center 38%}
+.hero figcaption{position:absolute;left:12px;bottom:10px;background:rgba(4,8,20,.72);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+#sound-toggle{position:fixed;top:12px;right:86px;z-index:99;background:#131a30;border:1.5px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 14px;min-height:44px;font-weight:700;cursor:pointer}
+.rack{box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 34px rgba(55,224,160,.18),inset 0 1px 0 rgba(255,255,255,.15)}
+@media(max-width:820px){.hero img{height:88px}#sound-toggle{right:76px;padding:7px 10px}}
+.power-bar{background:rgba(19,26,48,.88);border:1px solid var(--line);border-radius:12px;padding:9px 14px;margin:0 0 12px;font-weight:700;line-height:1.6}
+.power-bar .warn{color:var(--bad)}
+.power-bar button{margin-left:8px}
+.daily{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.daily .task{flex:1;min-width:150px;background:rgba(19,26,48,.88);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px}
+.daily .task.done{border-color:var(--acc)}
+.daily button{margin-top:6px}
+.event-opts{display:grid;gap:8px;margin-top:14px;text-align:left}
+.event-opts button{width:100%}
+.rack.hot{box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 34px rgba(255,107,122,.45)}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="./">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="../about.html">About</a></nav>
+<button id="sound-toggle" type="button" aria-label="声音开关 Sound on or off" aria-pressed="false">🔇 声音</button><button id="lang-toggle" type="button">EN</button>
+<div class="wrap">
+  <h1><span data-zh="机房大亨" data-en="Homelab Tycoon">机房大亨</span><span class="en">Idle Server Game</span></h1>
+  <p class="lede" data-zh="点机柜赚算力，买旧笔记本、树莓派、NAS 和服务器机柜，解锁文件存储、影音库、智能家居和 AI 模型，自动化脚本替你干活，最后声望重开换永久加成。免费网页原型，进度自动存在浏览器里，关掉页面也有离线收益（最多 8 小时、一半效率，文件存储服务可延到 16 小时）。设备要耗电、会发热：电费从产出里扣，散热不够会降频，扩产前先想清楚。随机运维事件三选一，你的决定影响机房。" data-en="Click the rack to earn compute. Buy old laptops, Raspberry Pis, a NAS and server racks, unlock file storage, a media library, smart home and AI models, let automation scripts do the work, then prestige for a permanent boost. Free web prototype — progress auto-saves in your browser, with offline earnings (up to 8 hours at half rate, 16 with File Storage). Gear draws power and makes heat: electricity is deducted from output and weak cooling throttles you, so expand with a plan. Random ops events give you three choices — your call matters.">点机柜赚算力，买旧笔记本、树莓派、NAS 和服务器机柜，解锁文件存储、影音库、智能家居和 AI 模型，自动化脚本替你干活，最后声望重开换永久加成。免费网页原型，进度自动存在浏览器里，关掉页面也有离线收益（最多 8 小时、一半效率）。</p>
+
+  <figure class="hero"><img src="img/homelab-bg-20261221.jpg" alt="Cozy homelab with glowing server racks and a cat sleeping on top" loading="eager"><figcaption>🐱 猫在机柜上监工 · Cat on duty</figcaption></figure>
+  <div class="stats">
+    <div class="stat"><div class="k" data-zh="⚡ 算力" data-en="⚡ Compute">⚡ 算力</div><div class="v" id="st-compute">0</div></div>
+    <div class="stat"><div class="k" data-zh="每秒净产出（扣电费）" data-en="Net /s (after bill)">每秒产出</div><div class="v" id="st-cps">0</div></div>
+    <div class="stat"><div class="k" data-zh="每次点击" data-en="Per click">每次点击</div><div class="v" id="st-click">1</div></div>
+    <div class="stat"><div class="k" data-zh="声望芯片（每片 +15%）" data-en="Prestige chips (+15% each)">声望芯片（每片 +15%）</div><div class="v amber" id="st-chips">0</div></div>
+  </div>
+
+  <div class="goal-bar" id="goal-bar"></div>
+  <div class="power-bar" id="power-bar"></div>
+  <div class="daily" id="daily"></div>
+  <div class="layout">
+    <section class="panel rack-stage" aria-label="Server rack">
+      
+      <div class="click-hint" id="click-hint" style="font-weight:800;color:var(--acc2)"></div>
+      <button id="rack-btn" type="button" aria-label="Click the server rack to earn compute">
+        <div class="rack" id="rack"></div>
+      </button>
+      <p class="note" id="era-note"></p>
+    </section>
+
+    <section class="panel">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="gen" aria-selected="true" data-zh="🖥️ 设备" data-en="🖥️ Gear">🖥️ 设备</button>
+        <button class="tab" role="tab" data-tab="upg" aria-selected="false" data-zh="⚙️ 升级与服务" data-en="⚙️ Upgrades">⚙️ 升级与服务</button>
+        <button class="tab" role="tab" data-tab="ach" aria-selected="false" data-zh="🏆 成就" data-en="🏆 Achievements">🏆 成就</button>
+        <button class="tab" role="tab" data-tab="pre" aria-selected="false" data-zh="♻️ 声望重开" data-en="♻️ Prestige">♻️ 声望重开</button>
+      </div>
+      <div id="tab-gen" class="shop"></div>
+      <div id="tab-upg" class="shop" hidden></div>
+      <div id="tab-ach" hidden><div class="ach-grid" id="ach-grid"></div></div>
+      <div id="tab-pre" hidden>
+        <p class="note" data-zh="重开会清掉算力、设备和升级，但每片声望芯片永久 +15% 全部产出。芯片按本轮总算力计算，攒得越多一次拿得越多。" data-en="Prestiging resets compute, gear and upgrades, but each chip permanently boosts all output by 15%. Chips are based on this run's total compute — the longer you wait, the more you get at once.">重开会清掉算力、设备和升级，但每片声望芯片永久 +15% 全部产出。芯片按本轮总算力计算，攒得越多一次拿得越多。</p>
+        <p id="pre-info" style="font-weight:800"></p>
+        <button class="big-btn" id="pre-btn" type="button"></button>
+        <hr style="border-color:var(--line);margin:20px 0">
+        <p class="note" data-zh="存档只存在这台设备的浏览器里。换设备或清缓存会丢档。" data-en="Your save lives only in this browser. Clearing site data will erase it.">存档只存在这台设备的浏览器里。换设备或清缓存会丢档。</p>
+        <button class="ghost-btn" id="wipe-btn" type="button" data-zh="删除存档重来" data-en="Delete save">删除存档重来</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p data-zh="这是免费原型版，用来验证好不好玩。完整版计划：桌面陪伴模式（机柜贴屏幕底部）、更多时代与升级、离线收益拉满。如果想玩完整版，或者有想法，欢迎留言告诉我们——试玩的人越多，我们越有动力做完。" data-en="This is a free prototype to test whether it's fun. The full version plans a desktop companion mode (rack docked at the bottom of your screen), more eras and upgrades, and full offline earnings. Want the full version? Tell us — the more players, the more reason to finish it.">这是免费原型版，用来验证好不好玩。完整版计划：桌面陪伴模式（机柜贴屏幕底部）、更多时代与升级、离线收益拉满。如果想玩完整版，或者有想法，欢迎留言告诉我们——试玩的人越多，我们越有动力做完。</p>
+    <p class="note">背景图由 AI 生成 · AI-generated artwork</p><p><a href="./" data-zh="← 回小游戏大厅" data-en="← Back to games hall">← 回小游戏大厅</a> · <a href="../printable/" data-zh="免费打印练习纸" data-en="Free printables">免费打印练习纸</a></p>
+  </footer>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<div class="modal-bg" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-title">
+  <div class="modal">
+    <div style="font-size:40px" id="event-ic" aria-hidden="true">⚠️</div>
+    <h2 id="event-title"></h2>
+    <p class="note" id="event-text"></p>
+    <div class="event-opts" id="event-opts"></div>
+  </div>
+</div>
+<div class="modal-bg" id="offline-modal" role="dialog" aria-modal="true" aria-labelledby="offline-title">
+  <div class="modal">
+    <div style="font-size:40px" aria-hidden="true">🌙</div>
+    <h2 id="offline-title" data-zh="你不在的时候，机房没闲着" data-en="Your homelab kept working">你不在的时候，机房没闲着</h2>
+    <p class="note" id="offline-text"></p>
+    <div class="big" id="offline-amt">+0</div>
+    <p><button class="big-btn" id="offline-ok" type="button" data-zh="收下" data-en="Collect">收下</button></p>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ===== data ===== */
+var GENS=[
+ {id:"laptop",watt:15,bill:0.05,ic:"💻",zh:"旧笔记本",en:"Old Laptop",dz:"退役笔记本，装个 Linux 还能跑",de:"A retired laptop running Linux",cost:15,cps:0.5},
+ {id:"pi",watt:5,bill:0.1,ic:"🍓",zh:"树莓派",en:"Raspberry Pi",dz:"巴掌大的小板子，功耗低得离谱",de:"Tiny board, absurdly low power draw",cost:120,cps:2},
+ {id:"nas",watt:40,bill:1,ic:"🗄️",zh:"NAS 存储",en:"NAS Storage",dz:"全家照片和电影都有家了",de:"A home for every photo and movie",cost:900,cps:8},
+ {id:"rack",watt:250,bill:6,ic:"🖥️",zh:"机柜服务器",en:"Rack Server",dz:"二手企业级服务器，风扇声浪拉满",de:"Used enterprise server, fans at full song",cost:6000,cps:35},
+ {id:"gpu",watt:600,bill:40,ic:"🎮",zh:"GPU 工作站",en:"GPU Workstation",dz:"本地跑大模型，不用看云厂商脸色",de:"Run big models locally, no cloud bills",cost:40000,cps:180},
+ {id:"virt",watt:1200,bill:250,ic:"☁️",zh:"虚拟化集群",en:"Virtualization Cluster",dz:"一台顶十台，虚拟机随便开",de:"One box, ten machines, VMs for days",cost:250000,cps:900},
+ {id:"ai",watt:5000,bill:1600,ic:"🤖",zh:"AI 推理机房",en:"AI Inference Room",dz:"整面墙都在做推理，电表在哭",de:"A whole wall doing inference; the meter weeps",cost:1600000,cps:5000},
+ {id:"edge",watt:30000,bill:10500,ic:"🏭",zh:"边缘数据中心",en:"Edge Datacenter",dz:"你已经不是玩家了，你是基础设施",de:"You're not a hobbyist anymore. You're infrastructure",cost:12000000,cps:30000}
+];
+var UPGS=[
+ {id:"click1",ic:"🖱️",zh:"运维手感",en:"Ops Touch",dz:"每第 10 次点击暴击 ×10（可见连击）",de:"Every 10th click crits ×10",cost:100,req:function(s){return s.clicks>=25},reqZh:"点击 25 次后解锁",reqEn:"Unlocks at 25 clicks",apply:function(s){s.critEvery=10}},
+ {id:"svc-files",ic:"📁",zh:"服务：文件存储",en:"Service: File Storage",dz:"真功能：离线收益上限 8 小时 → 16 小时",de:"Real feature: offline cap 8h → 16h",cost:1000,req:function(s){return s.owned.nas>=1},reqZh:"拥有 NAS 后解锁",reqEn:"Unlocks with a NAS",apply:function(s){s.offlineCapH=16}},
+ {id:"cool1",ic:"🌀",zh:"散热：机柜风扇墙",en:"Cooling: Fan Wall",dz:"散热上限 +400W，缓解过热降频（功耗超过上限仍会降频）",de:"Cooling capacity +400W; still throttles if power draw exceeds capacity",cost:1500,req:function(s){return totalOwned(s)>=5},reqZh:"拥有 5 台设备后解锁",reqEn:"Unlocks at 5 gear owned",apply:function(s){s.coolCap+=400}},
+ {id:"click2",ic:"⌨️",zh:"快捷键大师",en:"Shortcut Master",dz:"连点攒连击层数，每层基础点击 +10%，停手衰减",de:"Rapid clicks build combo stacks, +10% click each",cost:2500,req:function(s){return s.clicks>=150},reqZh:"点击 150 次后解锁",reqEn:"Unlocks at 150 clicks",apply:function(s){s.comboOn=true}},
+ {id:"svc-media",ic:"🎬",zh:"服务：影音库",en:"Service: Media Library",dz:"真功能：每日签到领最高约 30 分钟基础净产出（封顶为设备投入 50%，有保底）",de:"Real feature: daily check-in worth up to about 30 min of base net output (capped at 50% of gear value, with a floor)",cost:12000,req:function(s){return s.owned.rack>=1},reqZh:"拥有机柜服务器后解锁",reqEn:"Unlocks with a rack server",apply:function(s){s.checkinOn=true}},
+ {id:"solar",ic:"☀️",zh:"节能：阳台太阳能板",en:"Solar Panels",dz:"电费永久 -30%",de:"Electricity bill -30% forever",cost:20000,req:function(s){return totalOwned(s)>=15},reqZh:"拥有 15 台设备后解锁",reqEn:"Unlocks at 15 gear owned",apply:function(s){s.billMult*=0.7}},
+ {id:"auto1",ic:"📜",zh:"自动化脚本",en:"Automation Scripts",dz:"点击额外获得每秒净产出的 5%",de:"Clicks also grant 5% of your net per-second output",cost:30000,req:function(s){return totalOwned(s)>=25},reqZh:"拥有 25 台设备后解锁",reqEn:"Unlocks at 25 gear owned",apply:function(s){s.clickCpsPct+=0.05}},
+ {id:"cool2",ic:"❄️",zh:"散热：专用空调",en:"Cooling: Dedicated AC",dz:"散热上限 +3000W（功耗超过上限仍会降频）",de:"Cooling capacity +3000W (still throttles above capacity)",cost:80000,req:function(s){return s.owned.gpu>=1},reqZh:"拥有 GPU 工作站后解锁",reqEn:"Unlocks with a GPU workstation",apply:function(s){s.coolCap+=3000}},
+ {id:"svc-home",ic:"🏠",zh:"服务：智能家居",en:"Service: Smart Home",dz:"真功能：运维事件自动选标了安全项的选项处理（可开关，余额不够不硬扣）",de:"Real feature: auto-picks the marked safe option (toggleable, never overdraws)",cost:120000,req:function(s){return s.owned.virt>=1},reqZh:"拥有虚拟化集群后解锁",reqEn:"Unlocks with a virtualization cluster",apply:function(s){s.autoEventOn=true}},
+ {id:"click3",ic:"🦾",zh:"机械臂运维",en:"Robotic Arm Ops",dz:"真功能：自动点击机柜，每秒 2 次",de:"Real feature: auto-clicks the rack 2×/s",cost:200000,req:function(s){return s.clicks>=600},reqZh:"点击 600 次后解锁",reqEn:"Unlocks at 600 clicks",apply:function(s){s.autoClick=2}},
+ {id:"peak",ic:"🌙",zh:"节能：峰谷电价调度",en:"Off-Peak Scheduling",dz:"电费再 -25%，事件里电费涨价选项免费",de:"Bill -25% more; price-hike events become free",cost:400000,req:function(s){return totalOwned(s)>=40},reqZh:"拥有 40 台设备后解锁",reqEn:"Unlocks at 40 gear owned",apply:function(s){s.billMult*=0.75;s.peakOn=true}},
+ {id:"svc-ai",ic:"🧠",zh:"服务：AI 模型",en:"Service: AI Models",dz:"真功能：按边际净收益标出回本最快设备 + 自动购买（可开关，不买负收益）",de:"Real feature: highlights best marginal-ROI gear + optional auto-buy (never buys negative-return gear)",cost:900000,req:function(s){return s.owned.ai>=1},reqZh:"拥有 AI 推理机房后解锁",reqEn:"Unlocks with an AI inference room",apply:function(s){s.aiOn=true}},
+ {id:"cool3",ic:"💧",zh:"散热：液冷回路",en:"Cooling: Liquid Loop",dz:"散热上限 +40000W（功耗超过上限仍会降频）",de:"Cooling capacity +40000W (still throttles above capacity)",cost:1500000,req:function(s){return s.owned.ai>=1},reqZh:"拥有 AI 推理机房后解锁",reqEn:"Unlocks with an AI inference room",apply:function(s){s.coolCap+=40000}},
+ {id:"auto2",ic:"🤖",zh:"全自动运维",en:"Full Auto-Ops",dz:"点击额外获得每秒净产出的 10%",de:"Clicks also grant 10% of your net per-second output",cost:3000000,req:function(s){return totalOwned(s)>=60},reqZh:"拥有 60 台设备后解锁",reqEn:"Unlocks at 60 gear owned",apply:function(s){s.clickCpsPct+=0.10}}
+];
+var ACHS=[
+ {id:"a1",ic:"👆",zh:"第一次开机",en:"First Boot",dz:"点击机柜 1 次",de:"Click the rack once",test:function(s){return s.clicks>=1}},
+ {id:"a2",ic:"💻",zh:"第一台设备",en:"First Machine",dz:"买下第一台设备",de:"Buy your first gear",test:function(s){return totalOwned(s)>=1}},
+ {id:"a3",ic:"🧮",zh:"小有规模",en:"Getting Serious",dz:"累计算力达到 10,000",de:"Earn 10,000 total compute",test:function(s){return s.totalAll>=10000}},
+ {id:"a4",ic:"🗄️",zh:"数据有家了",en:"Data Has a Home",dz:"拥有 NAS",de:"Own a NAS",test:function(s){return s.owned.nas>=1}},
+ {id:"a5",ic:"🔊",zh:"风扇交响乐",en:"Fan Symphony",dz:"拥有机柜服务器",de:"Own a rack server",test:function(s){return s.owned.rack>=1}},
+ {id:"a6",ic:"🏘️",zh:"设备成群",en:"A Small Fleet",dz:"拥有 25 台设备",de:"Own 25 gear",test:function(s){return totalOwned(s)>=25}},
+ {id:"a7",ic:"💰",zh:"百万算力",en:"Millionaire",dz:"累计算力达到 1,000,000",de:"Earn 1,000,000 total compute",test:function(s){return s.totalAll>=1000000}},
+ {id:"a8",ic:"🤖",zh:"本地大模型",en:"Local LLM",dz:"拥有 AI 推理机房",de:"Own an AI inference room",test:function(s){return s.owned.ai>=1}},
+ {id:"a9",ic:"♻️",zh:"东山再起",en:"Reboot & Rebuild",dz:"声望重开 1 次",de:"Prestige once",test:function(s){return s.prestiges>=1}},
+ {id:"a10",ic:"🏭",zh:"基础设施",en:"Infrastructure",dz:"拥有边缘数据中心",de:"Own an edge datacenter",test:function(s){return s.owned.edge>=1}},
+ {id:"a11",ic:"🖱️",zh:"腱鞘炎警告",en:"RSI Warning",dz:"累计点击 1,000 次",de:"Click 1,000 times",test:function(s){return s.clicks>=1000}},
+ {id:"a13",ic:"🛠️",zh:"运维老手",en:"Ops Veteran",dz:"处理 5 次运维事件",de:"Handle 5 ops events",test:function(s){return (s.eventsDone||0)>=5}},
+ {id:"a14",ic:"🌡️",zh:"散热自由",en:"Cooling Freedom",dz:"散热上限达到 3000W",de:"Reach 3000W cooling capacity",test:function(s){return (s.coolCap||0)>=3000}},
+ {id:"a12",ic:"🌌",zh:"亿级机房",en:"Hundred-Million Club",dz:"累计算力达到 100,000,000",de:"Earn 100,000,000 total compute",test:function(s){return s.totalAll>=100000000}}
+];
+var ERAS=[
+ {min:0,zh:"时代：旧电脑角落",en:"Era: The Old-PC Corner"},
+ {min:3000,zh:"时代：正经机柜",en:"Era: A Proper Rack"},
+ {min:1600000,zh:"时代：小机房",en:"Era: The Mini Datacenter"}
+];
+var GROWTH=1.15, CHIP_BONUS=0.15, PRESTIGE_BASE=500000;
+var SAVE_KEY="homelab-tycoon-v1";
+
+/* ===== state ===== */
+function freshState(){var o={};GENS.forEach(function(g){o[g.id]=0});
+ return {compute:0,totalRun:0,totalAll:0,clicks:0,owned:o,bought:{},clickMult:1,globalMult:1,clickCpsPct:0,chips:0,prestiges:0,ach:{},lastSeen:Date.now(),coolCap:120,billMult:1,offlineCapH:8,critEvery:0,comboOn:false,checkinOn:false,autoEventOn:false,autoClick:0,peakOn:false,aiOn:false,eventsDone:0,autoEvent:true,autoBuy:false,checkinDay:'',dailyDay:'',daily:{clicks:0,buys:0,events:0},dailyClaimed:{},saveVer:3,migratedV3:false,playStartedAt:Date.now(),tempCoolAmt:0,tempCoolUntil:0,downUntil:0,downMult:1,buffUntil:0,buffMult:1};}
+var S=freshState();
+var combo=0,comboAt=0,nextEventAt=Date.now()+75000,eventOpen=false,pendingEvent=false,lastBuyAt=0,migrationInfo=null,modalQueue=[],eventPriceBase=null;
+function totalOwned(s){var n=0;GENS.forEach(function(g){n+=s.owned[g.id]||0});return n;}
+function chipMult(s){return 1+s.chips*CHIP_BONUS;}
+function totalWatt(s){var w=0;GENS.forEach(function(g){w+=(s.owned[g.id]||0)*g.watt});return w;}
+function effectiveCoolCap(s,now){now=now||Date.now();return s.coolCap+((s.tempCoolUntil&&now<s.tempCoolUntil)?(s.tempCoolAmt||0):0);}
+function applyTempCool(s,now){now=now||Date.now();var amt=Math.floor(s.coolCap*0.5);
+ if(s.tempCoolUntil&&now<s.tempCoolUntil)amt=Math.max(amt,s.tempCoolAmt||0);
+ s.tempCoolAmt=amt;s.tempCoolUntil=now+300000;return amt;}
+function heatMult(s){var w=totalWatt(s),cap=effectiveCoolCap(s);if(w<=cap)return 1;return Math.max(0.5,cap/w);}
+/* 常驻散热口径：决策（边际/目标/AI）只看常驻散热 s.coolCap，剔除临时强冷，避免强冷一过期决策就翻车 */
+function heatMultPerm(s){var w=totalWatt(s),cap=s.coolCap;if(w<=cap)return 1;return Math.max(0.5,cap/w);}
+function grossCps(s){var base=0;GENS.forEach(function(g){base+=(s.owned[g.id]||0)*g.cps});return base*s.globalMult*chipMult(s)*heatMult(s);}
+function grossCpsPerm(s){var base=0;GENS.forEach(function(g){base+=(s.owned[g.id]||0)*g.cps});return base*s.globalMult*chipMult(s)*heatMultPerm(s);}
+function billCps(s){var b=0;GENS.forEach(function(g){b+=(s.owned[g.id]||0)*g.bill});return b*s.globalMult*chipMult(s)*s.billMult;}
+function baseNetCps(s){return Math.max(0,grossCps(s)-billCps(s));}
+function baseNetCpsPerm(s){return Math.max(0,grossCpsPerm(s)-billCps(s));}
+function cps(s){var net=baseNetCps(s),now=Date.now();
+ if(s.downUntil&&now<s.downUntil)net*=(s.downMult==null?1:s.downMult);
+ if(s.buffUntil&&now<s.buffUntil)net*=(s.buffMult==null?1:s.buffMult);
+ return net;}
+/* 边际净收益：多买一台后净产出变化（含电费+过热降频；只用常驻散热，不含临时强冷/停机/buff） */
+function marginalNet(g,s){var o={},k;for(k in s.owned)o[k]=s.owned[k];o[g.id]=(o[g.id]||0)+1;
+ var s2={},k2;for(k2 in s)s2[k2]=s[k2];s2.owned=o;
+ return baseNetCpsPerm(s2)-baseNetCpsPerm(s);}
+function bestRoiFor(s){var best=null,bv=1e18;GENS.forEach(function(g){var m=marginalNet(g,s);if(m<=0)return;var v=genCost(g,s)/m;if(v<bv){bv=v;best=g.id;}});return best;}
+/* 目标条选品：过热（功耗>常驻散热）且有已解锁未买散热时，先推最便宜散热；
+   否则推边际净>0 的最便宜设备；全≤0 推停扩产（散热未解锁时附带解锁信息） */
+function goalPickFor(s){
+ var cool=null,locked=null;
+ UPGS.forEach(function(u){if(u.id.indexOf("cool")!==0||(s.bought&&s.bought[u.id]))return;
+  if(u.req(s)){if(!cool||u.cost<cool.cost)cool=u;}
+  else if(!locked||u.cost<locked.cost)locked=u;});
+ if(totalWatt(s)>s.coolCap&&cool)return {type:"cooling",u:cool,cost:cool.cost};
+ var best=null;
+ GENS.forEach(function(g){if(marginalNet(g,s)<=0)return;var c=genCost(g,s);
+  if(!best||c<best.cost)best={type:"gear",g:g,cost:c};});
+ if(best)return best;
+ return {type:"stop",u:locked};}
+function equipValue(s){var v=0;GENS.forEach(function(g){var n=s.owned[g.id]||0;if(n>0)v+=g.cost*(Math.pow(GROWTH,n)-1)/(GROWTH-1);});return v;}
+/* 每日奖励封顶挂钩进度：不超过设备总投入的 50%（保底 25），新手不能白拿大额 */
+function rewardCapFor(s){return Math.max(25,equipValue(s)*0.5);}
+/* 基础点击值：与 clickVal 同口径但净产出部分用 baseNetCps，不吃临时 buff/停机 */
+function clickValBase(s){var base=s.clickMult*chipMult(s);if(S&&s.comboOn)base*=1+Math.min(combo,20)*0.1;return base+baseNetCps(s)*s.clickCpsPct;}
+/* 每日奖励：baseNetCps×600 口径（buff/停机不影响），封顶不变 */
+function dailyRewardFor(s){var raw=Math.max(clickValBase(s)*100,baseNetCps(s)*600);
+ return Math.min(raw,rewardCapFor(s));}
+/* 签到：基础净产出口径（不吃临时 buff/停机），封顶与每日任务一致 */
+function checkinRewardFor(s){var raw=Math.max(clickValBase(s)*100,baseNetCps(s)*1800);
+ return Math.min(raw,rewardCapFor(s));}
+function offlineGainFor(s,elapsedSec){return cps(s)*Math.min(elapsedSec,(s.offlineCapH||8)*3600)*0.5;}
+/* 旧版(v1)倍率升级折算：同 ID 升级在新版改成新玩法，旧倍率一次性折算补偿 */
+var OLD_MULT={"svc-files":1.5,"svc-media":1.5,"svc-home":1.5,"svc-ai":2};
+var OLD_CLICK={"click1":2,"click2":2,"click3":3};
+function migrationCompFor(s,bought){var og=1,oc=1,k;
+ for(k in OLD_MULT)if(bought&&bought[k])og*=OLD_MULT[k];
+ for(k in OLD_CLICK)if(bought&&bought[k])oc*=OLD_CLICK[k];
+ if(og<=1&&oc<=1)return {comp:0,oldGlobal:og,oldClick:oc};
+ var base=0;GENS.forEach(function(g){base+=(s.owned[g.id]||0)*g.cps;});
+ var raw=base*chipMult(s)*(og-1)*1800+(oc-1)*200;
+ var cap=Math.max(50,equipValue(s));
+ return {comp:Math.floor(Math.min(raw,cap)),oldGlobal:og,oldClick:oc};}
+function applyMigration(s,now){if(s.migratedV3||s.saveVer>=3)return null;
+ var r=migrationCompFor(s,s.bought);
+ s.saveVer=3;s.migratedV3=true;
+ if(r.comp>0){s.compute+=r.comp;s.totalRun+=r.comp;s.totalAll+=r.comp;}
+ return {comp:r.comp,oldGlobal:r.oldGlobal,oldClick:r.oldClick,overheat:totalWatt(s)>effectiveCoolCap(s,now),watt:totalWatt(s),cool:effectiveCoolCap(s,now)};}
+/* 事件门控：首事件等 NAS 或开局 5 分钟；手动购买后 30 秒缓冲（AI 自动购买不刷新 lastBuyAt）；弹窗打开时排队 */
+function eventGate(s,now,lastBuy,modalOpen){
+ if(modalOpen)return "queue";
+ if((s.eventsDone||0)===0&&!(s.owned.nas>=1)&&now-(s.playStartedAt||now)<300000)return "first";
+ if(lastBuy&&now-lastBuy<30000)return "buffer";
+ return "ok";}
+function prestigeKeep(s,gain){var n=freshState();
+ n.chips=s.chips+gain;n.prestiges=s.prestiges+1;n.totalAll=s.totalAll;n.clicks=s.clicks;
+ n.ach=s.ach;n.eventsDone=s.eventsDone;n.saveVer=3;n.migratedV3=!!s.migratedV3;
+ n.playStartedAt=s.playStartedAt||Date.now();
+ n.dailyDay=s.dailyDay;n.daily=s.daily;n.dailyClaimed=s.dailyClaimed;n.checkinDay=s.checkinDay;
+ n.autoEvent=s.autoEvent;n.autoBuy=s.autoBuy;return n;}
+function clickVal(s){var base=s.clickMult*chipMult(s);if(S&&s.comboOn)base*=1+Math.min(combo,20)*0.1;return base+cps(s)*s.clickCpsPct;}
+function genCost(g,s){return Math.ceil(g.cost*Math.pow(GROWTH,s.owned[g.id]||0));}
+function chipsFor(s){return Math.floor(Math.sqrt(s.totalRun/PRESTIGE_BASE));}
+
+/* ===== i18n ===== */
+var lang="zh";
+try{var savedLang=localStorage.getItem("play-lang");if(savedLang==="en"||savedLang==="zh")lang=savedLang;
+ else if(!/^zh/i.test(navigator.language||""))lang="en";}catch(e){}
+function t(zh,en){return lang==="zh"?zh:en;}
+function fmt(n){
+ if(!isFinite(n))return "∞";
+ if(n<1000)return (Math.floor(n*10)/10).toString().replace(/\.0$/,"");
+ var units=["K","M","B","T","Qa","Qi"],u=-1;
+ while(n>=1000&&u<units.length-1){n/=1000;u++;}
+ if(n>=999.95&&u<units.length-1){n/=1000;u++;}
+ var str=n>=100?n.toFixed(0):n>=10?n.toFixed(1):n.toFixed(2);
+ if(str.indexOf(".")>=0)str=str.replace(/0+$/,"").replace(/\.$/,"");
+ return str+units[u];
+}
+/* 边际净显示：小数值保留 2 位小数；四舍五入到 0 时显示 0.00，绝不出现 -0 / -0.00 */
+function fmtMarginal(n){
+ if(!isFinite(n))return "∞";
+ var r=Math.round(n*100)/100;
+ if(r===0)return "0.00";
+ if(Math.abs(r)<1000)return r.toFixed(2);
+ return (r<0?"-":"")+fmt(Math.abs(r));
+}
+function $(id){return document.getElementById(id);}
+
+/* ===== save/load ===== */
+function save(){S.lastSeen=Date.now();try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
+function load(){
+ try{var raw=localStorage.getItem(SAVE_KEY);if(!raw)return 0;
+  var d=JSON.parse(raw),f=freshState();
+  ["compute","totalRun","totalAll","clicks","chips","prestiges","eventsDone"].forEach(function(k){
+   if(typeof d[k]==="number"&&isFinite(d[k])&&d[k]>=0)f[k]=d[k];});
+  if(d.owned&&typeof d.owned==="object")GENS.forEach(function(g){
+   var v=d.owned[g.id];f.owned[g.id]=(typeof v==="number"&&isFinite(v)&&v>0)?Math.floor(v):0;});
+  if(d.bought&&typeof d.bought==="object")f.bought=d.bought;
+  if(d.ach&&typeof d.ach==="object")f.ach=d.ach;
+  ["autoEvent","autoBuy","migratedV3"].forEach(function(k){if(typeof d[k]==="boolean")f[k]=d[k];});
+  if(typeof d.saveVer==="number"&&isFinite(d.saveVer))f.saveVer=d.saveVer;else f.saveVer=1;
+  ["playStartedAt","tempCoolAmt","tempCoolUntil","downUntil","buffUntil"].forEach(function(k){
+   if(typeof d[k]==="number"&&isFinite(d[k])&&d[k]>=0)f[k]=d[k];});
+  if(typeof d.downMult==="number"&&isFinite(d.downMult))f.downMult=Math.min(1,Math.max(0,d.downMult));
+  if(typeof d.buffMult==="number"&&isFinite(d.buffMult))f.buffMult=Math.min(3,Math.max(1,d.buffMult));
+  var nowMs=Date.now();
+  if(!(f.tempCoolUntil>nowMs)){f.tempCoolAmt=0;f.tempCoolUntil=0;}
+  if(!(f.downUntil>nowMs)){f.downUntil=0;f.downMult=1;}
+  if(!(f.buffUntil>nowMs)){f.buffUntil=0;f.buffMult=1;}
+  if(typeof d.playStartedAt!=="number")f.playStartedAt=(typeof d.lastSeen==="number"?d.lastSeen:nowMs);
+  if(typeof d.checkinDay==="string")f.checkinDay=d.checkinDay;
+  if(typeof d.dailyDay==="string")f.dailyDay=d.dailyDay;
+  if(d.daily&&typeof d.daily==="object")f.daily=d.daily;
+  if(d.dailyClaimed&&typeof d.dailyClaimed==="object")f.dailyClaimed=d.dailyClaimed;
+  if(typeof d.lastSeen==="number"&&isFinite(d.lastSeen))f.lastSeen=d.lastSeen;
+  S=f;
+  UPGS.forEach(function(u){if(S.bought[u.id])u.apply(S);});
+  var elapsed=(Date.now()-(S.lastSeen||Date.now()))/1000;
+  migrationInfo=applyMigration(S,Date.now());
+  if(migrationInfo)save();
+  if(elapsed>60&&cps(S)>0){
+    var gain=offlineGainFor(S,elapsed);
+    S.compute+=gain;S.totalRun+=gain;S.totalAll+=gain;
+    return {gain:gain,mins:Math.floor(elapsed/60)};
+  }
+ }catch(e){}
+ return 0;
+}
+
+/* ===== render ===== */
+function buildRack(){
+ var rack=$("rack");rack.innerHTML="";
+ GENS.forEach(function(g,i){
+  var u=document.createElement("div");u.className="unit";
+  var owned=S.owned[g.id]>0||i===0;
+  u.innerHTML='<span class="led'+(owned?" on":"")+'" style="animation-delay:'+(i*0.23)+'s"></span>'+
+   '<span class="led amber'+(owned?" on":"")+'" style="animation-delay:'+(i*0.37+0.5)+'s"></span>'+
+   '<span class="vents"></span><span class="nm">'+(S.owned[g.id]>0?t(g.zh,g.en)+" ×"+S.owned[g.id]:t(g.zh,g.en))+"</span>";
+  rack.appendChild(u);
+ });
+}
+var shopEls={},upgEls={};
+function buildShop(){
+ var box=$("tab-gen");box.innerHTML="";shopEls={};
+ GENS.forEach(function(g){
+  var b=document.createElement("button");b.type="button";b.className="item";
+  b.innerHTML='<span class="ic" aria-hidden="true">'+g.ic+'</span><span class="mid"><span class="nm"></span><span class="ds" style="display:block"></span><span class="bar"><i></i></span></span><span class="own"></span><span class="cost"></span>';
+  b.addEventListener("click",function(){buyGen(g);});
+  box.appendChild(b);
+  shopEls[g.id]={btn:b,nm:b.querySelector(".nm"),ds:b.querySelector(".ds"),bar:b.querySelector(".bar i"),own:b.querySelector(".own"),cost:b.querySelector(".cost")};
+ });
+ var ubox=$("tab-upg");ubox.innerHTML="";upgEls={};
+ UPGS.forEach(function(u){
+  var b=document.createElement("button");b.type="button";b.className="item";
+  b.innerHTML='<span class="ic" aria-hidden="true">'+u.ic+'</span><span class="mid"><span class="nm"></span><span class="ds" style="display:block"></span><span class="bar"><i></i></span></span><span class="cost"></span>';
+  b.addEventListener("click",function(){buyUpg(u);});
+  ubox.appendChild(b);
+  upgEls[u.id]={btn:b,nm:b.querySelector(".nm"),ds:b.querySelector(".ds"),bar:b.querySelector(".bar i"),cost:b.querySelector(".cost")};
+ });
+}
+function renderShop(){
+ var anyCan=false;
+ GENS.forEach(function(g){
+  var e=shopEls[g.id];if(!e)return;
+  var cost=genCost(g,S),can=S.compute>=cost;if(can)anyCan=true;
+  e.btn.disabled=!can;e.btn.classList.toggle("can",can);
+  e.nm.textContent=t(g.zh,g.en);
+  var mg=marginalNet(g,S),mgStr=fmtMarginal(mg);
+  var mgTxt=mg>0?'<span class="pos">'+t("边际净 ","marginal net ")+(mgStr==="0.00"?"":"+")+mgStr+"/s</span>"
+   :'<span class="neg">⚠️ '+t("边际净 ","marginal net ")+mgStr+"/s · "+t("买了净产出不升（电费/降频吃掉）","buying won't raise net output (bill/throttling)")+"</span>";
+  e.ds.innerHTML=t(g.dz,g.de)+" · "+mgTxt+" · "+g.watt+"W · "+t("电费","bill")+" -"+fmt(g.bill*S.globalMult*chipMult(S)*S.billMult)+"/s"+(S.aiOn&&bestRoi()===g.id?t(" · 🧠AI推荐回本最快"," · 🧠AI best ROI"):"")+(can?"":" · "+t("还差 ","Need ")+fmt(cost-S.compute));
+  e.bar.style.width=Math.min(100,S.compute/cost*100)+"%";
+  e.own.textContent=S.owned[g.id]||0;
+  e.cost.textContent="⚡"+fmt(cost);e.cost.classList.toggle("cant",!can);
+ });
+ var tab=document.querySelector('[data-tab="gen"]');
+ if(tab)tab.innerHTML=t("🖥️ 设备","🖥️ Gear")+(anyCan?'<span class="dot"></span>':"");
+}
+function renderUpgs(){
+ var anyCan=false;
+ UPGS.forEach(function(u){
+  var e=upgEls[u.id];if(!e)return;
+  var done=!!S.bought[u.id],unlocked=u.req(S),can=!done&&unlocked&&S.compute>=u.cost;if(can)anyCan=true;
+  e.btn.disabled=!can;e.btn.classList.toggle("can",can);e.btn.classList.toggle("done",done);
+  e.nm.innerHTML=t(u.zh,u.en)+(done?'<span class="badge">'+t("已生效","Active")+"</span>":"");
+  e.ds.textContent=t(u.dz,u.de)+(done?"":!unlocked?" · 🔒 "+t(u.reqZh,u.reqEn):can?"":" · "+t("还差 ","Need ")+fmt(u.cost-S.compute));
+  e.bar.style.width=done?100:Math.min(100,S.compute/u.cost*100)+"%";
+  e.cost.textContent=done?"✓":"⚡"+fmt(u.cost);
+  e.cost.classList.toggle("cant",!done&&S.compute<u.cost);
+ });
+ var tab=document.querySelector('[data-tab="upg"]');
+ if(tab)tab.innerHTML=t("⚙️ 升级与服务","⚙️ Upgrades")+(anyCan?'<span class="dot"></span>':"");
+}
+function renderGoal(){
+ var pick=goalPickFor(S),el=$("goal-bar");if(!el)return;
+ if(pick.type==="gear"){
+  var name=t(pick.g.zh,pick.g.en);
+  if(S.compute>=pick.cost){el.textContent=t("🎯 现在就能买："+name+"（⚡"+fmt(pick.cost)+"）","🎯 Affordable now: "+name+" (⚡"+fmt(pick.cost)+")");return;}
+  var pct=Math.min(100,Math.floor(S.compute/pick.cost*100));
+  el.textContent=t("🎯 下一个目标："+name+"（还差 "+fmt(pick.cost-S.compute)+" 算力，"+pct+"%）",
+   "🎯 Next goal: "+name+" ("+fmt(pick.cost-S.compute)+" to go, "+pct+"%)");
+  return;}
+ if(pick.type==="cooling"){
+  var cname=t(pick.u.zh,pick.u.en);
+  var hotNote=t("过热：功耗 "+fmt(totalWatt(S))+"W > 常驻散热 "+fmt(S.coolCap)+"W，先散热再扩产",
+   "overheating: "+fmt(totalWatt(S))+"W draw > "+fmt(S.coolCap)+"W permanent cooling; cool first, then expand");
+  if(S.compute>=pick.cost){el.textContent=t("🎯 先买散热："+cname+"（⚡"+fmt(pick.cost)+"，现在就能买）——"+hotNote,
+   "🎯 Buy cooling first: "+cname+" (⚡"+fmt(pick.cost)+", affordable now) — "+hotNote);return;}
+  var cpct=Math.min(100,Math.floor(S.compute/pick.cost*100));
+  el.textContent=t("🎯 先买散热："+cname+"（还差 "+fmt(pick.cost-S.compute)+" 算力，"+cpct+"%）——"+hotNote,
+   "🎯 Cooling first: "+cname+" ("+fmt(pick.cost-S.compute)+" to go, "+cpct+"%) — "+hotNote);
+  return;}
+ if(pick.u){
+  el.textContent=t("🎯 停扩产：现在买设备净产出不升；散热「"+pick.u.zh+"」"+pick.u.reqZh+"，先攒算力等解锁",
+   "🎯 Pause expanding: gear won't raise net output now; cooling \""+pick.u.en+"\" "+pick.u.reqEn.toLowerCase()+" — save up meanwhile");
+  return;}
+ el.textContent=t("🎯 停扩产：现在买设备净产出不升——先攒算力或声望重开",
+  "🎯 Pause expanding: gear won't raise net output — save up or prestige");
+}
+function renderAch(){
+ var grid=$("ach-grid");grid.innerHTML="";
+ ACHS.forEach(function(a){
+  var d=document.createElement("div");d.className="ach"+(S.ach[a.id]?" got":"");
+  d.innerHTML='<div class="ic" aria-hidden="true">'+(S.ach[a.id]?a.ic:"🔒")+'</div><div class="nm">'+t(a.zh,a.en)+'</div><div class="ds">'+t(a.dz,a.de)+"</div>";
+  grid.appendChild(d);
+ });
+}
+function renderPrestige(){
+ var gain=chipsFor(S);
+ var nextAt=Math.pow(gain+1,2)*PRESTIGE_BASE;
+ $("pre-info").textContent=t("现在重开可得 "+gain+" 片声望芯片（现有 "+S.chips+" 片，全部产出 ×"+chipMult(S).toFixed(2)+"）；距下一片还差 "+fmt(Math.max(0,nextAt-S.totalRun))+" 本轮算力",
+  "Prestiging now grants "+gain+" chips (you have "+S.chips+", all output ×"+chipMult(S).toFixed(2)+"); "+fmt(Math.max(0,nextAt-S.totalRun))+" more this-run compute to the next chip");
+ var btn=$("pre-btn");
+ btn.textContent=t("♻️ 重开并拿 "+gain+" 片芯片","♻️ Prestige for "+gain+" chips");
+ btn.disabled=gain<1;
+}
+function renderStats(){
+ $("st-compute").textContent=fmt(S.compute);
+ $("st-cps").textContent=fmt(cps(S));
+ $("st-click").textContent=fmt(clickVal(S));
+ $("st-chips").textContent=S.chips;
+ $("click-hint").textContent=t("👆 点机柜 +"+fmt(clickVal(S))+" 算力","👆 Click the rack for +"+fmt(clickVal(S))+" compute");
+ var era=ERAS[0];ERAS.forEach(function(e){if(S.totalRun>=e.min)era=e;});
+ $("era-note").textContent=t(era.zh,era.en)+" · "+t("本轮累计 ","This run ")+fmt(S.totalRun)+" · "+t("历史累计 ","All time ")+fmt(S.totalAll);
+}
+function bestRoi(){return bestRoiFor(S);}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function rollDaily(){var td=todayStr();if(S.dailyDay!==td){S.dailyDay=td;S.daily={clicks:0,buys:0,events:0};S.dailyClaimed={};}}
+var DAILY=[
+ {id:'d-click',zh:'今日点击机柜 50 次',en:'Click the rack 50 times today',goal:50,get:function(){return S.daily.clicks;}},
+ {id:'d-buy',zh:'今日买 3 台设备',en:'Buy 3 gear today',goal:3,get:function(){return S.daily.buys;}},
+ {id:'d-event',zh:'今日处理 1 次运维事件',en:'Handle 1 ops event today',goal:1,get:function(){return S.daily.events;}}];
+function dailyReward(){return dailyRewardFor(S);}
+function checkinReward(){return checkinRewardFor(S);}
+function renderPower(){
+ rollDaily();
+ var w=totalWatt(S),hot=w>effectiveCoolCap(S),el=$("power-bar");if(!el)return;
+ var html=t("🔌 功耗 ","🔌 Power ")+fmt(w)+"W / "+t("散热上限 ","cooling ")+fmt(effectiveCoolCap(S))+"W"+
+  ((S.tempCoolUntil&&Date.now()<S.tempCoolUntil)?t("（含临时强冷 +"+fmt(S.tempCoolAmt)+"W，剩 "+Math.ceil((S.tempCoolUntil-Date.now())/1000)+" 秒）"," (incl. temp cooling +"+fmt(S.tempCoolAmt)+"W, "+Math.ceil((S.tempCoolUntil-Date.now())/1000)+"s left)"):"")+" · "+
+  t("毛产出 ","gross ")+fmt(grossCps(S))+"/s · "+t("电费 -","bill -")+fmt(billCps(S))+"/s · "+t("净产出 ","net ")+fmt(cps(S))+"/s";
+ if(hot)html+=' <span class="warn">'+t("⚠️ 过热降频中（产出 ×"+heatMult(S).toFixed(2)+"），买散热或停扩产","⚠️ Overheating, throttled ×"+heatMult(S).toFixed(2))+"</span>";
+ if(S.downUntil&&Date.now()<S.downUntil)html+=' <span class="warn">'+t("🛠️ 故障停机中（剩 "+Math.ceil((S.downUntil-Date.now())/1000)+" 秒）","🛠️ Downtime ("+Math.ceil((S.downUntil-Date.now())/1000)+"s left)")+"</span>";
+ if(S.buffUntil&&Date.now()<S.buffUntil)html+=" ✨"+t("增益中 ×","buff ×")+S.buffMult+t("（剩 "+Math.ceil((S.buffUntil-Date.now())/1000)+" 秒）"," ("+Math.ceil((S.buffUntil-Date.now())/1000)+"s left)");
+ if(S.checkinOn){var done=S.checkinDay===todayStr();
+  html+='<button class="ghost-btn" id="checkin-btn" '+(done?"disabled":"")+">"+(done?t("🎬 今日已签到","🎬 Checked in"):t("🎬 影音库签到 +"+fmt(checkinReward()),"🎬 Check in +"+fmt(checkinReward())))+"</button>";}
+ if(S.autoEventOn)html+='<button class="ghost-btn" id="autoevent-btn">'+t("🏠 事件自动处理：","🏠 Auto events: ")+(S.autoEvent?t("开","on"):t("关","off"))+"</button>";
+ if(S.aiOn)html+='<button class="ghost-btn" id="autobuy-btn">'+t("🧠 AI自动购买：","🧠 AI auto-buy: ")+(S.autoBuy?t("开","on"):t("关","off"))+"</button>";
+ el.innerHTML=html;
+ var cb=$("checkin-btn");if(cb)cb.addEventListener("click",function(){if(S.checkinDay===todayStr())return;S.checkinDay=todayStr();var g=checkinReward();S.compute+=g;S.totalRun+=g;S.totalAll+=g;toast(t("🎬 签到奖励 +","🎬 Check-in +")+fmt(g));sndBuy();renderAll();save();});
+ var ab=$("autoevent-btn");if(ab)ab.addEventListener("click",function(){S.autoEvent=!S.autoEvent;renderPower();save();});
+ var bb=$("autobuy-btn");if(bb)bb.addEventListener("click",function(){S.autoBuy=!S.autoBuy;renderPower();save();});
+ var rack=$("rack");if(rack)rack.classList.toggle("hot",hot);
+ var box=$("daily");box.innerHTML="";
+ DAILY.forEach(function(d){var cur=Math.min(d.get(),d.goal),done=cur>=d.goal,claimed=!!S.dailyClaimed[d.id];
+  var div=document.createElement("div");div.className="task"+(done?" done":"");
+  div.innerHTML="📋 "+t(d.zh,d.en)+" ("+cur+"/"+d.goal+")<br>"+t("奖励 ","Reward ")+"⚡"+fmt(dailyReward())+
+   (claimed?"<br>✓ "+t("已领取","Claimed"):done?'<br><button class="ghost-btn" data-daily="'+d.id+'">'+t("领取","Claim")+"</button>":"");
+  box.appendChild(div);});
+ box.querySelectorAll("[data-daily]").forEach(function(b){b.addEventListener("click",function(){var id=b.dataset.daily;if(S.dailyClaimed[id])return;S.dailyClaimed[id]=true;var g=dailyReward();S.compute+=g;S.totalRun+=g;S.totalAll+=g;toast("📋 +"+fmt(g));sndBuy();renderAll();save();});});
+}
+function renderAll(){buildShop();renderStats();buildRack();renderShop();renderUpgs();renderAch();renderPrestige();renderGoal();renderPower();}
+
+/* ===== sound (WebAudio synth, default off) ===== */
+var soundOn=false,audioCtx=null;
+try{soundOn=localStorage.getItem("homelab-sound")==="1";}catch(e){}
+function tone(f,d,type,g,delay){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+ var o=audioCtx.createOscillator(),v=audioCtx.createGain(),t0=audioCtx.currentTime+(delay||0);
+ if(audioCtx.state==='suspended')audioCtx.resume();o.type=type||"sine";o.frequency.setValueAtTime(f,t0);v.gain.setValueAtTime(g||.04,t0);
+ v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v).connect(audioCtx.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function sndClick(){tone(660+Math.random()*220,.07,"triangle",.035);}
+function sndBuy(){tone(523,.12,"sine",.05);tone(784,.16,"sine",.05,.08);}
+function sndAch(){[523,659,784,1046].forEach(function(f,i){tone(f,.18,"triangle",.05,i*.09);});}
+function paintSound(){$("sound-toggle").setAttribute("aria-pressed",soundOn);$("sound-toggle").textContent=soundOn?t("🔊 声音","🔊 Sound"):t("🔇 声音","🔇 Sound");}
+$("sound-toggle").addEventListener("click",function(){soundOn=!soundOn;
+ try{localStorage.setItem("homelab-sound",soundOn?"1":"0");}catch(e){}paintSound();if(soundOn)sndBuy();});
+/* ===== actions ===== */
+function toast(msg){
+ var box=$("toasts"),d=document.createElement("div");d.className="toast";d.textContent=msg;
+ box.appendChild(d);setTimeout(function(){d.remove();},4200);
+ while(box.children.length>3)box.firstChild.remove();
+}
+function checkAch(){
+ ACHS.forEach(function(a){
+  if(!S.ach[a.id]&&a.test(S)){S.ach[a.id]=true;
+   toast(t("🏆 成就解锁：","🏆 Achievement: ")+t(a.zh,a.en));sndAch();renderAch();}
+ });
+}
+/* isAuto=AI 自动购买：不刷新 lastBuyAt，事件 30 秒缓冲只管手动购买，避免频繁自动购买饿死事件 */
+function buyGen(g,isAuto){
+ if(isAuto&&eventOpen)return false; /* 事件弹窗期间暂停 AI 自动购买 */
+ var cost=genCost(g,S);if(S.compute<cost)return false;
+ rollDaily();S.compute-=cost;S.owned[g.id]++;S.daily.buys++;if(!isAuto)lastBuyAt=Date.now();sndBuy();checkAch();renderAll();save();
+ return true;
+}
+function buyUpg(u){
+ if(S.bought[u.id]||!u.req(S)||S.compute<u.cost)return;
+ S.compute-=u.cost;S.bought[u.id]=true;u.apply(S);lastBuyAt=Date.now();
+ toast(t("⚙️ 已生效：","⚙️ Active: ")+t(u.zh,u.en));sndBuy();
+ checkAch();renderAll();save();
+}
+function doClick(ev){
+ rollDaily();
+ if(S.comboOn){var now=Date.now();combo=(now-comboAt<1500)?Math.min(combo+1,20):1;comboAt=now;}
+ var v=clickVal(S),crit=false;
+ S.clicks++;S.daily.clicks++;
+ if(S.critEvery&&S.clicks%S.critEvery===0){v*=10;crit=true;}
+ sndClick();S.compute+=v;S.totalRun+=v;S.totalAll+=v;
+ var stage=document.querySelector(".rack-stage"),f=document.createElement("span");
+ f.className="float";f.textContent=(crit?"💥":"+")+fmt(v);if(crit)f.style.color="var(--acc2)";
+ var r=stage.getBoundingClientRect();
+ var x=(ev.clientX?ev.clientX-r.left:r.width/2)+(Math.random()*40-20);
+ var y=(ev.clientY?ev.clientY-r.top:r.height/2);
+ f.style.left=x+"px";f.style.top=y+"px";stage.appendChild(f);
+ setTimeout(function(){f.remove();},1000);
+ checkAch();renderStats();renderShop();renderUpgs();renderPower();
+}
+$("rack-btn").addEventListener("click",doClick);
+$("pre-btn").addEventListener("click",function(){
+ var gain=chipsFor(S);if(gain<1)return;
+ if(!confirm(t("确定重开？算力、设备、升级清零，换 "+gain+" 片声望芯片（产出再 +"+Math.round(gain*15)+"%）。",
+   "Prestige now? Compute, gear and upgrades reset for "+gain+" chips (permanent +"+Math.round(gain*15)+"%).")))return;
+ S=prestigeKeep(S,gain);combo=0;pendingEvent=false;
+ checkAch();renderAll();save();
+ toast(t("♻️ 新机房开张，产出 ×"+chipMult(S).toFixed(2),"♻️ New homelab, output ×"+chipMult(S).toFixed(2)));
+});
+$("wipe-btn").addEventListener("click",function(){
+ if(!confirm(t("确定删除存档？声望芯片和成就也会没。","Delete the save? Chips and achievements go too.")))return;
+ S=freshState();try{localStorage.removeItem(SAVE_KEY);}catch(e){}
+ renderAll();save();
+});
+document.querySelectorAll(".tab").forEach(function(tab){
+ tab.addEventListener("click",function(){
+  document.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-selected",x===tab?"true":"false");});
+  ["gen","upg","ach","pre"].forEach(function(k){$("tab-"+k).hidden=k!==tab.dataset.tab;});
+ });
+});
+
+/* ===== language ===== */
+function applyLang(){paintSound();
+ document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+ document.querySelectorAll("[data-zh]").forEach(function(el){el.textContent=el.dataset[lang];});
+ $("lang-toggle").textContent=lang==="zh"?"EN":"中文";
+ renderAll();
+}
+$("lang-toggle").addEventListener("click",function(){
+ lang=lang==="zh"?"en":"zh";
+ try{localStorage.setItem("play-lang",lang);}catch(e){}
+ applyLang();
+});
+
+
+/* ===== ops events: 3-choice decisions ===== */
+/* 事件选项价格在弹窗打开时锁定（eventPriceBase）：显示价=可付判定=实扣/实发，弹窗期间产出变化不改价 */
+function evCost(minutes){var base=(eventOpen&&eventPriceBase!=null)?eventPriceBase:cps(S);
+ return Math.max(50,Math.floor(base*minutes*60));}
+var EVENTS=[
+ {ic:"💾",zh:"硬盘报警",en:"Disk Failure Warning",tz:"一块硬盘 SMART 报警，数据在抖。",te:"A drive is failing SMART checks.",
+  opts:[
+   {zh:function(){return "花算力换新盘（⚡"+fmt(evCost(5))+"，无停机）";},en:function(){return "Replace it (⚡"+fmt(evCost(5))+", no downtime)";},can:function(){return S.compute>=evCost(5);},run:function(){S.compute-=evCost(5);return t("新盘上线，数据无恙。","New drive in, data safe.");}},
+   {safe:true,zh:function(){return "停机慢慢修（产出减半 60 秒，免费）";},en:function(){return "Repair slowly (half output 60s, free)";},run:function(){S.downUntil=Date.now()+60000;S.downMult=0.5;return t("停机维修中。","Repairing at half output.");}},
+   {zh:function(){return "冒险硬撑（50% 没事，50% 停机 3 分钟）";},en:function(){return "Risk it (50% fine, 50% down 3 min)";},run:function(){if(Math.random()<0.5)return t("赌赢了，硬盘又活了。","You got lucky.");S.downUntil=Date.now()+180000;S.downMult=0;return t("硬盘彻底挂了，停机抢修！","Drive died. Full downtime!");}}]},
+ {ic:"💡",zh:"电费涨价通知",en:"Electricity Price Hike",tz:"供电局说本月电价上调，机房电表在哭。",te:"Power prices are going up this month.",
+  opts:[
+   {zh:function(){return S.peakOn?"峰谷调度已覆盖（免费）":"预存电费锁定价（⚡"+fmt(evCost(8))+"）";},en:function(){return S.peakOn?"Off-peak plan covers it (free)":"Prepay to lock price (⚡"+fmt(evCost(8))+")";},can:function(){return S.peakOn||S.compute>=evCost(8);},run:function(){if(!S.peakOn)S.compute-=evCost(8);return t("电价锁定。","Price locked.");}},
+   {safe:true,zh:function(){return "夜间降载运行（产出 -30%，90 秒）";},en:function(){return "Shed load (output -30%, 90s)";},run:function(){S.downUntil=Date.now()+90000;S.downMult=0.7;return t("降载省电中。","Running lean.");}},
+   {zh:function(){return "硬扛涨价（立刻扣 ⚡"+fmt(evCost(3))+"）";},en:function(){return "Eat the hike (pay ⚡"+fmt(evCost(3))+" now)";},can:function(){return S.compute>=evCost(3);},run:function(){S.compute-=evCost(3);return t("交了涨价电费。","Paid the higher bill.");}}]},
+ {ic:"🐱",zh:"猫踩键盘",en:"Cat on Keyboard",tz:"监工猫跳上键盘，终端里滚过一串乱码。",te:"The supervisor cat walked over the keyboard.",
+  opts:[
+   {safe:true,zh:function(){return "抱下来哄好（免费，猫毛 buff 产出 ×1.5，60 秒）";},en:function(){return "Cuddle it off (free, ×1.5 output 60s)";},run:function(){S.buffUntil=Date.now()+60000;S.buffMult=1.5;return t("猫满意了，机房士气大涨。","Cat pleased. Morale up.");}},
+   {zh:function(){return "花算力查日志确认没删库（⚡"+fmt(evCost(2))+"）";},en:function(){return "Audit logs (⚡"+fmt(evCost(2))+")";},can:function(){return S.compute>=evCost(2);},run:function(){S.compute-=evCost(2);return t("日志干净，没删库。","Logs clean.");}},
+   {zh:function(){return "随它踩（50% 触发隐藏脚本 +⚡"+fmt(evCost(10))+"）";},en:function(){return "Let it type (50% hidden script +⚡"+fmt(evCost(10))+")";},run:function(){if(Math.random()<0.5){var g=evCost(10);S.compute+=g;S.totalRun+=g;S.totalAll+=g;return t("猫踩出了优化脚本！","Cat found an optimization!");}S.downUntil=Date.now()+45000;S.downMult=0.5;return t("猫把服务踩停了。","Cat stopped a service.");}}]},
+ {ic:"🌡️",zh:"机房过热",en:"Room Overheating",tz:"温度报警，风扇已经拉满。",te:"Temperature alarm; fans at max.",
+  opts:[
+   {zh:function(){return "开空调强冷（⚡"+fmt(evCost(4))+"，散热上限临时 +50%，5 分钟）";},en:function(){return "Blast AC (⚡"+fmt(evCost(4))+", cooling +50% 5 min)";},can:function(){return S.compute>=evCost(4);},run:function(){S.compute-=evCost(4);applyTempCool(S,Date.now());return t("强冷开启（临时散热独立计时 5 分钟，不影响常驻散热）。","AC blasting (temp cooling on its own 5-min timer).");}},
+   {safe:true,zh:function(){return "降频保平安（产出减半 60 秒）";},en:function(){return "Throttle down (half output 60s)";},run:function(){S.downUntil=Date.now()+60000;S.downMult=0.5;return t("降频中。","Throttled.");}},
+   {zh:function(){return "开窗通风（免费，30% 灰尘进机柜停机 2 分钟）";},en:function(){return "Open windows (free, 30% dust downtime 2 min)";},run:function(){if(Math.random()<0.3){S.downUntil=Date.now()+120000;S.downMult=0;return t("灰尘进机柜了！","Dust got in!");}return t("凉快了。","Nice and cool.");}}]},
+ {ic:"📦",zh:"邻居求托管",en:"Neighbor Wants Hosting",tz:"邻居想把小网站托管在你机房，愿意付算力。",te:"A neighbor wants hosting and will pay compute.",
+  opts:[
+   {zh:function(){return "接单（立刻 +⚡"+fmt(evCost(12))+"，但功耗压力照旧）";},en:function(){return "Take it (+⚡"+fmt(evCost(12))+" now)";},run:function(){var g=evCost(12);S.compute+=g;S.totalRun+=g;S.totalAll+=g;return t("托管费到账。","Hosting fee received.");}},
+   {safe:true,zh:function(){return "婉拒，专心自己的机房（免费）";},en:function(){return "Decline politely (free)";},run:function(){return t("婉拒了。","Declined.");}},
+   {zh:function(){return "免费帮一把（口碑 buff ×1.3，90 秒）";},en:function(){return "Help for free (×1.3 buff 90s)";},run:function(){S.buffUntil=Date.now()+90000;S.buffMult=1.3;return t("邻里口碑传开了。","Goodwill spreads.");}}]}
+];
+function finishEvent(msg){
+ if(S.compute<0)S.compute=0;
+ rollDaily();S.eventsDone=(S.eventsDone||0)+1;S.daily.events++;
+ eventOpen=false;eventPriceBase=null;$("event-modal").classList.remove("show");
+ nextEventAt=Date.now()+(90000+Math.random()*90000);
+ toast("🛠️ "+msg);checkAch();renderAll();save();
+}
+function anyModalOpen(){return !!document.querySelector(".modal-bg.show");}
+function fireEvent(){
+ if(eventOpen)return;
+ if(totalOwned(S)<3){pendingEvent=false;nextEventAt=Date.now()+60000;return;}
+ var gate=eventGate(S,Date.now(),lastBuyAt,anyModalOpen());
+ if(gate==="queue"){pendingEvent=true;return;}
+ if(gate==="first"){pendingEvent=true;nextEventAt=Date.now()+30000;return;}
+ if(gate==="buffer"){pendingEvent=true;nextEventAt=lastBuyAt+30000;return;}
+ pendingEvent=false;
+ var ev=EVENTS[Math.floor(Math.random()*EVENTS.length)];
+ eventOpen=true;eventPriceBase=cps(S); /* 打开即锁价，AI 自动购买同步暂停（见 buyGen/主循环） */
+ if(S.autoEventOn&&S.autoEvent){
+  var safe=null;
+  for(var i=0;i<ev.opts.length;i++){var o=ev.opts[i];
+   if(o.safe&&(!o.can||o.can())){safe=o;break;}}
+  if(safe){finishEvent(t("🏠 智能家居自动处理「","🏠 Auto-handled ")+t(ev.zh,ev.en)+"」："+safe.run());return;}
+  /* 安全项余额不够：不硬扣，落到手动弹窗让玩家选 */
+ }
+ eventOpen=true;
+ $("event-ic").textContent=ev.ic;
+ $("event-title").textContent=t(ev.zh,ev.en);
+ $("event-text").textContent=t(ev.tz,ev.te);
+ var box=$("event-opts");box.innerHTML="";
+ ev.opts.forEach(function(o){
+  var b=document.createElement("button");b.type="button";b.className="item";
+  b.innerHTML='<span class="mid"><span class="nm"></span></span>';
+  b.querySelector(".nm").textContent=(lang==="zh"?o.zh():o.en())+(o.safe?t(" · 🏠安全项"," · 🏠 safe"):"");
+  b.disabled=!!(o.can&&!o.can());
+  b.addEventListener("click",function(){if(o.can&&!o.can())return;finishEvent(o.run());});
+  box.appendChild(b);
+ });
+ $("event-modal").classList.add("show");
+}
+
+/* ===== loop ===== */
+var offline=load();
+applyLang();
+function showNextModal(){
+ if(anyModalOpen()||!modalQueue.length)return;
+ var m=modalQueue.shift();
+ $("offline-title").textContent=m.title;
+ $("offline-text").textContent=m.text;
+ $("offline-amt").textContent=m.amt;
+ $("offline-modal").classList.add("show");$("offline-ok").focus();
+}
+if(migrationInfo){
+ var migText=t("新版上线：升级改成新玩法（暴击/连击/服务/散热/自动化），设备要耗电、会发热，电费从产出里扣、散热不够会降频。",
+  "New version: upgrades now unlock new play (crit/combo/services/cooling/automation). Gear draws power and makes heat — bills are deducted and weak cooling throttles output.");
+ if(migrationInfo.comp>0)migText+=t(" 你旧版的倍率升级（全局 ×"+migrationInfo.oldGlobal+"、点击 ×"+migrationInfo.oldClick+"）已一次性折算补偿到账（只发这一次）。",
+  " Your old multiplier upgrades (global ×"+migrationInfo.oldGlobal+", click ×"+migrationInfo.oldClick+") were converted into a one-time compensation.");
+ if(migrationInfo.overheat)migText+=t(" ⚠️ 你的旧机队功耗 "+fmt(migrationInfo.watt)+"W 已超过散热上限 "+fmt(migrationInfo.cool)+"W，正在降频——先去升级页买散热，或暂停扩产。",
+  " ⚠️ Your fleet draws "+fmt(migrationInfo.watt)+"W, above the "+fmt(migrationInfo.cool)+"W cooling cap, so it is throttling — buy cooling first or pause expanding.");
+ modalQueue.push({title:t("🆕 新版上线说明","🆕 What's new"),text:migText,
+  amt:migrationInfo.comp>0?"+"+fmt(migrationInfo.comp)+" ⚡":""});
+}
+if(offline&&offline.gain>0){
+ var away=offline.mins>=120?(offline.mins/60).toFixed(1)+" "+t("小时","hours"):offline.mins+" "+t("分钟","minutes");
+ modalQueue.push({title:t("🌙 你不在的时候，机房没闲着","🌙 Your homelab kept working"),
+  text:t("离线约 "+away+"，按一半效率结算（上限 "+(S.offlineCapH||8)+" 小时）。",
+   "Away for about "+away+", settled at half rate (cap "+(S.offlineCapH||8)+"h)."),
+  amt:"+"+fmt(offline.gain)+" ⚡"});
+}
+showNextModal();
+$("offline-ok").addEventListener("click",function(){$("offline-modal").classList.remove("show");showNextModal();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("offline-modal").classList.remove("show");showNextModal();}});
+var lastTick=Date.now(),saveTimer=0,powerTimer=0;
+setInterval(function(){
+ var now=Date.now(),rawDt=(now-lastTick)/1000;lastTick=now;
+ var dt=Math.min(rawDt,5);
+ var gain=cps(S)*dt;
+ if(rawDt>10){var off=offlineGainFor(S,rawDt);if(off>gain){gain=off;toast(t("🌙 后台离线收益 +"+fmt(off),"🌙 Background earnings +"+fmt(off)));}}
+ if(gain>0){S.compute+=gain;S.totalRun+=gain;S.totalAll+=gain;}
+ if(S.autoClick){var ac=clickVal(S)*S.autoClick*dt;S.compute+=ac;S.totalRun+=ac;S.totalAll+=ac;}
+ if(S.aiOn&&S.autoBuy&&!eventOpen){var rid=bestRoi();var rg=GENS.filter(function(g){return g.id===rid;})[0];if(rg&&marginalNet(rg,S)>0&&S.compute>=genCost(rg,S)*1.2)buyGen(rg,true);}
+ if(Date.now()>=nextEventAt||pendingEvent)fireEvent();
+ if(combo&&Date.now()-comboAt>3000)combo=0;
+ renderStats();renderGoal();powerTimer+=dt;if(powerTimer>=1){powerTimer=0;renderPower();}
+ renderShop();renderUpgs();
+ if(!$("tab-pre").hidden)renderPrestige();
+ checkAch();
+ saveTimer+=dt;if(saveTimer>=5){saveTimer=0;save();}
+},200);
+window.addEventListener("beforeunload",save);
+document.addEventListener("visibilitychange",function(){if(document.hidden)save();});
+</script>
+</body>
+</html>
