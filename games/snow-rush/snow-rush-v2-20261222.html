@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Snow Rush — Christmas Snow Clearing</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100dvh;overflow:hidden;background:linear-gradient(#0b2a4a,#123f6b);font-family:system-ui,sans-serif;color:#fff;touch-action:none}
+#wrap{height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:auto}
+header{padding:10px 14px;display:flex;justify-content:space-between;font-weight:800}
+#hud{display:flex;gap:8px;padding:0 12px 8px;flex-wrap:wrap;font-size:14px}.pill{background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:5px 10px}
+#bar{height:10px;background:#0006;border-radius:99px;margin:0 12px 8px;overflow:hidden}#fill{height:100%;background:linear-gradient(90deg,#ffd60a,#7bf1ff)}
+#game{flex:1;position:relative;margin:0 10px 10px;border-radius:18px;overflow:hidden;background:#dcefff;box-shadow:0 8px 30px #0008}
+canvas{width:100%;height:100%;display:block}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:linear-gradient(rgba(5,25,50,.35),rgba(5,25,50,.88));text-align:center;padding:18px;gap:10px;overflow-y:auto}
+#overlay h1{margin:8px 0 0;font-size:34px}#overlay p{margin:0;line-height:1.55;color:#e6f4ff}
+button{background:linear-gradient(180deg,#ffe45e,#ffd60a);color:#222;border:0;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:800;cursor:pointer;min-height:44px}
+button:disabled{opacity:.45}.choices{display:flex;flex-direction:column;gap:9px;width:100%;max-width:360px}.choices button{background:#fff;font-size:15px;text-align:left}
+#toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#000c;padding:7px 14px;border-radius:999px;font-weight:800;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap;z-index:3}
+.small{font-size:13px;opacity:.92}</style></head><body><div id="wrap">
+<header><span>🎄 Snow Rush</span><button id="home" style="padding:8px 14px;background:#fff">🏠 Menu</button><span id="level">Yard 1</span></header>
+<div id="hud"><span class="pill">Cleared <b id="pct">0%</b></span><span class="pill">⭐ <b id="score">0</b></span><span class="pill">🪙 <b id="coins">0</b></span><span class="pill">⏰ <b id="time">50s</b></span><span class="pill" id="wind">🌬 calm</span></div>
+<div id="bar" title="Time left"><div id="fill"></div></div>
+<div id="game"><canvas id="c"></canvas><div id="toast"></div><div id="overlay"></div></div></div>
+<script>
+'use strict';
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),ov=document.getElementById('overlay'),toastEl=document.getElementById('toast');
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let S;try{S=JSON.parse(lsGet('snowRush1')||'null')}catch(e){S=null}
+if(!S||typeof S!=='object')S={};S.coins=+S.coins||120;S.unlocked=Math.min(6,Math.max(1,+S.unlocked||1));if(!S.owned||typeof S.owned!=='object')S.owned={};if(!S.stars||typeof S.stars!=='object')S.stars={};
+function save(){lsSet('snowRush1',JSON.stringify(S))}
+// Coins buy NEW ways to play, never multipliers.
+const SHOP=[
+ ['snowman',150,'☃️ Snowman helper','A snowman buddy follows offset and clears his own lane — split the yard in two.'],
+ ['salt',200,'🧂 Salt truck','Unlocks salt-bag mastery: melt 5 ice patches before each yard, you choose the safe road.'],
+ ['lantern',250,'🏮 Lantern night mode','Unlocks night shift tool: glowing gifts, stronger gusts. Riskier, richer.'],
+ ['magnet',180,'🧲 Gift magnet','Dropped gifts slide toward you — chase combos instead of backtracking.']];
+const YARDS=['Cottage Path','Village Square','Reindeer Lane','Frozen Pond','Santa Workshop','Blizzard Peak'];
+let W,H,cols,rows,cell,snow,decor,ice,cut,total,playing=false,level=0,score=0,timeLeft=50,maxTime=50,plow,target,helper,gift,wind={x:0,y:0,t:0},tool=null,saltPicks=0,phase='home',hitDecor=false,everHit=false,particles=[],last=0,combo=0,lastCut=0,curCfg=null,regrowT=0,deepWait=new Set();
+function cfg(i){return{time:48+i*3,target:Math.min(.88,.82+i*.012),decor:2+Math.floor(i/2),ice:6+i*5,regrow:i>=3?7-(i-3)*.8:0,night:false}}
+function resize(){const r=cv.parentElement.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);W=cv.width=r.width*dpr;H=cv.height=r.height*dpr;cell=Math.floor(Math.min(W/14,H/20));cols=Math.floor(W/cell);rows=Math.floor(H/cell)}
+function toast(t){toastEl.textContent=t;toastEl.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.style.opacity=0,1500)}
+function setup(night){
+ resize();const c=cfg(level);c.night=!!night;
+ snow=new Uint8Array(cols*rows).fill(1);decor=new Set();ice=new Set();cut=0;score=0;combo=0;particles=[];hitDecor=false;everHit=false;deepWait=new Set();regrowT=0;
+ maxTime=timeLeft=c.time;wind={x:0,y:0,t:4+Math.random()*4};
+ let seed=level*131+7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ for(let i=0;i<c.decor;i++){const fx=1+Math.floor(rnd()*(cols-4)),fy=1+Math.floor(rnd()*(rows-5));
+  for(let y=fy;y<fy+2;y++)for(let x=fx;x<fx+2;x++)decor.add(y*cols+x)}
+ decor.forEach(i=>snow[i]=0);
+ let g=0;while(ice.size<c.ice&&g++<600){const i=Math.floor(rnd()*cols*rows);if(snow[i])ice.add(i)}
+ if(level>=2)for(let i=0;i<snow.length;i++)if(snow[i]&&rnd()<.18)snow[i]=2;
+ total=0;for(let i=0;i<snow.length;i++)if(snow[i])total++;
+ plow={x:W/2,y:H-cell*1.5,ang:-Math.PI/2};target={x:plow.x,y:plow.y};
+ helper=S.owned.snowman?{x:W/2-cell*2,y:H-cell*1.5,ang:-Math.PI/2}:null;
+ spawnGift();updateHud();
+ document.getElementById('level').textContent='Yard '+(level+1)+' · '+YARDS[level]+(night?' 🌙':'');
+ return c;
+}
+function spawnGift(){let i,g=0;do{i=Math.floor(Math.random()*cols*rows)}while((!snow[i]||decor.has(i))&&g++<200);
+ gift={i,x:(i%cols)*cell+cell/2,y:((i/cols)|0)*cell+cell/2,until:performance.now()+7000}}
+function updateHud(){document.getElementById('pct').textContent=Math.floor(cut/total*100)+'%';
+ document.getElementById('score').textContent=score;document.getElementById('coins').textContent=S.coins;
+ document.getElementById('time').textContent=Math.ceil(Math.max(0,timeLeft))+'s';
+ document.getElementById('fill').style.width=Math.max(0,timeLeft/maxTime*100)+'%';
+ document.getElementById('wind').textContent=(Math.abs(wind.x)+Math.abs(wind.y)>10)?'🌬 gust!':'🌬 calm'}
+function draw(){
+ if(!snow)return;ctx.clearRect(0,0,W,H);
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=y*cols+x;
+  if(decor.has(i)){ctx.fillStyle='#14532d';ctx.fillRect(x*cell,y*cell,cell,cell);ctx.font=cell*.72+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(['🎄','⛄','🦌','🎅'][i%4],x*cell+cell/2,y*cell+cell/2)}
+  else if(snow[i]){ctx.fillStyle=snow[i]===2?'#ffffff':((x+y)%2?'#eaf6ff':'#d6ecff');ctx.fillRect(x*cell,y*cell,cell,cell);
+   ctx.fillStyle='rgba(140,190,240,.8)';ctx.font=cell*.42+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(snow[i]===2?'❄❄':'❄',x*cell+cell/2,y*cell+cell/2);if(snow[i]===2){ctx.strokeStyle='rgba(37,99,235,.75)';ctx.lineWidth=2;ctx.strokeRect(x*cell+1,y*cell+1,cell-2,cell-2)}if(playing&&cut/total>=curCfg.target-.05){ctx.strokeStyle='rgba(255,140,0,.95)';ctx.lineWidth=3;ctx.strokeRect(x*cell+1.5,y*cell+1.5,cell-3,cell-3)}
+   if(ice.has(i)){ctx.fillStyle='rgba(90,180,255,.55)';ctx.beginPath();ctx.arc(x*cell+cell/2,y*cell+cell/2,cell*.36,0,7);ctx.fill()}}
+  else{ctx.fillStyle=(x+y)%2?'#9fb6c9':'#b7c9d9';ctx.fillRect(x*cell,y*cell,cell,cell)}}
+ if(gift&&performance.now()<gift.until){ctx.font=cell*.9+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🎁',gift.x,gift.y)}
+ particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.life--;ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,4,4)});
+ const drawPlow=(p,emoji,s)=>{ctx.save();ctx.translate(p.x,p.y);ctx.rotate((p.ang||-Math.PI/2)+Math.PI/2);
+  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,s*.35,s*.55,s*.18,0,0,7);ctx.fill();
+  ctx.fillStyle='#c81e1e';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-s/2,-s/2,s,s*.85,s*.25);else ctx.rect(-s/2,-s/2,s,s*.85);ctx.fill();
+  ctx.fillStyle='#fbbf24';ctx.fillRect(-s*.62,-s*.72,s*1.24,s*.22);
+  ctx.font=s*.52+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(emoji,0,0);ctx.restore()};
+ if(helper)drawPlow(helper,'☃️',cell*1.0);
+ drawPlow(plow,'🚜',cell*1.2);
+}
+function clearAt(px,py,rad,isHelper){
+ let n=0;const gx=Math.floor(px/cell),gy=Math.floor(py/cell);
+ for(let y=gy-1;y<=gy+1;y++)for(let x=gx-1;x<=gx+1;x++){if(x<0||y<0||x>=cols||y>=rows)continue;
+  const i=y*cols+x,cx=x*cell+cell/2,cy=y*cell+cell/2;
+  if(Math.hypot(cx-px,cy-py)>rad)continue;
+  if(decor.has(i)&&!hitDecor&&!isHelper){hitDecor=true;everHit=true;setTimeout(()=>hitDecor=false,900);score=Math.max(0,score-30);combo=0;timeLeft=Math.max(0,timeLeft-2);toast('🎄 Watch the decorations! -30')}
+  if(snow[i]===2){snow[i]=1;deepWait.add(i);n++;score+=5}
+  else if(snow[i]===1&&!deepWait.has(i)){snow[i]=0;cut++;n++;score+=10;
+   for(let k=0;k<2;k++)particles.push({x:cx,y:cy,vx:(Math.random()-.5)*5,vy:-Math.random()*5,life:18})}}
+ deepWait.forEach(i=>{const cx=(i%cols)*cell+cell/2,cy=((i/cols)|0)*cell+cell/2;if(Math.hypot(cx-px,cy-py)>rad*1.6)deepWait.delete(i)});
+ return n;
+}
+function loop(t){if(!playing)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;
+ timeLeft-=dt;if(timeLeft<=0){timeLeft=0;updateHud();return end(false)}
+ wind.t-=dt;if(wind.t<=0){const a=Math.random()*6.28,s=(curCfg.night?160:95)*(tool==='sled'?1.5:1);wind={x:Math.cos(a)*s,y:Math.sin(a)*s,t:5+Math.random()*4};toast('🌬 Gust '+['→','↘','↓','↙','←','↖','↑','↗'][Math.round(((a*180/Math.PI)+360)%360/45)%8]+' — steer into it!');setTimeout(()=>{wind.x=wind.y=0},2200)}
+ const gi=Math.floor(plow.y/cell)*cols+Math.floor(plow.x/cell),onIce=ice.has(gi)&&snow[gi];
+ const dx=target.x-plow.x,dy=target.y-plow.y,d=Math.hypot(dx,dy);
+ const speed=285*(onIce&&tool!=='sled'?.45:1)*(W/360);
+ if(d>4){plow.ang=Math.atan2(dy,dx);const v=Math.min(d,speed*dt);plow.x+=dx/d*v;plow.y+=dy/d*v}
+ plow.x+=wind.x*dt;plow.y+=wind.y*dt;
+ plow.x=Math.max(cell/2,Math.min(W-cell/2,plow.x));plow.y=Math.max(cell/2,Math.min(H-cell/2,plow.y));
+ if(helper){const hx=Math.max(cell/2,Math.min(W-cell/2,plow.x-cell*2.2)),hy=plow.y;
+  helper.x+=(hx-helper.x)*Math.min(1,dt*3);helper.y+=(hy-helper.y)*Math.min(1,dt*3);helper.ang=plow.ang;
+  clearAt(helper.x,helper.y,cell*.55,true)}
+ const n=clearAt(plow.x,plow.y,cell*.68);
+ if(n){if(t-lastSnd>140){lastSnd=t;snd(300+Math.random()*200,.06,'triangle',.025)}combo+=n;lastCut=t;if(combo%50<n&&combo>=50){timeLeft=Math.min(maxTime,timeLeft+2);toast('🔥 Combo '+combo+' +2s')}}
+ else if(t-lastCut>1600)combo=0;
+ if(curCfg.regrow&&cut/total<curCfg.target-.02){regrowT+=dt;if(regrowT>=curCfg.regrow){regrowT=0;const cand=[];
+   for(let i=0;i<snow.length;i++){if(snow[i]||decor.has(i))continue;const x=i%cols,y=(i/cols)|0;
+    if((x>0&&snow[i-1])||(x<cols-1&&snow[i+1])||(y>0&&snow[i-cols])||(y<rows-1&&snow[i+cols]))cand.push(i)}
+   if(cand.length){snow[cand[Math.floor(Math.random()*cand.length)]]=1;cut=Math.max(0,cut-1);toast('🌨 Snow is falling back!')}}}
+ if(gift){if(S.owned.magnet){gift.x+=(plow.x-gift.x)*dt*.8;gift.y+=(plow.y-gift.y)*dt*.8}
+  if(Math.hypot(gift.x-plow.x,gift.y-plow.y)<cell){score+=100;S.coins+=curCfg.night?16:8;timeLeft=Math.min(maxTime,timeLeft+3);snd(1180,.25,'sine',.08);setTimeout(()=>snd(1560,.3,'sine',.08),90);toast('🎁 Gift +100, +3s');spawnGift()}
+  else if(t>gift.until)spawnGift()}
+ updateHud();draw();
+ if(cut/total>=curCfg.target)return end(true);
+ requestAnimationFrame(loop);
+}
+function end(win){playing=false;if(win){[880,1108,1318].forEach((f,i)=>setTimeout(()=>snd(f,.35,'sine',.08),i*130))}else snd(220,.4,'sine',.06);phase='end';
+ const pct=Math.floor(cut/total*100),gain=win?50+level*15+Math.floor(score/50):Math.floor((50+level*15)/2);
+ S.coins+=gain;let stars=0;
+ if(win){stars=1+(timeLeft/maxTime>=.2?1:0)+(timeLeft/maxTime>=.35&&!everHit?1:0);
+  S.stars[level]=Math.max(S.stars[level]||0,stars);S.unlocked=Math.max(S.unlocked,Math.min(6,level+2))}
+ save();ov.style.display='flex';
+ ov.innerHTML='<h1>'+(win?'🎉 Yard clear!':'⏰ Time up')+'</h1><p style="font-size:30px">'+'⭐'.repeat(stars)+'☆'.repeat(3-stars)+'</p><p>Cleared '+pct+'% · '+score+' pts · 🪙 +'+gain+'</p><div class="choices" id="ch"></div>';
+ const ch=document.getElementById('ch'),add=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;ch.appendChild(b)};
+ if(win&&level<5)add('▶ Next yard',()=>{level++;pickTool()});
+ const afford=SHOP.find(([k,price])=>!S.owned[k]&&S.coins>=price);if(afford)add('🪙 You can afford '+afford[2]+' — shop',showHome);add('🔁 '+(win?'Replay':'Retry'),pickTool);add('🏠 Menu & shop',showHome);draw();
+}
+function pickTool(){phase='tool';curCfg=setup(false);draw();ov.style.display='flex';
+ ov.innerHTML='<h1>🧰 Pick one tool</h1><p>Yard '+(level+1)+' · '+YARDS[level]+' — clear '+Math.round(curCfg.target*100)+'% before time runs out.<br>Route matters: protect 🎄 decorations, dodge 🧊 ice, brace for 🌬 gusts.'+(level>=2?'<br>❄❄ Deep snow (blue outline) needs TWO passes — plow over, leave, come back.':'')+'<br><span class=small>⭐⭐ finish with 20% time left · ⭐⭐⭐ 35% left + no decoration hits</span></p><div class="choices" id="ch"></div>';
+ const ch=document.getElementById('ch'),add=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;ch.appendChild(b)};
+ add('☕ Hot cocoa — +8s, plain and safe',()=>start('cocoa'));if(level>0){
+ add('🧂 Salt bag — tap '+(S.owned.salt?5:3)+' ice patches to melt before starting',()=>start('saltbag'));
+ add('🛷 Sled runners — ice no longer slows you, but gusts push harder',()=>start('sled'));
+ if(S.owned.lantern)add('🏮 Night shift — gifts worth double coins, stronger gusts',()=>start('night'));}else{const n=document.createElement('p');n.className='small';n.textContent='More tools unlock from Yard 2.';ch.appendChild(n)}
+}
+function start(t){tool=t;ov.style.display='none';
+ if(t==='cocoa'){maxTime+=8;timeLeft+=8}
+ if(t==='night'){curCfg=setup(true)}
+ if(t==='saltbag'){phase='salt';saltPicks=S.owned.salt?5:3;toast('🧂 Tap ice patches to melt ('+saltPicks+')');draw();return}
+ begin();
+}
+let AC=null,lastSnd=0;function snd(f,d,type,g){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),gn=AC.createGain();o.type=type||'sine';o.frequency.value=f;gn.gain.setValueAtTime(g||.06,AC.currentTime);gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(d||.15));o.connect(gn).connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.15))}catch(e){}}
+function begin(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}phase='play';playing=true;last=performance.now();draw();requestAnimationFrame(loop)}
+function showHome(){playing=false;phase='home';curCfg=setup(false);draw();ov.style.display='flex';
+ const ts=Object.values(S.stars).reduce((a,b)=>a+b,0);
+ ov.innerHTML='<h1>🎄 Snow Rush</h1><p>Drag the plow. Clear 6 Christmas yards.<br>Every yard: pick a tool, plan a route, brace for gusts.</p><p class="small">⭐ '+ts+'/18 · 🪙 '+S.coins+'<br>Coins buy new ways to play — never just bigger numbers.</p><button id="play" style="font-size:20px;padding:14px 40px">▶ Yard '+Math.min(6,S.unlocked)+'</button><div class="choices" id="yards"></div><p><b>🛠 Unlocks</b></p><div class="choices" id="ch"></div>';
+ document.getElementById('play').onclick=()=>{level=Math.min(5,S.unlocked-1);pickTool()};
+ const yd=document.getElementById('yards');
+ YARDS.forEach((n,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+n+(S.stars[i]?' '+'⭐'.repeat(S.stars[i]):'');
+  b.disabled=i+1>S.unlocked;if(b.disabled)b.textContent='🔒 '+(i+1)+'. '+n;
+  b.onclick=()=>{level=i;pickTool()};yd.appendChild(b)});
+ const ch=document.getElementById('ch');
+ SHOP.forEach(([k,price,label,desc])=>{const b=document.createElement('button');
+  b.textContent=S.owned[k]?label+' — owned':label+' · 🪙'+price+' — '+desc;
+  b.disabled=!!S.owned[k]||S.coins<price;
+  b.onclick=()=>{if(S.coins>=price&&!S.owned[k]){S.coins-=price;S.owned[k]=1;save();showHome()}};
+  ch.appendChild(b)});
+ updateHud();
+}
+document.getElementById('home').onclick=()=>{if(playing&&!confirm('Leave this yard? Progress is lost.'))return;showHome()};
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(!playing)showHome()},250)});
+function pos(e){const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e,dpr=W/r.width;
+ return{x:(t.clientX-r.left)*dpr,y:(t.clientY-r.top)*dpr}}
+function move(e){const p=pos(e);
+ if(phase==='salt'){const gx=Math.floor(p.x/cell),gy=Math.floor(p.y/cell);let melted=0;
+  for(let y=gy-1;y<=gy+1;y++)for(let x=gx-1;x<=gx+1;x++){const i=y*cols+x;if(ice.has(i)){ice.delete(i);melted++}}
+  if(!melted){toast('🧂 Tap a blue ice patch ('+saltPicks+' left)');return}
+  saltPicks--;toast('🧂 Melted! '+saltPicks+' left');draw();
+  if(saltPicks<=0)begin();return}
+ target=p}
+cv.addEventListener('pointerdown',move);
+cv.addEventListener('pointermove',e=>{if(e.buttons&&phase!=='salt')move(e)});
+showHome();
+</script></body></html>
