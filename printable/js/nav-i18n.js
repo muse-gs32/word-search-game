@@ -27,6 +27,7 @@
     'name-coloring-generator.html': ['Name Coloring', '姓名涂色'],
     'flashcard-generator.html': ['Flashcards', '单词闪卡'],
     'certificate-generator.html': ['Certificates', '奖状'],
+    'bookmark-generator.html': ['Bookmarks', '书签'],
     'photo-coloring-generator.html': ['Photo Coloring', '照片涂色'],
     'calendar': ['Calendar', '日历'],
     'games': ['🎮 Games', '🎮 小游戏'],

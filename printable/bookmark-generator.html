@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name Bookmark Generator — Free Printable Bookmarks for Kids</title>
+<meta name="description" content="Make free printable name bookmarks for kids and the whole class: paste a name list, pick a theme and color, print four bookmarks per page to cut out. Color or coloring style, hole-punch guide included. No sign-up, names never leave your browser.">
+<link rel="canonical" href="https://play.msntyz.com/printable/bookmark-generator.html">
+<meta property="og:title" content="Name Bookmark Generator — Free Printable Bookmarks for Kids"><meta property="og:image" content="https://play.msntyz.com/favicon-512.png"><meta name="twitter:card" content="summary">
+<meta property="og:description" content="Paste the names, pick a theme, print four name bookmarks per page. Free, no sign-up, no watermark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.msntyz.com/printable/bookmark-generator.html">
+<link rel="stylesheet" href="css/style.css?v=20261217e">
+<style>
+.bm-sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:820px;margin:18px auto}
+.bm{border:1.5px dashed #b9b3a4;padding:5px;background:#fff}
+.bm-inner{position:relative;height:min(66vh,620px);min-height:380px;border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:16px 8px 14px;color:var(--c2,#8a6508);
+  background:linear-gradient(180deg,var(--bg1,#fff6da),var(--bg2,#ffe9a8));
+  border:2.5px solid var(--c1,#b8860b);overflow:hidden}
+.bm-hole{width:20px;height:20px;border:2px dashed var(--c1,#b8860b);border-radius:50%;
+  background:#fff;flex:0 0 auto;margin-bottom:8px}
+.bm-sym{font-size:1.35rem;letter-spacing:.35em;text-indent:.35em;color:var(--c1,#b8860b);line-height:1.3}
+.bm-belongs{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c2,#8a6508);opacity:.75;margin-top:10px}
+.bm-name{font-weight:800;line-height:1.25;margin:.35em 0;word-break:break-word;max-width:100%;
+  font-family:Georgia,'Times New Roman','Songti SC','SimSun',serif}
+.bm-name-xl{font-size:2.3rem}.bm-name-lg{font-size:1.85rem}
+.bm-name-md{font-size:1.45rem}.bm-name-sm{font-size:1.15rem}
+.bm-name-blank{border-bottom:2px solid var(--c1,#b8860b);width:82%;height:1.6em}
+.bm-msg{font-size:.95rem;font-style:italic;color:var(--c2,#8a6508);max-width:92%;margin-top:auto}
+.bm-foot{margin-top:12px}
+.bm-gold{--c1:#b8860b;--c2:#8a6508;--bg1:#fff6da;--bg2:#ffe9a8}
+.bm-navy{--c1:#2b4c8c;--c2:#1e3563;--bg1:#e8effc;--bg2:#c3d5f5}
+.bm-teal{--c1:#1f7a6d;--c2:#14564d;--bg1:#e2f4f0;--bg2:#b6e3da}
+.bm-pink{--c1:#c2547d;--c2:#93395c;--bg1:#fdeaf1;--bg2:#f8c9da}
+.bm-purple{--c1:#6d4ba8;--c2:#4e337c;--bg1:#efe9fb;--bg2:#d5c6f2}
+.bm-bw{--c1:#555;--c2:#333;--bg1:#fff;--bg2:#eee}
+/* Coloring style: white card, hollow outline name and symbols to color in */
+.bm-coloring .bm-inner{background:#fff;border-color:#333;color:#333}
+.bm-coloring .bm-hole{border-color:#888}
+.bm-coloring .bm-sym{color:#333}
+.bm-coloring .bm-belongs,.bm-coloring .bm-msg{color:#555}
+.bm-coloring .bm-name{color:transparent;-webkit-text-stroke:1.8px #333}
+.bm-coloring .bm-name-blank{border-bottom-color:#888}
+textarea#names{width:100%;min-height:110px;font-size:1rem;line-height:1.5}
+@media print{
+  @page{size:portrait;margin:10mm}
+  .print-area{padding:0}
+  .bm-sheet{max-width:none;width:100%;gap:3mm;margin:0;
+    page-break-after:always;break-after:page}
+  .bm-sheet:last-child{page-break-after:auto;break-after:auto}
+  .bm-inner{height:238mm;min-height:0;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:640px){
+  .bm-sheet{gap:6px}
+  .bm-inner{min-height:300px;padding:10px 4px}
+  .bm-name-xl{font-size:1.35rem}.bm-name-lg{font-size:1.1rem}
+  .bm-name-md{font-size:.95rem}.bm-name-sm{font-size:.8rem}
+  .bm-sym{font-size:.95rem}.bm-msg{font-size:.72rem}.bm-belongs{font-size:.6rem}
+  .bm-hole{width:14px;height:14px}
+}
+h1,h2{font-family:Georgia,'Times New Roman',serif}
+</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<style>.topnav{position:relative;z-index:50;background:#0b3d24;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 70px 6px 8px}.topnav a{color:#d1fae5;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.topnav a:hover{background:rgba(255,255,255,.14)}@media print{.topnav{display:none!important}}</style><nav class="topnav" aria-label="Site"><a href="../">🔎 Word Search</a><a href="../games/">🎮 Games</a><a href="../printable/">🖨️ Printables</a><a href="../about.html">About</a></nav>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">Printable Puzzle Generator</a>
+  <nav>
+    <a href="word-search-generator.html">Word Search</a>
+    <a href="maze-generator.html">Maze</a>
+    <a href="sudoku-generator.html">Sudoku</a>
+    <a href="bingo-generator.html">Bingo</a>
+    <a href="crossword-generator.html">Crossword</a>
+    <a href="word-scramble-generator.html">Word Scramble</a>
+    <a href="scavenger-hunt-generator.html">Treasure Hunt</a>
+    <a href="party-invitation-generator.html">Invitations</a>
+    <a href="color-by-number-generator.html">Color by Sums</a>
+    <a href="photo-coloring-generator.html">Photo Coloring</a>
+    <a href="lunchbox-notes-generator.html">Lunchbox Notes</a>
+    <a href="spot-difference-generator.html">Spot the Difference</a>
+    <a href="math-worksheet-generator.html">Math Worksheets</a>
+    <a href="multiplication-chart-generator.html">Times Table</a>
+    <a href="clock-worksheet-generator.html">Telling Time</a>
+    <a href="pinyin-practice-generator.html">Pinyin Practice</a>
+    <a href="scissor-skills-generator.html">Scissor Skills</a>
+    <a href="routine-chart-generator.html">Routine Chart</a>
+    <a href="birthday-decorations-generator.html">Birthday Decor</a>
+    <a href="travel-activity-pack-generator.html">Travel Pack</a>
+    <a href="chore-chart-generator.html">Chore Chart</a>
+    <a href="name-tracing-generator.html">Name Tracing</a>
+    <a href="name-coloring-generator.html">Name Coloring</a>
+    <a href="flashcard-generator.html">Flashcards</a>
+    <a href="certificate-generator.html">Certificates</a>
+    <a href="bookmark-generator.html">Bookmarks</a>
+    <a href="calendar/">Calendar</a>
+    <a href="../games/">🎮 Games</a>
+    <a href="christmas-printables.html">Christmas</a>
+  </nav>
+</div></header><main>
+  <button class="btn ghost lang-toggle no-print" id="lang-toggle" type="button" style="position:fixed;top:14px;right:14px;z-index:999;background:#fff;border:1.5px solid #b3402a;color:#b3402a;border-radius:999px;padding:7px 18px;min-height:44px;min-width:44px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)">中文</button>
+  <h1 class="no-print" data-i18n="h1">Name Bookmark Generator</h1>
+  <p class="lede no-print" data-i18n="lede">Make printable name bookmarks for one child or the whole class. Paste the names, pick a theme and color, and print four bookmarks per page to cut out — ready to use, or in outline style for kids to color in themselves. No sign-up, no watermark, and the names never leave your browser.</p>
+  <div class="controls no-print">
+    <div class="row">
+      <div>
+        <label for="theme" data-i18n="theme">Theme</label>
+        <select id="theme">
+          <option value="stars" selected>Stars</option>
+          <option value="hearts">Hearts</option>
+          <option value="snow">Snowflakes</option>
+          <option value="books">Sparkles</option>
+          <option value="plain">Plain dots</option>
+        </select>
+      </div>
+      <div>
+        <label for="color" data-i18n="color">Color</label>
+        <select id="color">
+          <option value="gold" selected>Gold</option>
+          <option value="navy">Navy</option>
+          <option value="teal">Teal</option>
+          <option value="pink">Pink</option>
+          <option value="purple">Purple</option>
+          <option value="bw">Black &amp; white (save ink)</option>
+        </select>
+      </div>
+      <div>
+        <label for="style" data-i18n="style">Style</label>
+        <select id="style">
+          <option value="color" selected>Ready to use (color)</option>
+          <option value="coloring">Color it in (outline)</option>
+        </select>
+      </div>
+      <div>
+        <label for="copies" data-i18n="copies">Copies of each name</label>
+        <select id="copies">
+          <option value="1" selected>1 each</option>
+          <option value="2">2 each</option>
+          <option value="4">4 each</option>
+        </select>
+      </div>
+      <div>
+        <label for="hole" data-i18n="hole">Ribbon hole guide</label>
+        <select id="hole">
+          <option value="on" selected>Show hole guide</option>
+          <option value="off">No hole</option>
+        </select>
+      </div>
+    </div>
+    <label for="message" data-i18n="message">Message under the name (optional)</label>
+    <input type="text" id="message" maxlength="80">
+    <label for="names" data-i18n="names">Names — one per line, up to 40 (leave empty for blank bookmarks to fill in by hand)</label>
+    <textarea id="names" rows="5" spellcheck="false" placeholder="Emma Wilson&#10;Liam Chen&#10;王小明"></textarea>
+    <div class="actions">
+      <button class="btn" id="print" type="button" data-i18n="print">Print / Save as PDF</button>
+    </div>
+    <p class="note" id="status" aria-live="polite"></p>
+  </div>
+  <section class="print-area" id="print-area">
+    <div id="sheet"></div>
+  </section>
+  <h2 class="no-print" data-i18n="how-h">How to use it</h2>
+  <p class="no-print" data-i18n="how-p">Bookmarks print four to a page on A4 or US Letter — cut along the dashed lines. Thick paper or card stock (160–250 gsm) lasts a whole school term; plain paper works for the coloring style in class. Tick “Background graphics” so the colors print. Punch the marked circle and thread a ribbon or wool loop through for a finishing touch. A bookmark with their own name on it is one a child actually keeps in the book.</p>
+  <!-- AdSense slot reserved: insert ad unit here after approval. -->
+  <div class="pack-card no-print">
+    <h2 data-i18n="pack-h">Want ready-made Christmas activities too?</h2>
+    <p data-i18n="pack-p">The Nuonuo and Ali Christmas Family Activity Pack has 54 bilingual pages of parent-child activities to print at home.</p>
+    <a class="btn" href="https://payhip.com/b/F6XL5" rel="noopener" data-i18n="pack-btn">Get the Christmas activity pack — $4.99</a>
+  </div>
+</main>
+<footer class="site">
+  <p><a href="./">Printable Puzzle Generator</a> · Play online at
+  <a href="https://play.msntyz.com" rel="noopener">play.msntyz.com</a> ·
+  Christmas activity pack on <a href="https://payhip.com/b/F6XL5" rel="noopener">Payhip</a></p>
+</footer>
+<script src="js/bookmarks.js?v=20261222a"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var BM = window.Bookmarks;
+  var I18N = {
+    en: { h1:'Name Bookmark Generator',
+      lede:'Make printable name bookmarks for one child or the whole class. Paste the names, pick a theme and color, and print four bookmarks per page to cut out — ready to use, or in outline style for kids to color in themselves. No sign-up, no watermark, and the names never leave your browser.',
+      theme:'Theme', color:'Color', style:'Style', copies:'Copies of each name', hole:'Ribbon hole guide',
+      message:'Message under the name (optional)',
+      names:'Names — one per line, up to 40 (leave empty for blank bookmarks to fill in by hand)',
+      print:'Print / Save as PDF',
+      themes:{stars:'Stars',hearts:'Hearts',snow:'Snowflakes',books:'Sparkles',plain:'Plain dots'},
+      colors:{gold:'Gold',navy:'Navy',teal:'Teal',pink:'Pink',purple:'Purple',bw:'Black & white (save ink)'},
+      styles:{color:'Ready to use (color)',coloring:'Color it in (outline)'},
+      copiesOpts:{'1':'1 each','2':'2 each','4':'4 each'},
+      holes:{on:'Show hole guide',off:'No hole'},
+      belongs:'This bookmark belongs to',
+      status:function(total,pages,names){ return names ? total + ' bookmark(s) on ' + pages + ' page(s), four per page. Tick “Background graphics” when printing.' : 'One page of 4 blank bookmarks — print and write the names by hand, or type names above.'; },
+      'how-h':'How to use it',
+      'how-p':'Bookmarks print four to a page on A4 or US Letter — cut along the dashed lines. Thick paper or card stock (160–250 gsm) lasts a whole school term; plain paper works for the coloring style in class. Tick “Background graphics” so the colors print. Punch the marked circle and thread a ribbon or wool loop through for a finishing touch. A bookmark with their own name on it is one a child actually keeps in the book.',
+      'pack-h':'Want ready-made Christmas activities too?',
+      'pack-p':'The Nuonuo and Ali Christmas Family Activity Pack has 54 bilingual pages of parent-child activities to print at home.',
+      'pack-btn':'Get the Christmas activity pack — $4.99' },
+    zh: { h1:'姓名书签生成器',
+      lede:'给一个孩子或全班做可打印的姓名书签。粘贴名单，选好主题和颜色，一页打印 4 张剪下来就能用——也可以选描边版让孩子自己涂色。免注册、无水印，名单不离开你的浏览器。',
+      theme:'主题', color:'颜色', style:'样式', copies:'每个名字印几张', hole:'丝带打孔标记',
+      message:'名字下面的一句话（可选）',
+      names:'名单——一行一个，最多 40 个（留空则打印空白书签手写填写）',
+      print:'打印 / 存为 PDF',
+      themes:{stars:'星星',hearts:'爱心',snow:'雪花',books:'闪光',plain:'圆点'},
+      colors:{gold:'金色',navy:'藏青',teal:'青绿',pink:'粉色',purple:'紫色',bw:'黑白（省墨）'},
+      styles:{color:'彩色成品版',coloring:'描边涂色版'},
+      copiesOpts:{'1':'每人 1 张','2':'每人 2 张','4':'每人 4 张'},
+      holes:{on:'显示打孔标记',off:'不要打孔'},
+      belongs:'这张书签属于',
+      status:function(total,pages,names){ return names ? '共 ' + total + ' 张书签、' + pages + ' 页，每页 4 张。打印时勾选“背景图形”。' : '一页 4 张空白书签——打印后手写名字，或在上面输入名单。'; },
+      'how-h':'怎么用',
+      'how-p':'书签一页 4 张，适配 A4 和美式 Letter，沿虚线剪开。用厚纸或卡纸（160–250 克）能用一整个学期；课堂上涂色版用普通纸就行。勾选“背景图形”颜色才会印出来。在标记的圆圈处打孔，穿上丝带或毛线圈就完成了。印着自己名字的书签，孩子才真的会夹在书里。',
+      'pack-h':'还想要现成的圣诞亲子活动？',
+      'pack-p':'《糯糯和阿栗圣诞亲子活动包》54 页中英双语亲子活动，在家打印就能玩。',
+      'pack-btn':'圣诞亲子活动包 $4.99' }
+  };
+  var lang = 'en';
+  var messageDirty = false;
+  function bookmarkHtml(name) {
+    var t = I18N[lang];
+    var style = $('style').value;
+    var sym = BM.symbol($('theme').value, style);
+    var symRow = sym + sym + sym;
+    var msg = BM.clean($('message').value, BM.MAX_LINE);
+    var hole = $('hole').value === 'on' ? '<div class="bm-hole"></div>' : '';
+    return '<div class="bm bm-' + $('color').value + (style === 'coloring' ? ' bm-coloring' : '') + '">' +
+      '<div class="bm-inner">' + hole +
+      '<div class="bm-sym">' + symRow + '</div>' +
+      '<div class="bm-belongs">' + t.belongs + '</div>' +
+      (name
+        ? '<div class="bm-name ' + BM.nameSizeClass(name) + '">' + BM.escapeHtml(name) + '</div>'
+        : '<div class="bm-name bm-name-blank"></div>') +
+      (msg ? '<div class="bm-msg">' + BM.escapeHtml(msg) + '</div>' : '<div class="bm-msg"></div>') +
+      '<div class="bm-sym bm-foot">' + symRow + '</div>' +
+      '</div></div>';
+  }
+  function render() {
+    var names = BM.parseNames($('names').value);
+    var list = BM.expand(names, parseInt($('copies').value, 10));
+    var pages = BM.chunkPages(list);
+    $('sheet').innerHTML = pages.map(function (page) {
+      return '<div class="bm-sheet">' + page.map(bookmarkHtml).join('') + '</div>';
+    }).join('');
+    $('status').textContent = I18N[lang].status(list.length, pages.length, names.length);
+  }
+  function fillSelect(id, map) {
+    var sel = $(id);
+    for (var i = 0; i < sel.options.length; i++) {
+      if (map[sel.options[i].value]) sel.options[i].textContent = map[sel.options[i].value];
+    }
+  }
+  function applyLang() {
+    var t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('lang-toggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    fillSelect('theme', t.themes); fillSelect('color', t.colors);
+    fillSelect('style', t.styles); fillSelect('copies', t.copiesOpts);
+    fillSelect('hole', t.holes);
+    if (!messageDirty) $('message').value = BM.DEFAULT_MESSAGE[lang];
+    render();
+    document.dispatchEvent(new Event('langchange'));
+  }
+  $('message').addEventListener('input', function () { messageDirty = true; render(); });
+  $('names').addEventListener('input', render);
+  ['theme','color','style','copies','hole'].forEach(function (id) {
+    $(id).addEventListener('change', render);
+  });
+  $('print').addEventListener('click', function () { window.print(); });
+  $('lang-toggle').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh'; applyLang();
+  });
+  applyLang();
+})();
+</script>
+<script src="js/print-texture.js?v=20261217d"></script>
+<script src="js/nav-i18n.js?v=20261222a"></script>
+<script src="js/convert.js?v=20261220b"></script>
+<script src="../js/site-sound.js?v=20261218b"></script>
+</body>
+</html>
