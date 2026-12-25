@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Snow Rush — Christmas Snow Clearing</title>
 <style>*{box-sizing:border-box}html,body{margin:0;height:100dvh;overflow:hidden;background:linear-gradient(#0b2a4a,#123f6b);font-family:system-ui,sans-serif;color:#fff;touch-action:none}
 #wrap{height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:auto}
-header{padding:10px 14px;display:flex;justify-content:space-between;font-weight:800}
+header{padding:10px 12px;display:flex;align-items:center;gap:8px;font-weight:800}header>span:first-child{white-space:nowrap;font-size:16px}#level{flex:1;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}#home{flex:none;min-height:38px;padding:7px 12px;font-size:14px}@media(max-width:430px){header>span:first-child{font-size:15px}#level{font-size:13px}#overlay{padding:14px 14px 22px}#overlay h1{font-size:30px}}
 #hud{display:flex;gap:8px;padding:0 12px 8px;flex-wrap:wrap;font-size:14px}.pill{background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:5px 10px}
 #bar{height:10px;background:#0006;border-radius:99px;margin:0 12px 8px;overflow:hidden}#fill{height:100%;background:linear-gradient(90deg,#ffd60a,#7bf1ff)}
 #game{flex:1;position:relative;margin:0 10px 10px;border-radius:18px;overflow:hidden;background:#dcefff;box-shadow:0 8px 30px #0008}
@@ -12,7 +12,7 @@ button{background:linear-gradient(180deg,#ffe45e,#ffd60a);color:#222;border:0;bo
 button:disabled{opacity:.45}.choices{display:flex;flex-direction:column;gap:9px;width:100%;max-width:360px}.choices button{background:#fff;font-size:15px;text-align:left}
 #toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#000c;padding:7px 14px;border-radius:999px;font-weight:800;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap;z-index:3}
 .small{font-size:13px;opacity:.92}</style></head><body><div id="wrap">
-<header><span>🎄 Snow Rush</span><button id="home" style="padding:8px 14px;background:#fff">🏠 Menu</button><span id="level">Yard 1</span></header>
+<header><span>🎄 Snow Rush</span><button id="home" style="background:#fff">🏠 Menu</button><span id="level">Yard 1</span></header>
 <div id="hud"><span class="pill">Cleared <b id="pct">0%</b></span><span class="pill">⭐ <b id="score">0</b></span><span class="pill">🪙 <b id="coins">0</b></span><span class="pill">⏰ <b id="time">50s</b></span><span class="pill" id="wind">🌬 calm</span></div>
 <div id="bar" title="Time left"><div id="fill"></div></div>
 <div id="game"><canvas id="c"></canvas><div id="toast"></div><div id="overlay"></div></div></div>
